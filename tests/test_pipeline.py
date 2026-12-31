@@ -31,8 +31,6 @@ def test_split_is_stratified(model_dataset):
 
 
 def test_preprocessor_shapes_match(model_dataset):
-    import pandas as pd
-
     numeric, categorical = get_feature_columns(model_dataset)
     preprocessor = build_preprocessor()
     transformed = preprocessor.fit_transform(model_dataset[numeric + categorical])

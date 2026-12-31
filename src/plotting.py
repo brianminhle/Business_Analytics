@@ -20,7 +20,6 @@ ACCENT = "#D9622B"
 # Fixed order: a category keeps its colour in every chart.
 CATEGORICAL = [PRIMARY, ACCENT, "#5B5FC7", "#B8860B", "#C2417C"]
 STATUS = {"ok": "#2E7D32", "warning": "#B26A00", "alert": "#B3261E"}
-STATUS_LABELS = {"ok": "OK", "warning": "Watch", "alert": "Alert"}
 
 
 def new_figure(width: float = 7.2, height: float = 4.0, ncols: int = 1):

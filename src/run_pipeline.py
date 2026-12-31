@@ -23,26 +23,21 @@ import pandas as pd
 
 from .cleaning import run_cleaning
 from .config import (
-    BASE_DATA_PATH,
     CLEAN_TABLE_PATHS,
     CLEANED_BASE_PATH,
     METRICS_DIR,
     MODEL_DATASET_PATH,
     PROCESSED_DIR,
-    RAW_DIR,
     REPORTS_DIR,
     SCORED_CUSTOMERS_PATH,
-    SYNTHETIC_DIR,
     ensure_directories,
 )
-from .data_dictionary import write_data_dictionary
 from .data_generation import (
     generate_synthetic_data,
     load_or_create_base,
     load_synthetic_tables,
     run_data_generation,
     save_synthetic_tables,
-    write_business_understanding_doc,
 )
 from .eda import run_eda
 from .feature_selection import run_feature_selection

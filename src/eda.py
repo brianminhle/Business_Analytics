@@ -350,7 +350,6 @@ def run_eda(
 
     age_best = segment_tables["age_group"].iloc[0]
     geo_best = segment_tables["geography"].iloc[0]
-    products_best = segment_tables["num_of_products"].iloc[0]
     balance_best = segment_tables["balance_bucket"].iloc[0]
     active_rate = rate_for("is_active_member", 1)
     inactive_rate = rate_for("is_active_member", 0)

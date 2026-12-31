@@ -29,7 +29,7 @@ from .config import (
     RECALL_DROP_ALERT,
     TARGET,
 )
-from .plotting import INK, MUTED, PRIMARY, STATUS, STATUS_LABELS, new_figure, save_figure
+from .plotting import INK, MUTED, PRIMARY, STATUS, new_figure, save_figure
 from .segmentation import SEGMENT_FEATURES
 from .utils import get_logger, save_json
 
