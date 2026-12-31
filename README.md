@@ -144,4 +144,4 @@ Each batch is compared with the training data. The result is one of four decisio
 - Module 6: [Staff App](https://group-25-digital-bank-churn.streamlit.app), [API Documentation](https://churn-api-b89c.onrender.com/docs)
 - Module 7: [Monitoring Report](reports/monitoring_report.md)
 
-The reasons behind the main choices are in [Design Decisions](docs/decisions.md). The final report and slides (Module 8) are handed in separately.
+The reasons behind the main choices are in [Design Decisions](docs/decisions.md).
