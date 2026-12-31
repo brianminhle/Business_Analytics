@@ -1,185 +1,147 @@
-# Customer Churn Prediction & Segmentation — Digital Bank
+# Customer Churn Prediction and Segmentation for a Digital Bank
 
-End-to-end Business Analytics group project covering all eight modules: from the
-Kaggle data to a churn model, customer segments, an API, a staff app,
-monitoring, a final report and slides.
+**Group 25** – Business Analytics course project
 
-> **No Jupyter notebooks.** Every analysis is a reproducible Python module or CLI command.
+## 1. Overview
 
-**Read first:** [data dictionary](reports/data_dictionary.md) ·
-[experiments](reports/experiments.md) · [monitoring report](reports/monitoring_report.md) · [decisions](docs/decisions.md)
+This project predicts which customers of a digital bank are likely to leave, groups customers by behaviour, and turns both into a contact list for the retention team. It covers the whole path from raw data to a live app.
 
-**Live demo:** [staff app](https://group-25-digital-bank-churn.streamlit.app) · [API documentation](https://churn-api-b89c.onrender.com/docs)
+**Workflow:** Data Generation → Cleaning → EDA → Feature Engineering → Churn Model and Segments → App and API → Monitoring.
 
-## Main results
+### Live Demo
 
-| | Result on 2,000 unseen customers |
+- [Staff App](https://group-25-digital-bank-churn.streamlit.app)
+- [API Documentation](https://churn-api-b89c.onrender.com/docs)
+
+Both run on free hosting and sleep when nobody uses them, so the first visit can take one to two minutes.
+
+### Main Results
+
+The 10,000 customers are split into 8,000 for training and 2,000 for testing. The table shows the results on the 2,000 test customers.
+
+| Question | Result on the test set |
 |---|---|
-| Churn model (XGBoost, 10 profile fields) | ROC-AUC 0.869, PR-AUC 0.719 (logistic: 0.775 / 0.479) |
-| Contact the top 10% | reaches 42% of churners, lift 4.2 |
-| Net value, assumed costs | USD 31,560, against 7,680 for contacting everyone |
-| Segments | three, churn from 13% to 36% |
+| How good is the churn model? | XGBoost reaches ROC-AUC 0.869 and PR-AUC 0.719 (logistic regression: 0.775 and 0.479) |
+| Whom does it find? | The 10% with the highest risk include 42% of all churners, 4.2 times as many as a random 10% |
+| What is it worth? | USD 31,560 for contacting this 10%, against USD 7,680 for contacting everyone (assumed costs) |
 
-Behavioural data is **simulated**, as the brief requires. It did not improve the
-churn model, so the model uses the Kaggle profile only. Segments rest on
-simulated behaviour.
+Based on simulated behaviour, all 10,000 customers form three segments: Quiet Accounts (36% churn), Recent Complainers (20%) and Engaged Regulars (13%).
 
----
+## 2. Project Structure
 
-## 1. What is implemented
+- `data/`: Kaggle file, simulated tables and cleaned tables
+- `src/`: one Python module for each step of the analysis, and the API
+- `src/experiments/`: robustness experiments
+- `models/`: trained churn model and segments
+- `app/`: staff app
+- `reports/`: reports and results written by the pipeline
+- `docs/`: business problem and design decisions
+- `tests/`: automated tests
 
-| Module | Code | Output |
-|---|---|---|
-| 1. Business understanding, data | `data_generation.py`, `synthetic_check.py`, `schema.py`, `data_dictionary.py` | `docs/business_problem.md`, `data/synthetic/`, `reports/data_dictionary.*`, `reports/synthetic_data_check.md` |
-| 2. EDA | `eda.py` | `reports/eda_insights.md`, `reports/figures/` |
-| 3. Cleaning | `cleaning.py`, `cleaning_check.py`, `validation.py` | `reports/cleaning_log.md` |
-| 4. Features | `feature_catalog.py`, `features.py`, `feature_selection.py`, `pipeline.py` | `reports/feature_summary.md`, `reports/feature_selection.md` |
-| 5A. Churn model | `modeling.py` | `reports/model_report.md`, `models/churn_model.joblib` |
-| 5B. Segments | `segmentation.py` | `reports/segmentation_report.md`, `models/segmenter.joblib` |
-| 6. Deployment | `serving.py`, `api.py`, `app/streamlit_app.py` | API and staff app |
-| 7. Monitoring | `monitoring.py` | `reports/monitoring_report.md`, Monitoring page in the app |
-| Robustness | `experiments/` | `reports/experiments.md` |
-| 8. Report | `reporting.py`, `slides.py` | `reports/final_report.pdf`, `reports/final_slides.pptx` (built by `report`, not committed) |
+## 3. Installation
 
-Code is in `src/` unless a path is given.
-
----
-
-## 2. Quickstart
+Requirements: Python 3.12 or newer, and Git.
 
 ```bash
-# Python 3.12+ (tested on 3.14)
-python -m venv .venv
-source .venv/bin/activate
+git clone https://github.com/brianminhle/Business_Analytics.git
+cd Business_Analytics
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-
-python -m src.run_pipeline all        # all modules, about 3 minutes
-pytest -q                             # tests
 ```
 
-On macOS, if XGBoost cannot find `libomp`, run `brew install libomp`.
+On macOS, XGBoost also needs `brew install libomp`.
 
-Single stages, in order:
+## 4. Data
 
-```bash
-python -m src.run_pipeline generate   # synthetic data, dictionary, business document
-python -m src.run_pipeline clean      # cleaning, log and cleaning check
-python -m src.run_pipeline eda        # figures and insights
-python -m src.run_pipeline features   # model dataset
-python -m src.run_pipeline train      # feature selection, churn model, segments, serving bundle
-python -m src.run_pipeline monitor    # simulated months; add --batch file.csv for a real batch
-python -m src.run_pipeline experiments --only tuning   # one of 16 experiments; without --only: all, about an hour
-python -m src.run_pipeline report     # PDF and PPTX
-```
+**Original data.** The [Bank Customer Churn Dataset](https://www.kaggle.com/datasets/gauravtopre/bank-customer-churn-dataset) from Kaggle has 10,000 customers, of whom 20.37% left. It is included as `data/raw/bank_churn.csv`, so there is nothing to download.
 
-Run the application:
+**Simulated data.** The Kaggle file has no transaction history, so the project adds six tables linked by `customer_id`:
 
-```bash
-uvicorn src.api:app --reload              # API, docs at http://localhost:8000/docs
-streamlit run app/streamlit_app.py        # staff app
-API_URL=http://localhost:8000 streamlit run app/streamlit_app.py   # app through the API
-```
-
----
-
-## 3. Base dataset
-
-`data/raw/bank_churn.csv` is the required Kaggle file:
-**Bank Customer Churn Prediction**, <https://www.kaggle.com/datasets/gauravtopre/bank-customer-churn-dataset>
-(10,000 rows, 20.37% churn). The loader accepts its original column names.
-
-If the file is missing, the pipeline generates a labelled synthetic fallback so
-the code still runs, and marks it in `data/raw/.base_source`. Do not submit
-results from the fallback.
-
----
-
-## 4. Synthetic data design
-
-The Kaggle base has demographics and account profile but **no transaction
-history**. `src/data_generation.py` adds six tables keyed by `customer_id`:
-
-| Table | One row per | Examples |
+| Table | One row per | Content |
 |---|---|---|
-| `transactions` | customer and month | payments, active days, salary, transfers in and out, opening and closing balance |
-| `engagement_monthly` | customer and month | log-ins, days with a log-in, failed log-ins, minutes, push messages |
+| `transactions` | customer and month | payments, salary, transfers, opening and closing balance |
+| `engagement_monthly` | customer and month | log-ins, failed log-ins, minutes in the app, push messages |
 | `complaint_events` | complaint | type, opening and closing date |
-| `complaints` | customer | summary counted from the dated complaints |
-| `product_holdings` | product held | type, opening date |
-| `channel_usage` | customer | ATM, app, branch and website shares |
+| `complaints` | customer | summary of the customer's complaints |
+| `product_holdings` | product held | type and opening date |
+| `channel_usage` | customer | shares of ATM, app, branch and website |
 
-### Latent-first generation (anti-leakage)
+The churn label is never used to simulate behaviour. Every run also checks 23 consistency rules, for example that opening balance plus money in minus money out equals the closing balance.
 
-1. Sample latent scores from **observed base attributes**:
-   `engagement_score`, `financial_stress`, `service_friction`,
-   `digital_affinity`, `decline_risk`.
-2. Generate behaviour conditionally on those latents.
-3. Keep the tables consistent. Opening balance plus money in minus money out gives
-   the closing balance of every month, and the last one is the Kaggle balance.
-   Channel shares are counted from the transactions, and app payments imply log-ins.
-   `synthetic_check.py` stops the run if one of 23 rules is broken.
-4. **Never use `exited` to generate a feature.** The observed label is only the
-   target.
+See the [Data Dictionary](reports/data_dictionary.md) for all fields.
 
-This avoids the classic failure mode where synthetic data encodes the answer
-and a model reports an artificial AUC of 0.99.
+## 5. Analysis Pipeline
 
----
+Run all commands from the repository root. There are no notebooks: one command runs the whole analysis in a few minutes.
 
-## 5. Engineered features
+```bash
+python -m src.run_pipeline all
+```
 
-`src/feature_catalog.py` lists 118 features in 12 families, each with a formula, a
-business reason and the direction we expect. `src/features.py` computes them.
+Each step can also run alone, for example `python -m src.run_pipeline clean`:
 
-- **From the Kaggle fields (27)**: profile, ratios, risk patterns such as "inactive
-  with one product".
-- **From simulated behaviour (91)**: level of use (RFM), trend, regularity, money
-  flow, app use, service problems, channels, products held, warning signs.
-
-They help logistic regression a lot and XGBoost not at all, so the served model uses
-the ten Kaggle fields. [The experiments](reports/experiments.md) show the details.
-
-The train/test split happens **before** imputation, scaling or SMOTE. SMOTE is
-embedded inside an imbalanced-learn pipeline, so it is fitted per training fold.
-
----
-
-## 6. Deploy (free tiers)
-
-The models and the scored customers are committed, so nothing is trained on the
-host. Runtime packages are in `app/requirements.txt`.
-
-1. Push the repository to GitHub.
-2. **API on Render:** New > Blueprint > choose the repository. `render.yaml` does
-   the rest. Check `https://<name>.onrender.com/health`.
-3. **App on Streamlit Community Cloud:** New app > choose the repository > main
-   file `app/streamlit_app.py`, Python 3.13. To use the API, add the environment
-   secret `API_URL = "https://<name>.onrender.com"`. Without it the app loads the
-   model itself.
-4. Put both links in `LIVE_APP_URL` and `LIVE_API_URL` in `src/config.py`, add
-   `TEAM_MEMBERS`, run `python -m src.run_pipeline report`, and add the links at
-   the top of this file.
-
-Free hosts sleep when idle: open the app a few minutes before a demo. The API has
-no login, so never send it real customer data.
-
-| Endpoint | Purpose |
+| Step | Purpose |
 |---|---|
-| `GET /health`, `GET /model` | Status, model version and test metrics |
-| `POST /predict` | Risk, expected value, segment, action and drivers for one profile |
-| `GET /customers?limit=&segment=&country=` | Call list, best expected value first |
-| `GET /customers/{id}` | One stored customer |
-| `GET /segments`, `GET /monitoring` | Segment profiles, monitoring history |
+| `generate` | Simulate customer behaviour and write the data dictionary |
+| `clean` | Repair and validate all tables |
+| `eda` | Explore the data and draw the figures |
+| `features` | Build 118 documented features |
+| `train` | Select features, train the churn model and build the segments |
+| `monitor` | Check new data for drift and falling performance |
 
----
+The churn model uses the ten Kaggle fields, and the segments use the behaviour features. The random seed is 42. Business assumptions such as customer value and campaign cost are in `src/config.py`.
 
-## 7. Reproducibility notes
+### Robustness Experiments
 
-- Seed `42`; business assumptions (lifetime value, cost, success rate), monitoring
-  triggers and paths are in `src/config.py`. Currency is USD.
-- The train/test split is made before any fitting, and the test split is scored once.
-- Files in `reports/` and `docs/business_problem.md` are generated: change the
-  generator, not the file.
-- The report and slides read their numbers from `reports/metrics/*.json`.
-- Models must be served with the package versions they were built with
-  (`models/metadata.json`); `app/requirements.txt` pins them.
+Sixteen experiments with 14,690 trained models test whether other features, algorithms or settings would change the conclusions. All of them take an hour or more, a single one a few minutes.
+
+```bash
+python -m src.run_pipeline experiments --only tuning     # one experiment
+python -m src.run_pipeline experiments                   # all sixteen
+```
+
+### Tests
+
+```bash
+pytest -q
+```
+
+## 6. App and API
+
+### Run Locally
+
+```bash
+streamlit run app/streamlit_app.py       # staff app: http://localhost:8501
+uvicorn src.api:app --reload             # API: http://localhost:8000/docs
+```
+
+The app works without the API. To connect the two, set `API_URL=http://localhost:8000` before starting the app.
+
+### Deploy
+
+The trained models are part of the repository, so nothing is trained on the server. Both services install `app/requirements.txt`.
+
+- **API on Render:** New > Blueprint > choose the repository. `render.yaml` contains all settings.
+- **App on Streamlit Community Cloud:** New app > choose the repository > main file `app/streamlit_app.py`.
+
+## 7. Model Monitoring
+
+```bash
+python -m src.run_pipeline monitor                       # six simulated months
+python -m src.run_pipeline monitor --batch new.csv       # a new batch of customers
+```
+
+Each batch is compared with the training data. The result is one of four decisions: no action, watch, investigate or retrain. The Monitoring page of the app shows the simulated months.
+
+## 8. Reports
+
+- Module 1: [Business Problem](docs/business_problem.md), [Data Dictionary](reports/data_dictionary.md)
+- Module 2: [EDA Insights](reports/eda_insights.md)
+- Module 3: [Cleaning Log](reports/cleaning_log.md)
+- Module 4: [Feature Summary](reports/feature_summary.md)
+- Module 5: [Churn Model](reports/model_report.md), [Customer Segments](reports/segmentation_report.md), [Robustness Experiments](reports/experiments.md)
+- Module 6: [Staff App](https://group-25-digital-bank-churn.streamlit.app), [API Documentation](https://churn-api-b89c.onrender.com/docs)
+- Module 7: [Monitoring Report](reports/monitoring_report.md)
+
+The reasons behind the main choices are in [Design Decisions](docs/decisions.md). The final report and slides (Module 8) are handed in separately.
