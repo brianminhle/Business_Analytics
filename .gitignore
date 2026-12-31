@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+
+
+# Models / generated artefacts
+reports/figures/*.png
+reports/run_summary.json
+
+# Keep folder placeholders
+!data/raw/.gitkeep
+!data/synthetic/.gitkeep
+!data/processed/.gitkeep
+!reports/figures/.gitkeep
+!models/.gitkeep
+
+# Environment / editors
+.env
+.DS_Store
+.idea/
+.vscode/
+
+# Local only
+hust_report/
+hust_report_slide/
+hust_report_old/
+hust_report_slide_old/
+submission/
+
+# Local downloads of the raw archive
+data/raw/*.zip
