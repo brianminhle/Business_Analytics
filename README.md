@@ -6,8 +6,8 @@ monitoring, a final report and slides.
 
 > **No Jupyter notebooks.** Every analysis is a reproducible Python module or CLI command.
 
-**Read first:** [final report (PDF)](reports/final_report.pdf) ·
-[slides (PPTX)](reports/final_slides.pptx) · [decisions](docs/decisions.md)
+**Read first:** [data dictionary](reports/data_dictionary.md) ·
+[monitoring report](reports/monitoring_report.md) · [decisions](docs/decisions.md)
 
 **Live demo:** [staff app](https://group-25-digital-bank-churn.streamlit.app) · [API documentation](https://churn-api-b89c.onrender.com/docs)
 
@@ -38,7 +38,7 @@ simulated behaviour.
 | 5B. Segments | `segmentation.py` | `reports/segmentation_report.md`, `models/segmenter.joblib` |
 | 6. Deployment | `serving.py`, `api.py`, `app/streamlit_app.py` | API and staff app |
 | 7. Monitoring | `monitoring.py` | `reports/monitoring_report.md`, Monitoring page in the app |
-| 8. Report | `reporting.py`, `slides.py` | `reports/final_report.pdf`, `reports/final_slides.pptx` |
+| 8. Report | `reporting.py`, `slides.py` | `reports/final_report.pdf`, `reports/final_slides.pptx` (built by `report`, not committed) |
 
 Code is in `src/` unless a path is given.
 

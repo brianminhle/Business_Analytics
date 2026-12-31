@@ -13,6 +13,10 @@ htmlcov/
 # Models / generated artefacts
 reports/figures/*.png
 reports/run_summary.json
+reports/final_report.pdf
+reports/final_slides.pptx
+docs/screenshots/*
+!docs/screenshots/lookup.png
 
 # Keep folder placeholders
 !data/raw/.gitkeep
