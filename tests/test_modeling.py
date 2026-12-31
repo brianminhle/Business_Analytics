@@ -4,7 +4,16 @@ import pytest
 
 from src.config import BREAK_EVEN_PROBABILITY
 from src.feature_selection import select_features
-from src.modeling import choose_champion, classification_metrics, cross_validate, expected_value, lift_at, make_pipeline
+from src.modeling import (
+    choose_champion,
+    classification_metrics,
+    cross_validate,
+    expected_value,
+    lift_at,
+    make_pipeline,
+    pilot_size,
+    success_sensitivity,
+)
 from src.pipeline import split_ids
 
 
@@ -12,6 +21,13 @@ def test_break_even_and_expected_value():
     assert BREAK_EVEN_PROBABILITY == pytest.approx(0.1875)
     # one churner (240 of value) and three contacts (45 each)
     assert expected_value([1, 0, 0, 1], [True, True, True, False]) == pytest.approx(105)
+
+
+def test_pilot_size_and_sensitivity():
+    # 50% vs 40%: 7.84 * (0.25 + 0.24) / 0.01 = 384.2
+    assert pilot_size(0.5, 0.2) == 385
+    row = {"contacted": 100, "churners_reached": 50}
+    assert success_sensitivity(row, (0.2,))[0] == pytest.approx((0.2, 0.1875, 7_500))
 
 
 def test_lift_uses_the_highest_scores():

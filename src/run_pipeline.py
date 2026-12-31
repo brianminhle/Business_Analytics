@@ -10,7 +10,6 @@ python -m src.run_pipeline features
 python -m src.run_pipeline train      # feature selection, churn model, segments, serving bundle
 python -m src.run_pipeline monitor    # simulated months, or --batch file.csv for a real batch
 python -m src.run_pipeline experiments  # robustness experiments, about an hour; --only NAME for single ones
-python -m src.run_pipeline report     # final PDF report and PPTX slides
 """
 
 from __future__ import annotations
@@ -174,19 +173,12 @@ def run_experiments_stage(only: list[str] | None = None) -> dict[str, float]:
     return run_experiments(load_model_dataset(), only)
 
 
-def run_report_stage() -> dict[str, str]:
-    from .reporting import build_report
-    from .slides import build_slides
-
-    return {"report": str(build_report()), "slides": str(build_slides())}
-
-
 def run_all() -> dict[str, Any]:
     started = time.time()
     ensure_directories()
 
     LOGGER.info("=" * 70)
-    LOGGER.info("STEP 1/7 — Business understanding & synthetic data generation")
+    LOGGER.info("STEP 1/6 — Business understanding & synthetic data generation")
     LOGGER.info("=" * 70)
     generation = run_data_generation()
 
@@ -197,7 +189,7 @@ def run_all() -> dict[str, Any]:
     validate_all(base, tables, strict=False)
 
     LOGGER.info("=" * 70)
-    LOGGER.info("STEP 2/7 — Cleaning")
+    LOGGER.info("STEP 2/6 — Cleaning")
     LOGGER.info("=" * 70)
     cleaned_base, cleaned_tables, cleaning_log = run_cleaning(base, tables)
     save_json(METRICS_DIR / "cleaning.json", cleaning_log)
@@ -205,31 +197,26 @@ def run_all() -> dict[str, Any]:
     _save_cleaned(cleaned_base, cleaned_tables)
 
     LOGGER.info("=" * 70)
-    LOGGER.info("STEP 3/7 — EDA")
+    LOGGER.info("STEP 3/6 — EDA")
     LOGGER.info("=" * 70)
     eda = run_eda(cleaned_base, cleaned_tables)
     save_json(METRICS_DIR / "eda.json", eda)
 
     LOGGER.info("=" * 70)
-    LOGGER.info("STEP 4/7 — Feature engineering & pipeline smoke test")
+    LOGGER.info("STEP 4/6 — Feature engineering & pipeline smoke test")
     LOGGER.info("=" * 70)
     dataset, feature_summary = run_feature_engineering(cleaned_base, cleaned_tables)
     pipeline_summary = run_pipeline_smoke_test(dataset)
 
     LOGGER.info("=" * 70)
-    LOGGER.info("STEP 5/7 — Churn model and segmentation")
+    LOGGER.info("STEP 5/6 — Churn model and segmentation")
     LOGGER.info("=" * 70)
     training = run_train_stage(dataset)
 
     LOGGER.info("=" * 70)
-    LOGGER.info("STEP 6/7 — Monitoring")
+    LOGGER.info("STEP 6/6 — Monitoring")
     LOGGER.info("=" * 70)
     monitoring = run_monitor_stage()
-
-    LOGGER.info("=" * 70)
-    LOGGER.info("STEP 7/7 — Final report and slides")
-    LOGGER.info("=" * 70)
-    documents = run_report_stage()
 
     elapsed = time.time() - started
     summary = {
@@ -245,7 +232,6 @@ def run_all() -> dict[str, Any]:
         "pipeline": pipeline_summary,
         "training": training,
         "monitoring": monitoring,
-        "documents": documents,
         "elapsed_seconds": round(elapsed, 2),
         "artifacts": {
             "model_dataset": str(MODEL_DATASET_PATH),
@@ -255,7 +241,7 @@ def run_all() -> dict[str, Any]:
         },
     }
     save_json(REPORTS_DIR / "run_summary.json", summary)
-    LOGGER.info("Finished Modules 1-8 in %.1f seconds", elapsed)
+    LOGGER.info("Finished Modules 1-7 in %.1f seconds", elapsed)
     LOGGER.info("Artifacts: %s", summary["artifacts"])
     return summary
 
@@ -266,7 +252,7 @@ def main() -> None:
         "stage",
         nargs="?",
         default="all",
-        choices=["all", "generate", "clean", "eda", "features", "train", "monitor", "experiments", "report"],
+        choices=["all", "generate", "clean", "eda", "features", "train", "monitor", "experiments"],
         help="Pipeline stage to run (default: all, which leaves out the experiments).",
     )
     parser.add_argument("--only", nargs="+", metavar="NAME", help="Run only these experiments (experiments stage only).")
@@ -298,8 +284,6 @@ def main() -> None:
         run_monitor_stage(args.batch)
     elif args.stage == "experiments":
         LOGGER.info("Experiments complete, seconds per experiment: %s", run_experiments_stage(args.only))
-    elif args.stage == "report":
-        LOGGER.info("Report stage complete: %s", run_report_stage())
     else:  # pragma: no cover - argparse protects this
         parser.error(f"Unknown stage: {args.stage}")
 

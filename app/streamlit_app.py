@@ -98,7 +98,7 @@ def show_decision(result: dict[str, Any]) -> None:
                 value_text = f"{value_text:,.0f}"
             arrow = "▲" if driver["contribution"] > 0 else "▼"
             st.markdown(f"{arrow} {driver['label']}: {value_text} ({driver['effect']})")
-        st.caption("Drivers explain the score. They do not show what would change the customer's mind.")
+        st.caption("Drivers explain the score.")
 
 
 def lookup_page() -> None:

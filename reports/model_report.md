@@ -33,6 +33,17 @@ Assumes USD 1,200 lifetime value, 20% campaign success and USD 45 per contact. N
 | Model, top 20% | 400 | 252 | 63.0% | 61.9% | 42,480 |
 | Model, all above 18.75% | 669 | 320 | 47.8% | 78.6% | 46,695 |
 
+The success rate is the least certain assumption. For the 200 customers of the top 10%:
+
+| Success rate | Break-even score | Net value (USD) |
+|---:|---:|---:|
+| 5% | 75.00% | 1,140 |
+| 10% | 37.50% | 11,280 |
+| 20% | 18.75% | 31,560 |
+| 30% | 12.50% | 51,840 |
+
+A pilot with a control group can measure it. To detect a 20% relative drop in churn (two-sided 5% test, 80% power), each group needs 97 customers from the top 10%, or 417 from everyone above the break-even score.
+
 ## Cross-validation comparison (5 folds, training split)
 
 | Model | Features | Imbalance | PR-AUC (± SE) | ROC-AUC | Lift 10% | Precision | Recall | F1 | Brier |

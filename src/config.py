@@ -37,19 +37,12 @@ FEATURE_SELECTION_PATH = REPORTS_DIR / "feature_selection.md"
 MODEL_REPORT_PATH = REPORTS_DIR / "model_report.md"
 SEGMENT_REPORT_PATH = REPORTS_DIR / "segmentation_report.md"
 MONITORING_REPORT_PATH = REPORTS_DIR / "monitoring_report.md"
-METRICS_DIR = REPORTS_DIR / "metrics"  # machine-readable results used by the app, report and slides
-FINAL_REPORT_PATH = REPORTS_DIR / "final_report.pdf"
-SLIDES_PATH = REPORTS_DIR / "final_slides.pptx"
+METRICS_DIR = REPORTS_DIR / "metrics"  # machine-readable results, also read by the app
 
 CHURN_MODEL_PATH = MODELS_DIR / "churn_model.joblib"
 SEGMENTER_PATH = MODELS_DIR / "segmenter.joblib"
 MODEL_METADATA_PATH = MODELS_DIR / "metadata.json"
 SCORED_CUSTOMERS_PATH = PROCESSED_DIR / "scored_customers.parquet"
-
-# Shown in the report and slides. Fill in, then run `python -m src.run_pipeline report`.
-TEAM_MEMBERS: list[str] = []
-LIVE_APP_URL = "https://group-25-digital-bank-churn.streamlit.app"
-LIVE_API_URL = "https://churn-api-b89c.onrender.com"
 
 SYNTHETIC_TABLES = {
     "transactions": "transactions.csv",

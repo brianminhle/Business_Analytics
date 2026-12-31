@@ -1,4 +1,4 @@
-"""One visual style for the figures, the PDF report, the slides and the app."""
+"""One visual style for the figures and the app."""
 
 from __future__ import annotations
 
@@ -15,8 +15,6 @@ from .config import FIGURES_DIR
 INK = "#17302D"
 MUTED = "#5F726F"
 GRID = "#DDE5E3"
-PANEL = "#EEF4F2"
-DEEP = "#0B3B36"
 PRIMARY = "#008A7C"
 ACCENT = "#D9622B"
 # Fixed order: a category keeps its colour in every chart.

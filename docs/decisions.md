@@ -183,3 +183,12 @@ Short records of the decisions that shape the analysis and keep it reproducible.
 - **Consequence:** the served model stays as chosen by D-011. One experiment plants a
   churn signal in the simulated behaviour to see whether we would find it. That
   copy exists in memory only and is never saved or used elsewhere.
+
+## D-021 — The pipeline does not build the final report and slides
+
+- **Decision:** the pipeline no longer builds a PDF report and slides. `reporting.py`,
+  `slides.py` and the `report` stage are removed.
+- **Reason:** the final versions are separate documents. A second, shorter version
+  from code only caused confusion about which one counts.
+- **Consequence:** two calculations that the report quotes moved to `modeling.py` and
+  appear in `reports/model_report.md`: net value by success rate and pilot size.

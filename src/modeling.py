@@ -7,6 +7,7 @@ at the end, by the chosen model and a logistic baseline.
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 from typing import Any
 
@@ -32,6 +33,7 @@ from sklearn.model_selection import ParameterSampler, StratifiedKFold
 from xgboost import XGBClassifier
 
 from .config import (
+    AVG_CLV_USD,
     BREAK_EVEN_PROBABILITY,
     CHURN_MODEL_PATH,
     CONTACT_CAPACITY,
@@ -42,6 +44,7 @@ from .config import (
     N_JOBS,
     RANDOM_SEED,
     RETENTION_CAMPAIGN_COST_USD,
+    RETENTION_SUCCESS_RATE,
     TARGET,
     VALUE_PER_CONTACTED_CHURNER_USD,
 )
@@ -305,6 +308,22 @@ def _campaign_table(y: np.ndarray, p: np.ndarray, p_baseline: np.ndarray, thresh
     ]
 
 
+def success_sensitivity(row: dict[str, Any], rates: tuple[float, ...] = (0.05, 0.10, 0.20, 0.30)) -> list[tuple[float, float, float]]:
+    """(success rate, break-even score, net value) for a fixed contact list."""
+    return [
+        (rate, RETENTION_CAMPAIGN_COST_USD / (AVG_CLV_USD * rate),
+         row["churners_reached"] * AVG_CLV_USD * rate - row["contacted"] * RETENTION_CAMPAIGN_COST_USD)
+        for rate in rates
+    ]
+
+
+def pilot_size(churn_rate: float, reduction: float = RETENTION_SUCCESS_RATE) -> int:
+    """Customers per arm to detect the assumed effect (two-sided 5% test, 80% power)."""
+    treated = churn_rate * (1 - reduction)
+    variance = churn_rate * (1 - churn_rate) + treated * (1 - treated)
+    return math.ceil((1.96 + 0.84) ** 2 * variance / (churn_rate - treated) ** 2)
+
+
 def _calibration_table(y: np.ndarray, p: np.ndarray, bins: int = 10) -> list[dict[str, float]]:
     frame = pd.DataFrame({"y": y, "p": p, "bin": pd.qcut(p, bins, labels=False, duplicates="drop")})
     grouped = frame.groupby("bin").agg(predicted=("p", "mean"), observed=("y", "mean"), customers=("y", "size"))
@@ -415,6 +434,12 @@ def write_model_report(result: dict[str, Any], path: Path = MODEL_REPORT_PATH) -
     ]
     lines += [f"| {r['policy']} | {r['contacted']:,} | {r['churners_reached']:,} | {r['precision']:.1%} | {r['recall']:.1%} | {r['net_value']:,.0f} |"
               for r in result["campaign"]]
+    top, above = (next(r for r in result["campaign"] if r["policy"].startswith(f"Model, {name}")) for name in ("top 10%", "all above"))
+    lines += ["", f"The success rate is the least certain assumption. For the {top['contacted']} customers of the top 10%:", "",
+              "| Success rate | Break-even score | Net value (USD) |", "|---:|---:|---:|"]
+    lines += [f"| {rate:.0%} | {break_even:.2%} | {value:,.0f} |" for rate, break_even, value in success_sensitivity(top)]
+    lines += ["", f"A pilot with a control group can measure it. To detect a {RETENTION_SUCCESS_RATE:.0%} relative drop in churn (two-sided 5% test, 80% power), each "
+              f"group needs {pilot_size(top['precision'])} customers from the top 10%, or {pilot_size(above['precision'])} from everyone above the break-even score."]
     lines += ["", f"## Cross-validation comparison ({CV_FOLDS} folds, training split)", "",
               "| Model | Features | Imbalance | PR-AUC (± SE) | ROC-AUC | Lift 10% | Precision | Recall | F1 | Brier |",
               "|---|---|---|---:|---:|---:|---:|---:|---:|---:|"]

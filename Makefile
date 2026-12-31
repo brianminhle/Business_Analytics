@@ -1,11 +1,11 @@
 PYTHON ?= python3
 
-.PHONY: help install all generate clean eda features train monitor experiments report api app test
+.PHONY: help install all generate clean eda features train monitor experiments api app test
 
 help:
 	@echo "Targets:"
 	@echo "  make install   Install Python dependencies"
-	@echo "  make all       Run Modules 1-8 end-to-end"
+	@echo "  make all       Run Modules 1-7 end-to-end"
 	@echo "  make generate  Generate synthetic data + dictionary"
 	@echo "  make clean     Clean base + synthetic tables"
 	@echo "  make eda       Generate EDA figures and insights"
@@ -13,7 +13,6 @@ help:
 	@echo "  make train     Select features, train, segment, write serving bundle"
 	@echo "  make monitor   Drift and performance report"
 	@echo "  make experiments  Robustness experiments, about an hour"
-	@echo "  make report    Final PDF report and PPTX slides"
 	@echo "  make api       Serve the API on port 8000"
 	@echo "  make app       Open the staff app"
 	@echo "  make test      Run pytest"
@@ -44,9 +43,6 @@ monitor:
 
 experiments:
 	$(PYTHON) -m src.run_pipeline experiments
-
-report:
-	$(PYTHON) -m src.run_pipeline report
 
 api:
 	$(PYTHON) -m uvicorn src.api:app --port 8000
