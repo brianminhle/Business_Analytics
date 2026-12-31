@@ -9,7 +9,7 @@ monitoring, a final report and slides.
 **Read first:** [final report (PDF)](reports/final_report.pdf) ·
 [slides (PPTX)](reports/final_slides.pptx) · [decisions](docs/decisions.md)
 
-**Live demo:** _add the Streamlit and Render links here after deployment (section 6)._
+**Live demo:** [staff app](https://group-25-digital-bank-churn.streamlit.app) · [API documentation](https://churn-api-b89c.onrender.com/docs)
 
 ## Main results
 

@@ -19,15 +19,21 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.config import PSI_ALERT, PSI_WARNING  # noqa: E402
-from src.plotting import ACCENT, MUTED, PRIMARY, STATUS  # noqa: E402
-from src.segmentation import SEGMENT_COLORS, SEGMENT_FEATURES  # noqa: E402
+from src.plotting import STATUS  # noqa: E402
+from src.segmentation import ASSISTED, ENGAGED, LIGHT, QUIET, SEGMENT_FEATURES, UNHAPPY  # noqa: E402
 from src.serving import FEATURE_LABELS, ChurnService  # noqa: E402
 
 COUNTRIES = ["France", "Germany", "Spain"]
 RISK_ICON = {"High": "🔴", "Medium": "🟠", "Low": "🟢"}
 DECISION_ICON = {"ok": "🟢", "warning": "🟡", "investigate": "🟠", "retrain": "🔴", "insufficient": "⚪"}
 
-st.set_page_config(page_title="Retention desk", page_icon="🏦", layout="wide")
+# App colours; the theme itself is in .streamlit/config.toml. Report figures keep the palette in src/plotting.py.
+PRIMARY, ACCENT, MUTED = "#BD2034", "#287EB0", "#636B70"
+SEGMENT_COLORS = {QUIET: PRIMARY, UNHAPPY: "#B47D27", ENGAGED: "#0E877B", ASSISTED: "#78449D", LIGHT: ACCENT}
+LOGO = str(Path(__file__).parent / "static" / "hust-logo.png")
+
+st.set_page_config(page_title="Retention desk", page_icon=LOGO, layout="wide")
+st.logo(LOGO, size="large")
 
 
 class ApiClient:
@@ -255,6 +261,4 @@ PAGES = [
     st.Page(monitoring_page, title="Monitoring", icon=":material/monitoring:", url_path="monitoring"),
 ]
 navigation = st.navigation(PAGES)
-with st.sidebar:
-    st.caption("Course project. Profiles come from a public Kaggle dataset; behaviour is simulated. Scores support a decision by staff; they do not replace it.")
 navigation.run()

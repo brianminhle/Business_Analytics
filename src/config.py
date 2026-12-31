@@ -48,8 +48,8 @@ SCORED_CUSTOMERS_PATH = PROCESSED_DIR / "scored_customers.parquet"
 
 # Shown in the report and slides. Fill in, then run `python -m src.run_pipeline report`.
 TEAM_MEMBERS: list[str] = []
-LIVE_APP_URL = ""
-LIVE_API_URL = ""
+LIVE_APP_URL = "https://group-25-digital-bank-churn.streamlit.app"
+LIVE_API_URL = "https://churn-api-b89c.onrender.com"
 
 SYNTHETIC_TABLES = {
     "transactions": "transactions.csv",

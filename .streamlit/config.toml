@@ -1,8 +1,38 @@
+[server]
+enableStaticServing = true  # serves the fonts in app/static
+
 [theme]
 base = "light"
-primaryColor = "#008A7C"
-textColor = "#17302D"
-secondaryBackgroundColor = "#EEF4F2"
+primaryColor = "#BD2034"
+backgroundColor = "#F5F5F6"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#2E3437"
+linkColor = "#BD2034"
+borderColor = "#E0E1E4"
+showWidgetBorder = true
+dataframeHeaderBackgroundColor = "#F4F4F6"
+baseRadius = "3px"
+font = "Lato, Arial, sans-serif"
+headingFont = "'TeX Gyre Adventor', Lato, sans-serif"
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#FFF0F2"
+
+[[theme.fontFaces]]
+family = "Lato"
+url = "app/static/Lato-Regular.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Lato"
+url = "app/static/Lato-Bold.woff2"
+weight = 700
+
+[[theme.fontFaces]]
+family = "TeX Gyre Adventor"
+url = "app/static/TeXGyreAdventor-Bold.otf"
+weight = 700
 
 [browser]
 gatherUsageStats = false
