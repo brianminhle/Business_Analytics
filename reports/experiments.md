@@ -72,7 +72,7 @@ The 118 features come in 12 families. We test each family alone, added to the te
 |---|---:|---:|---:|---:|
 | Kaggle fields | 10 | 0.468 | 0.689 | 0.705 |
 | All Kaggle-based | 27 | 0.689 (**+0.221** better) | 0.681 (-0.007) | 0.694 (**-0.011** worse) |
-| Simulated only | 91 | 0.457 (-0.011) | 0.458 (**-0.231** worse) | 0.473 (**-0.231** worse) |
+| Simulated only | 91 | 0.456 (-0.011) | 0.458 (**-0.231** worse) | 0.476 (**-0.229** worse) |
 | Kaggle fields + simulated | 101 | 0.488 (**+0.020** better) | 0.606 (**-0.083** worse) | 0.682 (**-0.023** worse) |
 | All features | 118 | 0.674 (**+0.206** better) | 0.664 (**-0.025** worse) | 0.678 (**-0.027** worse) |
 
@@ -97,7 +97,7 @@ The 118 features come in 12 families. We test each family alone, added to the te
 | Step | Logistic | Random Forest | XGBoost |
 |---|---:|---:|---:|
 | Risk patterns and ratios on top of the Kaggle fields | +0.221 (+0.191 to +0.251) | -0.007 (-0.015 to +0.001) | -0.011 (-0.019 to -0.004) |
-| Simulated behaviour on top of the Kaggle fields | +0.020 (+0.007 to +0.032) | -0.083 (-0.100 to -0.066) | -0.023 (-0.034 to -0.012) |
+| Simulated behaviour on top of the Kaggle fields | +0.020 (+0.007 to +0.032) | -0.083 (-0.100 to -0.066) | -0.023 (-0.035 to -0.012) |
 | Simulated behaviour on top of all Kaggle-based features | -0.015 (-0.019 to -0.010) | -0.018 (-0.028 to -0.007) | -0.016 (-0.024 to -0.007) |
 
 The simulated behaviour is drawn from the Kaggle profile plus noise, so it cannot hold new information about churn. The last row confirms it: once the Kaggle fields are combined well, behaviour changes the PR-AUC by -0.015 (logistic) and -0.016 (XGBoost). On top of the plain Kaggle fields it changes logistic regression by +0.020, because the generator already combines age, products and activity. With real transactions the result could be different.
@@ -107,12 +107,12 @@ The simulated behaviour is drawn from the Kaggle profile plus noise, so it canno
 
 | Family | Data | Features | Logistic | Random Forest | XGBoost |
 |---|---:|---:|---:|---:|---:|
-| Profile | Kaggle | 10 | -0.003 | **-0.018** worse | **-0.013** worse |
+| Profile | Kaggle | 10 | -0.002 | **-0.018** worse | **-0.013** worse |
 | Profile ratios | Kaggle | 7 | -0.003 | +0.000 | -0.000 |
-| Risk patterns | Kaggle | 10 | **-0.169** worse | **-0.050** worse | +0.005 |
+| Risk patterns | Kaggle | 10 | **-0.169** worse | **-0.051** worse | +0.005 |
 | Level of use | simulated | 13 | +0.002 | +0.004 | -0.000 |
 | Trend | simulated | 11 | **+0.003** better | +0.002 | +0.001 |
-| Regularity | simulated | 5 | +0.001 | +0.001 | -0.000 |
+| Regularity | simulated | 5 | +0.001 | +0.002 | -0.000 |
 | Money flow | simulated | 16 | +0.003 | -0.001 | +0.003 |
 | App use | simulated | 16 | +0.003 | +0.003 | +0.001 |
 | Service problems | simulated | 12 | +0.001 | -0.000 | -0.001 |
