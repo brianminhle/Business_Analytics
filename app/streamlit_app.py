@@ -24,8 +24,8 @@ from src.segmentation import ASSISTED, ENGAGED, LIGHT, QUIET, SEGMENT_FEATURES, 
 from src.serving import FEATURE_LABELS, ChurnService  # noqa: E402
 
 COUNTRIES = ["France", "Germany", "Spain"]
-RISK_ICON = {"High": "🔴", "Medium": "🟠", "Low": "🟢"}
-DECISION_ICON = {"ok": "🟢", "warning": "🟡", "investigate": "🟠", "retrain": "🔴", "insufficient": "⚪"}
+RISK_COLOR = {"High": "red", "Medium": "orange", "Low": "green"}
+DECISION_COLOR = {"ok": "green", "warning": "orange", "investigate": "orange", "retrain": "red", "insufficient": "gray"}
 
 # App colours; the theme itself is in .streamlit/config.toml. Report figures keep the palette in src/plotting.py.
 PRIMARY, ACCENT, MUTED = "#BD2034", "#287EB0", "#636B70"
@@ -81,7 +81,7 @@ def backend() -> ChurnService | ApiClient:
 def show_decision(result: dict[str, Any]) -> None:
     risk, value, segment = st.columns([4, 5, 9])
     risk_text = ">99%" if result["churn_probability"] > 0.99 else f"{result['churn_probability']:.0%}"
-    risk.metric(f"Churn risk: {RISK_ICON[result['risk_band']]} {result['risk_band']}", risk_text)
+    risk.metric(f"Churn risk: :{RISK_COLOR[result['risk_band']]}[**{result['risk_band']}**]", risk_text)
     value.metric("Expected value of a contact", f"${result['expected_value']:,.0f}")
     segment.metric("Segment", result["segment"] or "Needs behaviour data")
     message = f"**{'Contact' if result['contact'] else 'Do not contact'}.** {result['recommended_action']}."
@@ -218,7 +218,8 @@ def monitoring_page() -> None:
     month = st.selectbox("Month", [row["month"] for row in history], index=len(history) - 1)
     row = next(r for r in history if r["month"] == month)
     now, base = row["performance"], data["baseline"]
-    st.subheader(f"{DECISION_ICON[row['decision']]} {data['decisions'][row['decision']]}")
+    short, colon, detail = data["decisions"][row["decision"]].partition(":")
+    st.subheader(f":{DECISION_COLOR[row['decision']]}[{short}]{colon}{detail}")
     st.caption(f"Planted change: {row['scenario']}." + (f" Trigger: {'; '.join(row['reasons'])}." if row["reasons"] else ""))
     cards = st.columns(4)
     cards[0].metric("ROC-AUC", f"{now['roc_auc']:.3f}", f"{now['roc_auc'] - base['roc_auc']:+.3f} vs training")
@@ -248,7 +249,7 @@ def monitoring_page() -> None:
         tooltip=["month", "metric", alt.Tooltip("value", format=".3f")],
     )
     right.altair_chart(chart.properties(height=420), width="stretch")
-    st.dataframe(pd.DataFrame([{"Month": r["month"], "Planted change": r["scenario"], "Decision": f"{DECISION_ICON[r['decision']]} {r['decision']}",
+    st.dataframe(pd.DataFrame([{"Month": r["month"], "Planted change": r["scenario"], "Decision": data["decisions"][r["decision"]].partition(":")[0],
                                 "Score PSI": round(r["score_psi"], 3), "ROC-AUC": round(r["performance"]["roc_auc"], 3),
                                 "Recall": round(r["performance"]["recall"], 3)} for r in history]), hide_index=True, width="stretch")
 
