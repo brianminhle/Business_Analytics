@@ -1,0 +1,1114 @@
+{
+  "seeds": 20,
+  "rows": [
+    {
+      "seed": 1,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.48921991158305056,
+      "gain": 0.02029964833290836
+    },
+    {
+      "seed": 1,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.45235398348381944
+    },
+    {
+      "seed": 1,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6017564272015555,
+      "gain": -0.08245746854822097
+    },
+    {
+      "seed": 1,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.4568410759354366
+    },
+    {
+      "seed": 1,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6732261039356966,
+      "gain": -0.028383384656302614
+    },
+    {
+      "seed": 1,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.47597305293539305
+    },
+    {
+      "seed": 2,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.49643892920876664,
+      "gain": 0.027518665958624476
+    },
+    {
+      "seed": 2,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.4587227359950831
+    },
+    {
+      "seed": 2,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6028102845361037,
+      "gain": -0.08140361121367275
+    },
+    {
+      "seed": 2,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.4558958934687277
+    },
+    {
+      "seed": 2,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6819657429184225,
+      "gain": -0.019643745673576695
+    },
+    {
+      "seed": 2,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.4865285530296693
+    },
+    {
+      "seed": 3,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.4887379992407939,
+      "gain": 0.01981773599065175
+    },
+    {
+      "seed": 3,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.44138914493009473
+    },
+    {
+      "seed": 3,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.5986747352499372,
+      "gain": -0.08553916049983931
+    },
+    {
+      "seed": 3,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.44966562531304205
+    },
+    {
+      "seed": 3,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6778793396421097,
+      "gain": -0.023730148949889517
+    },
+    {
+      "seed": 3,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.4600000274444033
+    },
+    {
+      "seed": 4,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.4823304963786527,
+      "gain": 0.013410233128510552
+    },
+    {
+      "seed": 4,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.44657505956984805
+    },
+    {
+      "seed": 4,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.5994751455354042,
+      "gain": -0.08473875021437242
+    },
+    {
+      "seed": 4,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.45498973946683857
+    },
+    {
+      "seed": 4,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6733524371948179,
+      "gain": -0.02825705139718133
+    },
+    {
+      "seed": 4,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.4814624159070844
+    },
+    {
+      "seed": 5,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.4815760684315606,
+      "gain": 0.012655805181418445
+    },
+    {
+      "seed": 5,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.44124126435048633
+    },
+    {
+      "seed": 5,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6000689910157797,
+      "gain": -0.08414490473399679
+    },
+    {
+      "seed": 5,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.44768449511074254
+    },
+    {
+      "seed": 5,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6756166970500985,
+      "gain": -0.025992791541900595
+    },
+    {
+      "seed": 5,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.4746819136869972
+    },
+    {
+      "seed": 6,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.4894279681174316,
+      "gain": 0.020507704867289433
+    },
+    {
+      "seed": 6,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.45652600848290437
+    },
+    {
+      "seed": 6,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6038900812612236,
+      "gain": -0.08032381448855311
+    },
+    {
+      "seed": 6,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.46833827729086763
+    },
+    {
+      "seed": 6,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6842810146107918,
+      "gain": -0.017328473981207314
+    },
+    {
+      "seed": 6,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.4855828870983343
+    },
+    {
+      "seed": 7,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.5054005714450808,
+      "gain": 0.036480308194938624
+    },
+    {
+      "seed": 7,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.47164969235436294
+    },
+    {
+      "seed": 7,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.600253513414792,
+      "gain": -0.0839603823349846
+    },
+    {
+      "seed": 7,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.46985931166542005
+    },
+    {
+      "seed": 7,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6823556213737236,
+      "gain": -0.019253867218275555
+    },
+    {
+      "seed": 7,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.49804261905885266
+    },
+    {
+      "seed": 8,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.4873135450035847,
+      "gain": 0.018393281753442525
+    },
+    {
+      "seed": 8,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.4468610728173156
+    },
+    {
+      "seed": 8,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.601492414474475,
+      "gain": -0.08272148127530148
+    },
+    {
+      "seed": 8,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.4484294107459242
+    },
+    {
+      "seed": 8,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6740448920439289,
+      "gain": -0.027564596548070308
+    },
+    {
+      "seed": 8,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.4883111264793899
+    },
+    {
+      "seed": 9,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.49075576952989525,
+      "gain": 0.021835506279753093
+    },
+    {
+      "seed": 9,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.45637378246475835
+    },
+    {
+      "seed": 9,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6001714112706258,
+      "gain": -0.08404248447915079
+    },
+    {
+      "seed": 9,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.4602578563055082
+    },
+    {
+      "seed": 9,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.677518751936683,
+      "gain": -0.024090736655316115
+    },
+    {
+      "seed": 9,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.4840138782694135
+    },
+    {
+      "seed": 10,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.4809564514101365,
+      "gain": 0.01203618815999431
+    },
+    {
+      "seed": 10,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.4422992642286874
+    },
+    {
+      "seed": 10,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6034796681191912,
+      "gain": -0.08073422763058538
+    },
+    {
+      "seed": 10,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.4492356349863176
+    },
+    {
+      "seed": 10,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6834655688509115,
+      "gain": -0.018143919741087665
+    },
+    {
+      "seed": 10,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.4659057687612044
+    },
+    {
+      "seed": 11,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.4865699787050719,
+      "gain": 0.01764971545492976
+    },
+    {
+      "seed": 11,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.4461404071018621
+    },
+    {
+      "seed": 11,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6044129349183114,
+      "gain": -0.07980096083146519
+    },
+    {
+      "seed": 11,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.45477412773545767
+    },
+    {
+      "seed": 11,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6819378627773742,
+      "gain": -0.019671625814624828
+    },
+    {
+      "seed": 11,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.4706394244174593
+    },
+    {
+      "seed": 12,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.49088489724203893,
+      "gain": 0.021964633991896732
+    },
+    {
+      "seed": 12,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.4549124728618579
+    },
+    {
+      "seed": 12,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.5983797795326128,
+      "gain": -0.08583411621716382
+    },
+    {
+      "seed": 12,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.45452827419849384
+    },
+    {
+      "seed": 12,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6771832136185252,
+      "gain": -0.024426274973474094
+    },
+    {
+      "seed": 12,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.4828009254719456
+    },
+    {
+      "seed": 13,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.5016101640694618,
+      "gain": 0.03268990081931966
+    },
+    {
+      "seed": 13,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.471628950512776
+    },
+    {
+      "seed": 13,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6085034928548476,
+      "gain": -0.07571040289492889
+    },
+    {
+      "seed": 13,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.4684574704207827
+    },
+    {
+      "seed": 13,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6809982345340816,
+      "gain": -0.020611254057917573
+    },
+    {
+      "seed": 13,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.4913997018077468
+    },
+    {
+      "seed": 14,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.4840868829374664,
+      "gain": 0.015166619687324145
+    },
+    {
+      "seed": 14,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.4590814231390228
+    },
+    {
+      "seed": 14,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6055124360168221,
+      "gain": -0.07870145973295439
+    },
+    {
+      "seed": 14,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.4719963587749558
+    },
+    {
+      "seed": 14,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6781402596848607,
+      "gain": -0.023469228907138408
+    },
+    {
+      "seed": 14,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.50018542520724
+    },
+    {
+      "seed": 15,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.4985693529786886,
+      "gain": 0.029649089728546463
+    },
+    {
+      "seed": 15,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.46338994745354034
+    },
+    {
+      "seed": 15,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.611853449451682,
+      "gain": -0.0723604462980946
+    },
+    {
+      "seed": 15,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.4583594876468549
+    },
+    {
+      "seed": 15,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.677121036324315,
+      "gain": -0.024488452267684212
+    },
+    {
+      "seed": 15,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.4886193436430665
+    },
+    {
+      "seed": 16,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.48449563021044373,
+      "gain": 0.015575366960301562
+    },
+    {
+      "seed": 16,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.4365720489645192
+    },
+    {
+      "seed": 16,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6039786353986093,
+      "gain": -0.08023526035116717
+    },
+    {
+      "seed": 16,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.45364943666294966
+    },
+    {
+      "seed": 16,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6748861723872261,
+      "gain": -0.026723316204773084
+    },
+    {
+      "seed": 16,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.47234157556074957
+    },
+    {
+      "seed": 17,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.485038334725579,
+      "gain": 0.01611807147543689
+    },
+    {
+      "seed": 17,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.43923522512421415
+    },
+    {
+      "seed": 17,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6007274687871069,
+      "gain": -0.08348642696266954
+    },
+    {
+      "seed": 17,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.43862701272516896
+    },
+    {
+      "seed": 17,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6758743464442117,
+      "gain": -0.02573514214778736
+    },
+    {
+      "seed": 17,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.4585235351848566
+    },
+    {
+      "seed": 18,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.4874910890572055,
+      "gain": 0.018570825807063252
+    },
+    {
+      "seed": 18,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.44391462871250315
+    },
+    {
+      "seed": 18,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.5990817307812125,
+      "gain": -0.08513216496856404
+    },
+    {
+      "seed": 18,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.4399789058856232
+    },
+    {
+      "seed": 18,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6783624429899694,
+      "gain": -0.023247045602029705
+    },
+    {
+      "seed": 18,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.4664867981774748
+    },
+    {
+      "seed": 19,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.491197294388518,
+      "gain": 0.022277031138375914
+    },
+    {
+      "seed": 19,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.44401640848695345
+    },
+    {
+      "seed": 19,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.60402291247779,
+      "gain": -0.08019098327198662
+    },
+    {
+      "seed": 19,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.45384437587266235
+    },
+    {
+      "seed": 19,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6796819605318115,
+      "gain": -0.02192752806018765
+    },
+    {
+      "seed": 19,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.4831628537514147
+    },
+    {
+      "seed": 20,
+      "model": "logistic",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.49063611076229713,
+      "gain": 0.02171584751215495
+    },
+    {
+      "seed": 20,
+      "model": "logistic",
+      "columns": "Simulated only",
+      "pr_auc": 0.4533810420262916
+    },
+    {
+      "seed": 20,
+      "model": "random_forest",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.5995965798947808,
+      "gain": -0.08461731585499592
+    },
+    {
+      "seed": 20,
+      "model": "random_forest",
+      "columns": "Simulated only",
+      "pr_auc": 0.45096315705542533
+    },
+    {
+      "seed": 20,
+      "model": "xgboost",
+      "columns": "Kaggle fields + simulated",
+      "pr_auc": 0.6780627082904618,
+      "gain": -0.02354678030153732
+    },
+    {
+      "seed": 20,
+      "model": "xgboost",
+      "columns": "Simulated only",
+      "pr_auc": 0.48166677668493607
+    }
+  ],
+  "summary": [
+    {
+      "model": "logistic",
+      "mean_gain": 0.020716609021144045,
+      "min_gain": 0.01203618815999431,
+      "max_gain": 0.036480308194938624,
+      "seeds_with_gain": 20,
+      "kaggle": 0.4689202632501422
+    },
+    {
+      "model": "random_forest",
+      "mean_gain": -0.08180679114013341,
+      "min_gain": -0.08583411621716382,
+      "max_gain": -0.0723604462980946,
+      "seeds_with_gain": 0,
+      "kaggle": 0.6842138957497765
+    },
+    {
+      "model": "xgboost",
+      "mean_gain": -0.0233117682349981,
+      "min_gain": -0.028383384656302614,
+      "max_gain": -0.017328473981207314,
+      "seeds_with_gain": 0,
+      "kaggle": 0.7016094885919992
+    }
+  ],
+  "segments": [
+    {
+      "seed": 1,
+      "k": 3,
+      "silhouette": 0.312206306977764,
+      "stability": 0.9939135145523599,
+      "smallest": 0.174125,
+      "churn": {
+        "Engaged Regulars": 0.12462497115162705,
+        "Quiet Accounts": 0.35883905013192613,
+        "Recent Complainers": 0.19669777458722182
+      },
+      "gap": 0.23421407898029908,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.2232794846708041
+    },
+    {
+      "seed": 2,
+      "k": 3,
+      "silhouette": 0.31181239886894363,
+      "stability": 0.9795971938940589,
+      "smallest": 0.177875,
+      "churn": {
+        "Engaged Regulars": 0.12748073780060706,
+        "Quiet Accounts": 0.3421970357454228,
+        "Recent Complainers": 0.2101194659170766
+      },
+      "gap": 0.21471629794481575,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.20497077029324728
+    },
+    {
+      "seed": 3,
+      "k": 3,
+      "silhouette": 0.3207033502238521,
+      "stability": 0.9942643966729847,
+      "smallest": 0.1815,
+      "churn": {
+        "Engaged Regulars": 0.13241285649615211,
+        "Quiet Accounts": 0.35492957746478876,
+        "Recent Complainers": 0.19903581267217632
+      },
+      "gap": 0.22251672096863664,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.219266207960417
+    },
+    {
+      "seed": 4,
+      "k": 3,
+      "silhouette": 0.3110109717927896,
+      "stability": 0.8498116109043241,
+      "smallest": 0.177125,
+      "churn": {
+        "Engaged Regulars": 0.13797009515178976,
+        "Quiet Accounts": 0.35730751498386354,
+        "Recent Complainers": 0.17360621030345802
+      },
+      "gap": 0.21933741983207378,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.21651658611792757
+    },
+    {
+      "seed": 5,
+      "k": 3,
+      "silhouette": 0.31382677532153397,
+      "stability": 0.9368242125842754,
+      "smallest": 0.176,
+      "churn": {
+        "Engaged Regulars": 0.12558465855940132,
+        "Quiet Accounts": 0.35233160621761656,
+        "Recent Complainers": 0.19673295454545456
+      },
+      "gap": 0.22674694765821524,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.21532986424145012
+    },
+    {
+      "seed": 6,
+      "k": 3,
+      "silhouette": 0.31524150301866916,
+      "stability": 0.9873577126861622,
+      "smallest": 0.180875,
+      "churn": {
+        "Engaged Regulars": 0.1259463179628355,
+        "Quiet Accounts": 0.35551504102096626,
+        "Recent Complainers": 0.20801658604008294
+      },
+      "gap": 0.22956872305813075,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.21784959381056646
+    },
+    {
+      "seed": 7,
+      "k": 3,
+      "silhouette": 0.3157824853171245,
+      "stability": 0.9868747233402451,
+      "smallest": 0.175625,
+      "churn": {
+        "Engaged Regulars": 0.12833744671303568,
+        "Quiet Accounts": 0.3578110383536015,
+        "Recent Complainers": 0.2085409252669039
+      },
+      "gap": 0.22947359164056583,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.20859277399622064
+    },
+    {
+      "seed": 8,
+      "k": 3,
+      "silhouette": 0.31929350135461143,
+      "stability": 0.9852805447278309,
+      "smallest": 0.17075,
+      "churn": {
+        "Engaged Regulars": 0.12903225806451613,
+        "Quiet Accounts": 0.3502953203089505,
+        "Recent Complainers": 0.21010248901903367
+      },
+      "gap": 0.22126306224443437,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.2144611859907064
+    },
+    {
+      "seed": 9,
+      "k": 3,
+      "silhouette": 0.3146809430173222,
+      "stability": 0.9914015009133313,
+      "smallest": 0.179125,
+      "churn": {
+        "Engaged Regulars": 0.12514619883040937,
+        "Quiet Accounts": 0.34642233856893545,
+        "Recent Complainers": 0.21004884856943476
+      },
+      "gap": 0.22127613973852608,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.21199460399966302
+    },
+    {
+      "seed": 10,
+      "k": 3,
+      "silhouette": 0.3195995021681224,
+      "stability": 0.9851647335348414,
+      "smallest": 0.176875,
+      "churn": {
+        "Engaged Regulars": 0.1329859537834164,
+        "Quiet Accounts": 0.3482266236757255,
+        "Recent Complainers": 0.2028268551236749
+      },
+      "gap": 0.21524066989230908,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.21524730525668265
+    },
+    {
+      "seed": 11,
+      "k": 3,
+      "silhouette": 0.3165661864335081,
+      "stability": 0.9913419661315274,
+      "smallest": 0.177625,
+      "churn": {
+        "Engaged Regulars": 0.13211845102505695,
+        "Quiet Accounts": 0.35678391959798994,
+        "Recent Complainers": 0.1893033075299085
+      },
+      "gap": 0.22466546857293299,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.2121173460352644
+    },
+    {
+      "seed": 12,
+      "k": 3,
+      "silhouette": 0.316018632160481,
+      "stability": 0.9837573211304125,
+      "smallest": 0.170625,
+      "churn": {
+        "Engaged Regulars": 0.13160312356453835,
+        "Quiet Accounts": 0.34765453748355984,
+        "Recent Complainers": 0.1934065934065934
+      },
+      "gap": 0.2160514139190215,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.21728215012197377
+    },
+    {
+      "seed": 13,
+      "k": 3,
+      "silhouette": 0.31611204496935125,
+      "stability": 0.9867646370226856,
+      "smallest": 0.177625,
+      "churn": {
+        "Engaged Regulars": 0.12319851231985124,
+        "Quiet Accounts": 0.3570487483530962,
+        "Recent Complainers": 0.2019704433497537
+      },
+      "gap": 0.23385023603324495,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.22151128292420863
+    },
+    {
+      "seed": 14,
+      "k": 3,
+      "silhouette": 0.3148125640690582,
+      "stability": 0.9863824805300407,
+      "smallest": 0.17525,
+      "churn": {
+        "Engaged Regulars": 0.12356189599631845,
+        "Quiet Accounts": 0.3663410301953819,
+        "Recent Complainers": 0.19115549215406563
+      },
+      "gap": 0.24277913419906344,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.2086222386043249
+    },
+    {
+      "seed": 15,
+      "k": 3,
+      "silhouette": 0.31403884779680846,
+      "stability": 0.9821563868520651,
+      "smallest": 0.171375,
+      "churn": {
+        "Engaged Regulars": 0.13083257090576395,
+        "Quiet Accounts": 0.35445281346920693,
+        "Recent Complainers": 0.18818380743982493
+      },
+      "gap": 0.22362024256344298,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.20637676585702117
+    },
+    {
+      "seed": 16,
+      "k": 3,
+      "silhouette": 0.3148171930689909,
+      "stability": 0.9142805853503582,
+      "smallest": 0.17325,
+      "churn": {
+        "Engaged Regulars": 0.12783459315251222,
+        "Quiet Accounts": 0.3676748582230624,
+        "Recent Complainers": 0.19985569985569984
+      },
+      "gap": 0.23984026507055017,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.21324370445150526
+    },
+    {
+      "seed": 17,
+      "k": 3,
+      "silhouette": 0.3169292539009366,
+      "stability": 0.9064214043962682,
+      "smallest": 0.17325,
+      "churn": {
+        "Engaged Regulars": 0.1322369903131336,
+        "Quiet Accounts": 0.3508045977011494,
+        "Recent Complainers": 0.20202020202020202
+      },
+      "gap": 0.2185676073880158,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.22448136969591612
+    },
+    {
+      "seed": 18,
+      "k": 3,
+      "silhouette": 0.31920050065206296,
+      "stability": 0.9900078258245456,
+      "smallest": 0.18075,
+      "churn": {
+        "Engaged Regulars": 0.12616929044033767,
+        "Quiet Accounts": 0.35605711653615846,
+        "Recent Complainers": 0.21023513139695713
+      },
+      "gap": 0.22988782609582079,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.21398015277546284
+    },
+    {
+      "seed": 19,
+      "k": 3,
+      "silhouette": 0.31381689321593437,
+      "stability": 0.9862763386353801,
+      "smallest": 0.180375,
+      "churn": {
+        "Engaged Regulars": 0.12833486660533577,
+        "Quiet Accounts": 0.3467632412856496,
+        "Recent Complainers": 0.21205821205821207
+      },
+      "gap": 0.21842837468031384,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.21855281562935114
+    },
+    {
+      "seed": 20,
+      "k": 3,
+      "silhouette": 0.3153100404263563,
+      "stability": 0.9791142069537508,
+      "smallest": 0.175875,
+      "churn": {
+        "Engaged Regulars": 0.12995495495495496,
+        "Quiet Accounts": 0.36089177891314445,
+        "Recent Complainers": 0.19616204690831557
+      },
+      "gap": 0.23093682395818949,
+      "highest": "Quiet Accounts",
+      "agreement_k3": 0.2074422326170139
+    }
+  ],
+  "fits": 615
+}

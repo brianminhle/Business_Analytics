@@ -14,10 +14,15 @@ import numpy as np
 import pandas as pd
 
 from .config import CLEANING_LOG_PATH, ID_COL, TARGET, VALID_RANGES
-from .data_generation import CHANNELS, COMPLAINT_TYPES, GEOGRAPHIES, NO_CHANNEL
+from .data_generation import CHANNELS, COMPLAINT_TYPES, EXTRA_PRODUCTS, GEOGRAPHIES, NO_CHANNEL, REFERENCE_MONTH_END
 from .utils import get_logger
+from .validation import ledger_gap
 
 LOGGER = get_logger(__name__)
+
+# Sign of each amount in: opening + salary + transfers in - spending - transfers out - closing = 0
+LEDGER_SIGNS = {"balance_open": 1, "income_in": 1, "transfer_in": 1, "txn_amount": -1, "transfer_out": -1, "balance_eom": -1}
+LEDGER_LIMITS = {"income_in": 100_000, "txn_amount": 500_000}  # USD; 1,000,000 for the others
 
 
 def _profile(df: pd.DataFrame) -> dict[str, int]:
@@ -48,6 +53,19 @@ def _step(
         "after_missing": int(after.isna().sum().sum()),
         "decision": decision,
     }
+
+
+def _changed_cells(before: pd.DataFrame, after: pd.DataFrame) -> int:
+    """Cells with a new value. A difference below 0.01 is rounding, and a gap that stays a gap is no change."""
+    changed = 0
+    for column in after.columns:
+        old, new = before.loc[after.index, column], after[column]
+        if pd.api.types.is_numeric_dtype(new):
+            same = np.isclose(pd.to_numeric(old, errors="coerce").astype(float), new.astype(float), rtol=0, atol=0.01, equal_nan=True)
+        else:
+            same = (old == new) | (old.isna() & new.isna())
+        changed += int((~np.asarray(same, dtype=bool)).sum())
+    return changed
 
 
 def _drop_orphans(df: pd.DataFrame, base_ids: set[int], steps: list[dict[str, Any]]) -> pd.DataFrame:
@@ -255,6 +273,51 @@ def clean_base(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]]:
     return df.reset_index(drop=True), log
 
 
+def repair_ledger(transactions: pd.DataFrame) -> pd.DataFrame:
+    """Restore impossible or missing amounts from the other amounts of the same customer.
+
+    A balance also appears in the neighbouring month, and the monthly ledger gives any single
+    missing amount exactly. If two amounts of one month are lost, flows become 0 and the rest is
+    booked as a transfer. A month that does not add up although every amount looks valid is left
+    alone: nobody can tell which figure is wrong, so validation stops the run.
+    """
+    df = transactions.sort_values([ID_COL, "month"], kind="stable").copy()
+    columns = list(LEDGER_SIGNS)
+    for column in columns:
+        values = pd.to_numeric(df[column], errors="coerce").astype(float)
+        df[column] = values.where(values.between(0, LEDGER_LIMITS.get(column, 1_000_000)))
+    lost = df[columns].isna()
+    if not lost.to_numpy().any():
+        return df.sort_index()
+
+    by_customer = df.groupby(ID_COL, sort=False)
+    df["balance_open"] = df["balance_open"].fillna(by_customer["balance_eom"].shift())
+    df["balance_eom"] = df["balance_eom"].fillna(by_customer["balance_open"].shift(-1))
+    for column, sign in LEDGER_SIGNS.items():
+        others = [name for name in columns if name != column]
+        rest = sum(LEDGER_SIGNS[name] * df[name] for name in others)  # stays missing if another amount is missing
+        df[column] = df[column].fillna((-sign * rest).round(2).clip(lower=0))
+    unresolved = df[columns].isna().any(axis=1)
+    df[columns] = df[columns].fillna(0.0)
+    gap = ledger_gap(df).round(2).where(unresolved, 0.0)
+    df["transfer_out"] += gap.clip(lower=0)
+    df["transfer_in"] += (-gap).clip(lower=0)
+    return df.sort_index()
+
+
+def summarise_complaints(events: pd.DataFrame, customer_ids: pd.Series) -> pd.DataFrame:
+    """Recount the customer summary from the dated complaints."""
+    ordered = events.sort_values(["opened_on", "complaint_id"])
+    grouped = ordered.groupby(ID_COL)
+    summary = pd.DataFrame({
+        "complaint_count_6m": grouped.size(), "complaint_type": grouped["complaint_type"].last(),
+        "resolved_rate": (grouped["resolved_on"].count() / grouped.size()).round(4),
+        "avg_resolution_days": grouped["resolution_days"].mean().round(2),
+    }).reindex(customer_ids)
+    summary = summary.fillna({"complaint_count_6m": 0, "complaint_type": "none", "resolved_rate": 1.0, "avg_resolution_days": 0.0})
+    return summary.astype({"complaint_count_6m": int}).rename_axis(ID_COL).reset_index()
+
+
 def clean_synthetic(
     tables: dict[str, pd.DataFrame],
     base_ids: set[int],
@@ -275,14 +338,15 @@ def clean_synthetic(
 
     before = df.copy()
     df["txn_count"] = pd.to_numeric(df["txn_count"], errors="coerce").fillna(0).clip(0, 200).round().astype(int)
-    df["txn_amount"] = pd.to_numeric(df["txn_amount"], errors="coerce").fillna(0).clip(0, 500_000)
+    df["month"] = pd.to_datetime(df["month"], errors="coerce")
+    df = repair_ledger(df)
     df["avg_txn_value"] = (df["txn_amount"] / df["txn_count"].replace(0, np.nan)).fillna(0).clip(0, 50_000)
-    df["balance_eom"] = pd.to_numeric(df["balance_eom"], errors="coerce").fillna(0).clip(0, 1_000_000)
+    for column, high in {"failed_count": 100, "active_days": 31, "last_txn_day": 31, "weekend_count": 200}.items():
+        df[column] = pd.to_numeric(df[column], errors="coerce").fillna(0).clip(0, high).round().astype(int)
     df["dominant_channel"] = df["dominant_channel"].where(df["dominant_channel"].isin(CHANNELS), "mobile")
     df.loc[df["txn_count"] == 0, "dominant_channel"] = NO_CHANNEL
-    df["month"] = pd.to_datetime(df["month"], errors="coerce")
     df = df.dropna(subset=["month"]).copy()
-    steps.append(_step("clip_ranges_and_recompute_ticket", before, df, "Clipped counts/amounts to valid ranges and recomputed avg ticket.", affected_cells=int((before != df).sum().sum())))
+    steps.append(_step("repair_ledger_and_clip_counts", before, df, "Restored impossible or missing amounts from the monthly ledger, clipped counts and recomputed the average ticket.", affected_cells=_changed_cells(before, df)))
     df = _drop_orphans(df, base_ids, steps)
     cleaned["transactions"] = df
     logs["transactions"] = {"before": _profile(original), "after": _profile(df), "steps": steps}
@@ -297,39 +361,78 @@ def clean_synthetic(
     df = df.drop_duplicates(subset=[ID_COL, "month"]).reset_index(drop=True)
     steps.append(_step("drop_duplicate_month_rows", before, df, "One row per customer-month.", affected_rows=len(before) - len(df)))
     before = df.copy()
-    df["app_logins"] = pd.to_numeric(df["app_logins"], errors="coerce").fillna(0).clip(0, 300).round().astype(int)
+    for column in ("login_days", "last_login_day"):
+        df[column] = pd.to_numeric(df[column], errors="coerce").fillna(0).clip(0, 31).round().astype(int)
+    # A lost count is at least one log-in per day with a log-in.
+    df["app_logins"] = pd.to_numeric(df["app_logins"], errors="coerce").fillna(df["login_days"]).clip(0, 300).round().astype(int)
+    df["failed_logins"] = pd.to_numeric(df["failed_logins"], errors="coerce").fillna(0).clip(0, 50).round().astype(int)
+    df["push_sent"] = pd.to_numeric(df["push_sent"], errors="coerce").fillna(0).clip(0, 30).round().astype(int)
+    df["push_opened"] = pd.to_numeric(df["push_opened"], errors="coerce").fillna(0).clip(0, df["push_sent"]).round().astype(int)
     df["session_minutes"] = pd.to_numeric(df["session_minutes"], errors="coerce").fillna(0).clip(0, 1_000)
     df.loc[df["app_logins"] == 0, "session_minutes"] = 0.0
     df["push_opt_in"] = pd.to_numeric(df["push_opt_in"], errors="coerce").fillna(0).clip(0, 1).round().astype(int)
     df["month"] = pd.to_datetime(df["month"], errors="coerce")
     df = df.dropna(subset=["month"]).copy()
-    steps.append(_step("clip_ranges", before, df, "Clipped logins/minutes and enforced binary push opt-in.", affected_cells=int((before != df).sum().sum())))
+    steps.append(_step("clip_ranges", before, df, "Clipped logins, minutes and messages; a lost login count becomes the number of login days.", affected_cells=_changed_cells(before, df)))
     df = _drop_orphans(df, base_ids, steps)
     cleaned["engagement_monthly"] = df
     logs["engagement_monthly"] = {"before": _profile(original), "after": _profile(df), "steps": steps}
 
     # ------------------------------------------------------------------
-    # complaints
+    # complaint events, then the summary that is counted from them
     # ------------------------------------------------------------------
+    df = tables["complaint_events"].copy()
+    original = df.copy()
+    steps = []
+    before = df.copy()
+    df = df.drop_duplicates(subset=["complaint_id"]).reset_index(drop=True)
+    steps.append(_step("drop_duplicate_complaints", before, df, "One row per complaint.", affected_rows=len(before) - len(df)))
+    before = df.copy()
+    for column in ("opened_on", "resolved_on"):
+        df[column] = pd.to_datetime(df[column], errors="coerce")
+    df = df.dropna(subset=["opened_on"]).copy()
+    df["resolved_on"] = df["resolved_on"].where(df["resolved_on"] >= df["opened_on"])  # impossible date: still open
+    df["resolution_days"] = (df["resolved_on"] - df["opened_on"]).dt.days.astype(float)
+    df["complaint_type"] = df["complaint_type"].where(df["complaint_type"].isin(COMPLAINT_TYPES[:-1]), "other")
+    steps.append(_step("check_dates_and_types", before, df, "A complaint resolved before it was opened counts as open; days recomputed from the dates.",
+                       affected_cells=_changed_cells(before, df)))
+    df = _drop_orphans(df, base_ids, steps)
+    cleaned["complaint_events"] = events = df
+    logs["complaint_events"] = {"before": _profile(original), "after": _profile(df), "steps": steps}
+
     df = tables["complaints"].copy()
     original = df.copy()
     steps = []
     before = df.copy()
     df = df.drop_duplicates(subset=[ID_COL]).reset_index(drop=True)
     steps.append(_step("drop_duplicate_customers", before, df, "One complaint summary per customer.", affected_rows=len(before) - len(df)))
-    before = df.copy()
-    df["complaint_count_6m"] = pd.to_numeric(df["complaint_count_6m"], errors="coerce").fillna(0).clip(0, 10).round().astype(int)
-    df["resolved_rate"] = pd.to_numeric(df["resolved_rate"], errors="coerce").fillna(1).clip(0, 1)
-    df["avg_resolution_days"] = pd.to_numeric(df["avg_resolution_days"], errors="coerce").fillna(0).clip(0, 30)
-    df["complaint_type"] = df["complaint_type"].where(df["complaint_type"].isin(COMPLAINT_TYPES), "other")
-    no_complaint = df["complaint_count_6m"] == 0
-    df.loc[no_complaint, "complaint_type"] = "none"
-    df.loc[no_complaint, "resolved_rate"] = 1.0
-    df.loc[no_complaint, "avg_resolution_days"] = 0.0
-    steps.append(_step("clip_ranges_and_align_none", before, df, "Clipped complaint fields; zero-complaint rows forced to type=none.", affected_cells=int((before != df).sum().sum())))
     df = _drop_orphans(df, base_ids, steps)
-    cleaned["complaints"] = df
+    before = df.copy()
+    df = summarise_complaints(events, df[ID_COL])
+    steps.append(_step("recount_from_events", before, df, "Counts, latest type, resolved share and days recounted from the dated complaints.",
+                       affected_cells=_changed_cells(before, df)))
+    cleaned["complaints"] = df[list(original.columns)]
     logs["complaints"] = {"before": _profile(original), "after": _profile(df), "steps": steps}
+
+    # ------------------------------------------------------------------
+    # product holdings
+    # ------------------------------------------------------------------
+    df = tables["product_holdings"].copy()
+    original = df.copy()
+    steps = []
+    before = df.copy()
+    df = df[df["product_type"].isin(["current", *EXTRA_PRODUCTS])]
+    df = df.drop_duplicates(subset=[ID_COL, "product_type"]).reset_index(drop=True)
+    steps.append(_step("drop_duplicate_products", before, df, "A customer holds each product once; unknown products removed.", affected_rows=len(before) - len(df)))
+    before = df.copy()
+    opened = pd.to_datetime(df["opened_on"], errors="coerce")
+    opened = opened.where(opened <= REFERENCE_MONTH_END)
+    df["opened_on"] = opened.fillna(opened.groupby(df[ID_COL]).transform("max")).fillna(REFERENCE_MONTH_END)
+    steps.append(_step("check_opening_dates", before, df, "An opening date after the snapshot is replaced by the customer's latest valid one.",
+                       affected_cells=_changed_cells(before, df)))
+    df = _drop_orphans(df, base_ids, steps)
+    cleaned["product_holdings"] = df
+    logs["product_holdings"] = {"before": _profile(original), "after": _profile(df), "steps": steps}
 
     # ------------------------------------------------------------------
     # channel usage
@@ -350,13 +453,15 @@ def clean_synthetic(
     # Rounding can break the sum by a few 1e-4; put the remainder into mobile.
     remainder = 1.0 - df[share_columns].sum(axis=1)
     df["pct_mobile"] = (df["pct_mobile"] + remainder).clip(0, 1).round(4)
-    steps.append(_step("normalise_shares_to_one", before, df, "Clipped shares to [0,1] and renormalised so they sum to 1.", affected_cells=int((before != df).sum().sum())))
+    steps.append(_step("normalise_shares_to_one", before, df, "Clipped shares to [0,1] and renormalised so they sum to 1.", affected_cells=_changed_cells(before, df)))
     df = _drop_orphans(df, base_ids, steps)
     cleaned["channel_usage"] = df
     logs["channel_usage"] = {"before": _profile(original), "after": _profile(df), "steps": steps}
 
     # Join coverage (do not invent rows; validation raises if coverage is bad).
     for table_name, table_df in cleaned.items():
+        if table_name == "complaint_events":
+            continue  # most customers never complained
         missing = len(base_ids - set(table_df[ID_COL]))
         if missing:
             LOGGER.warning("%s is missing %s base customers", table_name, f"{missing:,}")

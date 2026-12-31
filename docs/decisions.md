@@ -142,3 +142,44 @@ Short records of the decisions that shape the analysis and keep it reproducible.
 - **Reason:** the earlier version took the smallest k within 0.02 of the best
   silhouette. That tolerance was arbitrary, and the new rule does not need one.
 - **Consequence:** k stays 3, so segment members and results do not change.
+
+## D-018 — Money, days and products in the simulated data add up
+
+- **Decision:** every month is a small account statement: opening balance + salary
+  + transfers in - payments - transfers out = closing balance, worked out backwards
+  from the Kaggle balance. Payments and log-ins fall on days, complaints have an
+  opening and a closing date, and each product has an opening date. This adds the
+  tables `complaint_events` and `product_holdings`.
+- **Reason:** in the earlier version balances moved in months without a single
+  payment, complaints that were never solved had solution days, and the last
+  payment was only known by month.
+- **Consequence:** new fields use their own random stream, so every earlier column
+  keeps its values. The exceptions are `balance_eom` before the last month and
+  `avg_resolution_days`, which held the errors above. The cleaning step can now
+  recompute a lost amount from the statement instead of guessing it. As in D-015,
+  parameters were set on plausibility only.
+
+## D-019 — One catalogue for all features
+
+- **Decision:** `feature_catalog.py` lists all 118 features with family, formula,
+  business reason and expected direction. A test compares it with the dataset.
+- **Reason:** the brief asks for features with a business meaning. A long list is
+  only useful if each entry can be explained and checked.
+- **Consequence:** features that repeated another one were removed. The review also
+  found that `channel_entropy` had been attached to the wrong customers; it is fixed
+  and covered by a test. The served model and the segments never used it.
+- **Note:** the ten risk patterns come from the EDA, which looked at all customers.
+  Their gain for logistic regression is therefore slightly optimistic. Curves that
+  are learned inside each fold are tested next to them for this reason.
+
+## D-020 — Experiments are a separate stage and cannot change the model
+
+- **Decision:** `python -m src.run_pipeline experiments` runs 16 robustness
+  experiments on the training customers only. Setups are compared fold by fold on
+  repeated cross-validation, with an interval that allows for overlapping training
+  sets and Holm's correction for many comparisons.
+- **Reason:** most differences are smaller than the noise of one test split, and
+  choosing on the test split would make its result worthless.
+- **Consequence:** the served model stays as chosen by D-011. One experiment plants a
+  churn signal in the simulated behaviour to see whether we would find it. That
+  copy exists in memory only and is never saved or used elsewhere.

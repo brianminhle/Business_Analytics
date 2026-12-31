@@ -15,13 +15,24 @@ from .config import BASE_NUMERIC_FEATURES, ID_COL, TARGET, VALID_RANGES
 from .data_generation import (
     BASE_REQUIRED_COLUMNS,
     CHANNELS,
-    NO_CHANNEL,
     COMPLAINT_TYPES,
+    EXTRA_PRODUCTS,
     GEOGRAPHIES,
+    NO_CHANNEL,
+    REFERENCE_MONTH_END,
 )
 from .utils import get_logger
 
 LOGGER = get_logger(__name__)
+
+
+LEDGER_TOLERANCE_USD = 0.02
+
+
+def ledger_gap(transactions: pd.DataFrame) -> pd.Series:
+    """Opening balance plus money in minus money out, minus the closing balance. Zero when the ledger is right."""
+    t = transactions
+    return t["balance_open"] + t["income_in"] + t["transfer_in"] - t["txn_amount"] - t["transfer_out"] - t["balance_eom"]
 
 
 class DataValidationError(ValueError):
@@ -90,7 +101,7 @@ def validate_synthetic(
     errors: list[str] = []
     warnings: list[str] = []
 
-    expected_tables = {"transactions", "engagement_monthly", "complaints", "channel_usage"}
+    expected_tables = {"transactions", "engagement_monthly", "complaints", "complaint_events", "product_holdings", "channel_usage"}
     missing_tables = expected_tables - set(tables)
     if missing_tables:
         errors.append(f"missing synthetic tables: {sorted(missing_tables)}")
@@ -103,6 +114,8 @@ def validate_synthetic(
     engagement = tables["engagement_monthly"]
     complaints = tables["complaints"]
     channels = tables["channel_usage"]
+    events = tables["complaint_events"]
+    products = tables["product_holdings"]
 
     if transactions[ID_COL].nunique() != n_customers:
         errors.append("transactions does not cover every base customer")
@@ -130,11 +143,26 @@ def validate_synthetic(
     _check_range(transactions, "txn_amount", 0, 500_000, errors, "transactions")
     _check_range(transactions, "avg_txn_value", 0, 50_000, errors, "transactions")
     _check_range(transactions, "balance_eom", 0, 1_000_000, errors, "transactions")
+    for column in ("balance_open", "transfer_in", "transfer_out"):
+        _check_range(transactions, column, 0, 1_000_000, errors, "transactions")
+    _check_range(transactions, "income_in", 0, 100_000, errors, "transactions")
+    _check_range(transactions, "failed_count", 0, 100, errors, "transactions")
+    for column in ("active_days", "last_txn_day"):
+        _check_range(transactions, column, 0, 31, errors, "transactions")
+    broken = int((ledger_gap(transactions).abs() > LEDGER_TOLERANCE_USD).sum())
+    if broken:
+        errors.append(f"transactions: money in and out does not explain the balance in {broken} rows")
     if not set(transactions["dominant_channel"].unique()).issubset({*CHANNELS, NO_CHANNEL}):
         errors.append("transactions.dominant_channel has unexpected values")
 
     _check_range(engagement, "app_logins", 0, 300, errors, "engagement_monthly")
     _check_range(engagement, "session_minutes", 0, 1_000, errors, "engagement_monthly")
+    for column in ("login_days", "last_login_day"):
+        _check_range(engagement, column, 0, 31, errors, "engagement_monthly")
+    _check_range(engagement, "failed_logins", 0, 50, errors, "engagement_monthly")
+    _check_range(engagement, "push_sent", 0, 30, errors, "engagement_monthly")
+    if (engagement["push_opened"] > engagement["push_sent"]).any():
+        errors.append("engagement_monthly: more push messages opened than sent")
     if set(engagement["push_opt_in"].dropna().unique()) - {0, 1}:
         errors.append("engagement_monthly.push_opt_in must be binary")
 
@@ -143,6 +171,24 @@ def validate_synthetic(
     _check_range(complaints, "avg_resolution_days", 0, 30, errors, "complaints")
     if not set(complaints["complaint_type"].unique()).issubset(set(COMPLAINT_TYPES)):
         errors.append("complaints.complaint_type has unexpected values")
+
+    if not set(events[ID_COL]).issubset(base_ids):
+        errors.append("complaint_events contains customer_id values not in base")
+    if events["complaint_id"].duplicated().any():
+        errors.append("complaint_events.complaint_id is not unique")
+    if events["opened_on"].isna().any() or (events["resolved_on"] < events["opened_on"]).any():
+        errors.append("complaint_events has a missing opening date or a complaint resolved before it was opened")
+    if not set(events["complaint_type"].unique()).issubset(set(COMPLAINT_TYPES) - {"none"}):
+        errors.append("complaint_events.complaint_type has unexpected values")
+
+    if not set(products[ID_COL]).issubset(base_ids):
+        errors.append("product_holdings contains customer_id values not in base")
+    if products.duplicated([ID_COL, "product_type"]).any():
+        errors.append("product_holdings lists the same product twice for one customer")
+    if not set(products["product_type"].unique()).issubset({"current", *EXTRA_PRODUCTS}):
+        errors.append("product_holdings.product_type has unexpected values")
+    if products["opened_on"].isna().any() or (products["opened_on"] > REFERENCE_MONTH_END).any():
+        errors.append("product_holdings has a missing opening date or one after the snapshot")
 
     share_columns = ["pct_atm", "pct_mobile", "pct_branch", "pct_online"]
     for column in share_columns:

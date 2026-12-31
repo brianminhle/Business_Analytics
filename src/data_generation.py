@@ -4,8 +4,8 @@ The module implements Module 1 of the project:
 
 * load the required Kaggle base dataset (with a documented fallback so the
   repository runs even when the Kaggle file has not been downloaded yet);
-* generate realistic monthly transactions, app engagement, complaints and
-  channel usage with latent business drivers;
+* generate realistic monthly transactions with a balanced money ledger, app
+  engagement, dated complaints and channel usage with latent business drivers;
 * expose the tables with a stable schema for cleaning / feature engineering.
 
 Design rule: synthetic behaviour is generated from *latent business scores*
@@ -24,6 +24,7 @@ import pandas as pd
 from .config import (
     BASE_DATA_PATH,
     BASE_SOURCE_MARKER,
+    ID_COL,
     N_CUSTOMERS,
     N_MONTHS,
     RANDOM_SEED,
@@ -69,8 +70,15 @@ _COLUMN_ALIASES = {
 
 GEOGRAPHIES = ["France", "Germany", "Spain"]
 CHANNELS = ["mobile", "online", "atm", "branch"]
-NO_CHANNEL = "none"  # month without transactions
+NO_CHANNEL = "none"
+EXTRA_PRODUCTS = ["savings", "loan", "insurance", "investment"]  # on top of the current account  # month without transactions
 MIN_SPENDING_INCOME_USD = 20_000
+NET_PAY_SHARE = 0.75  # take-home part of the yearly salary in the Kaggle file
+LARGE_MOVE_Z = 1.6  # a transfer of 10% or more of the balance, a little more than once a year
+COMPLAINT_WINDOW_MONTHS = 6
+# Relative number of events per weekday, Monday first: more payments on Saturday, fewer on Sunday.
+PAYMENT_WEEKDAYS = np.array([1.0, 1.0, 1.0, 1.0, 1.1, 1.25, 0.8])
+LOGIN_WEEKDAYS = np.array([1.0, 1.0, 1.0, 1.0, 1.1, 0.9, 0.9])
 COMPLAINT_TYPES = ["card", "fee", "app", "service", "other", "none"]
 
 REFERENCE_MONTH_END = pd.Timestamp("2026-11-30")
@@ -371,6 +379,113 @@ def _generate_channel_preferences(latents: pd.DataFrame, rng: np.random.Generato
     return shares / shares.sum(axis=1, keepdims=True)
 
 
+def _place_on_days(
+    counts: np.ndarray, months: pd.DatetimeIndex, weekday_weights: np.ndarray, rng: np.random.Generator
+) -> dict[str, np.ndarray]:
+    """Put each month's events on calendar days and keep what a bank would report.
+
+    Returns the number of days with an event, the day of the last event (0 = none)
+    and the number of events on Saturdays and Sundays. The daily detail itself is not stored.
+    """
+    active, last, weekend = (np.zeros(counts.shape, dtype=int) for _ in range(3))
+    for m, month_end in enumerate(months):
+        weekday = pd.date_range(end=month_end, periods=month_end.day, freq="D").day_of_week.to_numpy()
+        weights = weekday_weights[weekday]
+        daily = rng.multinomial(counts[:, m], weights / weights.sum())
+        used = daily > 0
+        active[:, m] = used.sum(axis=1)
+        last[:, m] = np.where(used.any(axis=1), month_end.day - used[:, ::-1].argmax(axis=1), 0)
+        weekend[:, m] = daily[:, weekday >= 5].sum(axis=1)
+    return {"active_days": active, "last_day": last, "weekend": weekend}
+
+
+def _money_ledger(
+    base: pd.DataFrame,
+    latents: pd.DataFrame,
+    spending: np.ndarray,
+    first_month: np.ndarray,
+    shock: np.ndarray,
+    rng: np.random.Generator,
+) -> dict[str, np.ndarray]:
+    """Money in and out per month, so that every balance is explained by its flows.
+
+    opening + salary + transfers in - spending - transfers out = closing
+
+    The Kaggle balance is the last closing balance, so the months are worked out
+    backwards. Four assumptions drive the flows:
+
+    * some customers with a balance have their salary paid here; a few of them, mostly
+      with a high decline risk, move it to another bank during the year;
+    * the others top up roughly what they spend. Customers with a zero balance top up
+      exactly what they spend, so the account is a wallet that money only passes through;
+    * customers with a high decline risk move savings out little by little, the others save;
+    * about once a year there is a large transfer in or out.
+
+    A month without payments has no transfers either: only the salary can arrive.
+    """
+    n, n_months = spending.shape
+    month_index = np.arange(1, n_months + 1)
+    exists = month_index[None, :] >= first_month[:, None]
+    awake = spending > 0
+    final_balance = base["balance"].to_numpy(dtype=float)
+    holds_money = final_balance > 0
+    income = np.maximum(base["estimated_salary"].to_numpy(dtype=float), MIN_SPENDING_INCOME_USD)
+    engagement, decline = latents["engagement_score"].to_numpy(), latents["decline_risk"].to_numpy()
+
+    # Salary: a lasting arrangement, not a monthly coin toss.
+    paid_here = holds_money & (rng.random(n) < _sigmoid(-1.2 + 2.2 * engagement + 0.3 * base["is_active_member"].to_numpy(dtype=float)))
+    moves_salary = rng.random(n) < 0.30 * decline**2
+    leaves_in = np.where(moves_salary, rng.integers(max(2, n_months // 3), n_months + 1, size=n), n_months + 1)
+    still_paid = month_index[None, :] < leaves_in[:, None]
+    pay = (NET_PAY_SHARE * income / 12)[:, None] * (1 + rng.normal(0, 0.02, size=(n, n_months)))
+    salary = (pay * (paid_here[:, None] & still_paid & exists)).round(2)
+
+    # Everyday transfers: sweep part of the surplus, or top up what was spent.
+    sweep_share = rng.beta(4, 3, size=n)[:, None]
+    top_up = np.exp(rng.normal(-0.03, 0.25, size=(n, n_months))) * np.where(paid_here[:, None] & ~still_paid, 0.6, 1.0)
+    has_pay = salary > 0
+    transfer_out = np.where(has_pay, sweep_share * np.maximum(salary - spending, 0), 0.0)
+    transfer_in = np.where(has_pay, 0.0, top_up * spending)
+
+    # Slow drift: a year of savings moved out (high decline risk) or added (low decline risk).
+    months_awake = np.maximum((awake & exists).sum(axis=1), 1)
+    drift = (0.45 * (decline - 0.25) * final_balance / months_awake)[:, None]
+    transfer_out = transfer_out + np.maximum(drift, 0)
+    transfer_in = transfer_in + np.maximum(-drift, 0)
+
+    # Occasional large transfer.
+    size = 0.06 * np.abs(shock) * final_balance[:, None] * (np.abs(shock) > LARGE_MOVE_Z)
+    transfer_in, transfer_out = transfer_in + np.where(shock > 0, size, 0), transfer_out + np.where(shock < 0, size, 0)
+
+    wallet = ~holds_money[:, None]
+    transfer_in = (np.where(wallet, spending, transfer_in) * awake).round(2)
+    transfer_out = (np.where(wallet, 0.0, transfer_out) * awake).round(2)
+
+    opening, closing = np.zeros((n, n_months)), np.zeros((n, n_months))
+    closing[:, -1] = final_balance
+    for m in range(n_months - 1, -1, -1):
+        implied = closing[:, m] - salary[:, m] - transfer_in[:, m] + spending[:, m] + transfer_out[:, m]
+        # Below zero means that more money came in than the closing balance can explain:
+        excess = np.maximum(-implied, 0)
+        cut = np.minimum(excess, transfer_in[:, m])  # less was topped up,
+        transfer_in[:, m] -= cut
+        rest = excess - cut
+        transfer_out[:, m] += rest * awake[:, m]  # or more was moved out,
+        salary[:, m] = np.where((rest > 0) & ~awake[:, m], 0.0, salary[:, m])  # or the salary did not arrive.
+        start = closing[:, m] - salary[:, m] - transfer_in[:, m] + spending[:, m] + transfer_out[:, m]
+        start = np.maximum(start, 0)
+        joined = first_month == month_index[m]
+        opening_deposit = np.where(joined & (first_month > 1), start, 0.0)  # new customers start from zero
+        transfer_in[:, m] += opening_deposit
+        opening[:, m] = (start - opening_deposit).round(2)
+        if m > 0:
+            closing[:, m - 1] = opening[:, m]
+    return {
+        "balance_open": opening, "income_in": salary, "transfer_in": transfer_in.round(2),
+        "transfer_out": transfer_out.round(2), "balance_eom": closing,
+    }
+
+
 def _generate_transactions(
     base: pd.DataFrame,
     latents: pd.DataFrame,
@@ -379,6 +494,7 @@ def _generate_transactions(
     dormancy_draw: np.ndarray,
     n_months: int,
     rng: np.random.Generator,
+    extra_rng: np.random.Generator,
 ) -> tuple[pd.DataFrame, np.ndarray]:
     """Return the monthly table and the transactions per customer, month and channel."""
     n = len(base)
@@ -393,7 +509,6 @@ def _generate_transactions(
     products = base["num_of_products"].to_numpy(dtype=float)
     # Kaggle salaries are uniform down to a few dollars; use a living-income floor for spending.
     income = np.maximum(base["estimated_salary"].to_numpy(dtype=float), MIN_SPENDING_INCOME_USD)
-    final_balance = base["balance"].to_numpy(dtype=float)
 
     seasonality = 1.0 + 0.08 * np.sin(
         2 * np.pi * (month_index[None, :] + rng.integers(0, 12, size=(n, 1))) / 12
@@ -409,13 +524,13 @@ def _generate_transactions(
     ticket = np.exp(rng.normal(np.log(20.0 + income / 700.0)[:, None], 0.35, size=(n, n_months)))
     txn_amount = np.clip(txn_count * ticket * (0.80 + 0.40 * engagement[:, None]), 0, 500_000).round(2)
 
-    # The Kaggle balance is the latest snapshot, so the path ends exactly there. Going back in
-    # time, customers with a high decline risk held more; zero-balance customers only pass money through.
-    months_ago = 1.0 - time_fraction
-    drift = 1.0 + (0.45 * (decline - 0.25))[:, None] * months_ago[None, :]
-    noise = np.exp(rng.normal(0, 0.06, size=(n, n_months)))
-    noise[:, -1] = 1.0
-    balances = np.clip(final_balance[:, None] * drift * noise, 0, 1_000_000).round(2)
+    shock = rng.normal(0, 1, size=(n, n_months))
+    ledger = _money_ledger(base, latents, txn_amount, first_month, shock, extra_rng)
+
+    # Payments refused at the first attempt (limit, card or technical error); not part of txn_count.
+    friction = latents["service_friction"].to_numpy()
+    failed_count = extra_rng.poisson(txn_count * (0.01 + 0.06 * friction)[:, None])
+    days = _place_on_days(txn_count, months, PAYMENT_WEEKDAYS, extra_rng)
 
     counts = rng.multinomial(txn_count, preferences[:, None, :])
     dominant = np.asarray(CHANNELS)[counts.argmax(axis=2)]
@@ -429,8 +544,16 @@ def _generate_transactions(
             "txn_count": txn_count.ravel(),
             "txn_amount": txn_amount.ravel(),
             "avg_txn_value": (txn_amount / np.maximum(txn_count, 1)).ravel().round(2),
-            "balance_eom": balances.ravel(),
+            "balance_open": ledger["balance_open"].ravel(),
+            "income_in": ledger["income_in"].ravel(),
+            "transfer_in": ledger["transfer_in"].ravel(),
+            "transfer_out": ledger["transfer_out"].ravel(),
+            "balance_eom": ledger["balance_eom"].ravel(),
             "dominant_channel": dominant.ravel(),
+            "failed_count": failed_count.ravel(),
+            "active_days": days["active_days"].ravel(),
+            "last_txn_day": days["last_day"].ravel(),
+            "weekend_count": days["weekend"].ravel(),
         }
     )
     return table[exists.ravel()].reset_index(drop=True), counts
@@ -444,6 +567,7 @@ def _generate_engagement(
     dormancy_draw: np.ndarray,
     n_months: int,
     rng: np.random.Generator,
+    extra_rng: np.random.Generator,
 ) -> pd.DataFrame:
     """App use: browsing plus the log-ins needed for transactions made in the app."""
     n = len(base)
@@ -476,6 +600,13 @@ def _generate_engagement(
     push_prob = _sigmoid(0.55 - 0.045 * (age - 40))
     push_opt_in = (rng.random(n) < push_prob).astype(int)
 
+    days = _place_on_days(app_logins, months, LOGIN_WEEKDAYS, extra_rng)
+    friction = latents["service_friction"].to_numpy()
+    failed_logins = extra_rng.poisson(0.02 * app_logins + 0.15 * friction[:, None]) * exists
+    # The bank messages customers who opted in about once a week. Opening a message opens the app.
+    push_sent = extra_rng.poisson(4.0, size=(n, n_months)) * push_opt_in[:, None] * exists
+    push_opened = np.minimum(extra_rng.binomial(push_sent, (0.05 + 0.45 * engagement)[:, None]), app_logins)
+
     table = pd.DataFrame(
         {
             "customer_id": np.repeat(base["customer_id"].to_numpy(), n_months),
@@ -484,6 +615,11 @@ def _generate_engagement(
             "app_logins": app_logins.ravel(),
             "session_minutes": session_minutes.ravel().round(2),
             "push_opt_in": np.repeat(push_opt_in, n_months),
+            "login_days": days["active_days"].ravel(),
+            "last_login_day": days["last_day"].ravel(),
+            "failed_logins": failed_logins.ravel(),
+            "push_sent": push_sent.ravel(),
+            "push_opened": push_opened.ravel(),
         }
     )
     return table[exists.ravel()].reset_index(drop=True)
@@ -493,7 +629,9 @@ def _generate_complaints(
     base: pd.DataFrame,
     latents: pd.DataFrame,
     rng: np.random.Generator,
-) -> pd.DataFrame:
+    extra_rng: np.random.Generator,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Return one row per customer (six-month summary) and one row per complaint (dated events)."""
     n = len(base)
     friction = latents["service_friction"].to_numpy()
     decline = latents["decline_risk"].to_numpy()
@@ -521,19 +659,106 @@ def _generate_complaints(
     # A whole number of complaints is resolved, so one complaint gives 0 or 1, two give 0, 0.5 or 1.
     resolved = rng.binomial(count, np.clip(0.92 - 0.45 * friction, 0.05, 0.98))
     resolved_rate = np.where(count == 0, 1.0, resolved / np.maximum(count, 1))
+    events = _complaint_events(base[ID_COL].to_numpy(), count, resolved, complaint_type, type_probs, friction, extra_rng)
+    mean_days = events.groupby(ID_COL)["resolution_days"].mean()  # open complaints have no resolution time yet
 
-    resolution_days = rng.gamma(shape=2.0, scale=1.2 + 5.5 * friction)
-    resolution_days = np.where(count == 0, 0.0, np.clip(resolution_days, 0, 30))
-
-    return pd.DataFrame(
+    summary = pd.DataFrame(
         {
             "customer_id": base["customer_id"].to_numpy(),
             "complaint_count_6m": count,
             "complaint_type": complaint_type,
             "resolved_rate": np.round(resolved_rate, 4),
-            "avg_resolution_days": np.round(resolution_days, 2),
+            "avg_resolution_days": base[ID_COL].map(mean_days).fillna(0.0).round(2).to_numpy(),
         }
     )
+    return summary, events
+
+
+def _complaint_events(
+    customer_ids: np.ndarray,
+    count: np.ndarray,
+    resolved: np.ndarray,
+    latest_type: np.ndarray,
+    type_probs: np.ndarray,
+    friction: np.ndarray,
+    rng: np.random.Generator,
+) -> pd.DataFrame:
+    """Date every complaint. The oldest ones are the resolved ones; the newest has the type in the summary."""
+    first_day = REFERENCE_MONTH_END + pd.Timedelta(days=1) - pd.DateOffset(months=COMPLAINT_WINDOW_MONTHS)
+    window = (REFERENCE_MONTH_END - first_day).days + 1
+    owner = np.repeat(np.arange(len(customer_ids)), count)
+    order = np.concatenate([np.arange(c) for c in count]) if len(owner) else np.array([], dtype=int)
+    offset = rng.integers(0, window, size=len(owner))
+    offset = offset[np.lexsort((offset, owner))]  # oldest first within each customer
+    opened = first_day + pd.to_timedelta(offset, unit="D")
+
+    draws = rng.random(len(owner))
+    drawn = np.clip((draws[:, None] > np.cumsum(type_probs[owner], axis=1)).sum(axis=1), 0, 4)
+    kind = np.where(order == count[owner] - 1, latest_type[owner], np.asarray(COMPLAINT_TYPES[:-1])[drawn])
+
+    is_resolved = order < resolved[owner]
+    days = np.clip(rng.gamma(shape=2.0, scale=1.2 + 5.5 * friction[owner]), 0, 30).round()
+    days = np.minimum(days, window - 1 - offset)  # nothing can be resolved after the snapshot
+    closed = opened + pd.to_timedelta(days, unit="D")
+    return pd.DataFrame(
+        {
+            "complaint_id": np.arange(1, len(owner) + 1),
+            "customer_id": customer_ids[owner],
+            "opened_on": opened,
+            "complaint_type": kind,
+            "resolved_on": pd.Series(closed).where(is_resolved).to_numpy(),
+            "resolution_days": np.where(is_resolved, days, np.nan),
+        }
+    )
+
+
+def _generate_products(base: pd.DataFrame, first_month: np.ndarray, n_months: int, rng: np.random.Generator) -> pd.DataFrame:
+    """One row per product held, so that the Kaggle product count has a history behind it.
+
+    Everybody has a current account, opened when the relationship began. The other products are drawn
+    without repetition, with weights that depend on age, income and balance, and opened later. The
+    credit card is a separate field in the Kaggle file and is not counted as a product.
+    """
+    n = len(base)
+    age = base["age"].to_numpy(dtype=float)
+    income = base["estimated_salary"].to_numpy(dtype=float) / 100_000
+    balance = base["balance"].to_numpy(dtype=float) / 100_000
+    tenure = base["tenure"].to_numpy(dtype=int)
+
+    # Kaggle gives full years only: t years means t to t+1 years ago. New customers joined in their first month here.
+    month_ends = pd.date_range(end=REFERENCE_MONTH_END, periods=n_months, freq="ME")
+    days_ago = np.floor(tenure * 365.25).astype(int) + 1 + rng.integers(0, 364, size=n)
+    joined = REFERENCE_MONTH_END - pd.to_timedelta(days_ago, unit="D")
+    joined = np.minimum(joined.to_numpy(), (month_ends[0].replace(day=1)).to_datetime64())
+    first_day = month_ends[first_month - 1].to_period("M").start_time
+    in_month = first_day + pd.to_timedelta(rng.integers(0, 5, size=n), unit="D")
+    joined = pd.DatetimeIndex(np.where(first_month > 1, in_month.to_numpy(), joined))
+    days_with_bank = (REFERENCE_MONTH_END - joined).days.to_numpy()
+
+    weights = np.column_stack([
+        1.0 + 0.5 * np.minimum(balance, 2),                     # savings: customers who hold money
+        np.where((age >= 25) & (age < 55), 1.0, 0.35),          # loan: working age, homes and cars
+        np.where(age >= 35, 0.9, 0.5),                          # insurance: families
+        0.25 + 0.35 * np.minimum(income, 2) + 0.2 * balance,    # investment: income and wealth
+    ])
+    # Weighted draw without repetition (Efraimidis and Spirakis): the largest keys win.
+    keys = rng.random(weights.shape) ** (1 / weights)
+    order = np.argsort(-keys, axis=1)
+    extra = base["num_of_products"].to_numpy(dtype=int) - 1
+
+    rows = [pd.DataFrame({ID_COL: base[ID_COL].to_numpy(), "product_type": "current", "opened_on": joined})]
+    for position in range(len(EXTRA_PRODUCTS)):
+        holds = extra > position
+        after = np.floor(rng.random(n) * days_with_bank).astype(int)
+        rows.append(pd.DataFrame({
+            ID_COL: base[ID_COL].to_numpy()[holds],
+            "product_type": np.array(EXTRA_PRODUCTS)[order[holds, position]],
+            "opened_on": (joined + pd.to_timedelta(after, unit="D"))[holds],
+        }))
+    products = pd.concat(rows, ignore_index=True)
+    position = pd.Series(np.arange(n), index=base[ID_COL].to_numpy())
+    products = products.assign(_order=products[ID_COL].map(position)).sort_values(["_order", "opened_on"], kind="stable")
+    return products.drop(columns="_order").reset_index(drop=True)
 
 
 def _channel_usage_table(base: pd.DataFrame, counts: np.ndarray, preferences: np.ndarray) -> pd.DataFrame:
@@ -559,11 +784,15 @@ def generate_synthetic_data(
     base: pd.DataFrame,
     n_months: int = N_MONTHS,
     seed: int = RANDOM_SEED,
+    latents: pd.DataFrame | None = None,
 ) -> dict[str, pd.DataFrame]:
     """Generate all synthetic tables keyed by table name.
 
     The tables describe the same events: channel shares are counted from the
-    transactions, and every month with app transactions has log-ins.
+    transactions, every month with app transactions has log-ins, and every balance
+    equals the previous one plus the money in minus the money out.
+
+    ``latents`` replaces the hidden scores. Only the robustness experiments use it.
     """
     if n_months < 3:
         raise ValueError("n_months must be at least 3 so trend features are defined.")
@@ -572,22 +801,28 @@ def generate_synthetic_data(
     if "customer_id" not in base.columns:
         raise ValueError("base must contain a customer_id column")
 
-    latents = _latent_scores(base, seed=seed)
+    latents = _latent_scores(base, seed=seed) if latents is None else latents
     rng = np.random.default_rng(seed + 10)
+    extra_rng = np.random.default_rng(seed + 20)  # separate stream: new fields never change the older ones
     first_month = _first_month(base, n_months, rng)
     dormancy_draw = rng.random((len(base), n_months))
     preferences = _generate_channel_preferences(latents, rng)
 
     transactions, counts = _generate_transactions(
-        base, latents, preferences, first_month, dormancy_draw, n_months, rng
+        base, latents, preferences, first_month, dormancy_draw, n_months, rng, extra_rng
     )
     mobile_count = counts[:, :, CHANNELS.index("mobile")]
+    engagement = _generate_engagement(
+        base, latents, mobile_count, first_month, dormancy_draw, n_months, rng, extra_rng
+    )
+    complaints, complaint_events = _generate_complaints(base, latents, rng, extra_rng)
+    products = _generate_products(base, first_month, n_months, extra_rng)
     return {
         "transactions": transactions,
-        "engagement_monthly": _generate_engagement(
-            base, latents, mobile_count, first_month, dormancy_draw, n_months, rng
-        ),
-        "complaints": _generate_complaints(base, latents, rng),
+        "engagement_monthly": engagement,
+        "complaints": complaints,
+        "complaint_events": complaint_events,
+        "product_holdings": products,
         "channel_usage": _channel_usage_table(base, counts, preferences),
     }
 
@@ -700,12 +935,18 @@ def write_business_understanding_doc(path: Path) -> Path:
     return path
 
 
+DATE_COLUMNS = {
+    "transactions": ["month"], "engagement_monthly": ["month"], "complaint_events": ["opened_on", "resolved_on"],
+    "product_holdings": ["opened_on"],
+}
+
+
 def load_synthetic_tables(directory: Path = SYNTHETIC_DIR) -> dict[str, pd.DataFrame]:
     tables: dict[str, pd.DataFrame] = {}
     for table_name, filename in SYNTHETIC_TABLES.items():
         path = directory / filename
         if path.exists():
-            tables[table_name] = pd.read_csv(path, parse_dates=["month"] if table_name in {"transactions", "engagement_monthly"} else None)
+            tables[table_name] = pd.read_csv(path, parse_dates=DATE_COLUMNS.get(table_name))
     return tables
 
 

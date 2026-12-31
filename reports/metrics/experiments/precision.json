@@ -1,0 +1,116 @@
+{
+  "rows": [
+    {
+      "test_customers": 500,
+      "churners": 102,
+      "sd": 0.04228903471161429,
+      "low": 0.6165643073796578,
+      "high": 0.7825878885648275,
+      "pairs": [
+        {
+          "better": "xgboost",
+          "worse": "random_forest",
+          "mean_gap": 0.01699050440088886,
+          "sd_gap": 0.016632463826818163,
+          "wrong_winner": 0.145
+        },
+        {
+          "better": "xgboost",
+          "worse": "logistic",
+          "mean_gap": 0.013542987827221013,
+          "sd_gap": 0.015714586495701743,
+          "wrong_winner": 0.1965
+        }
+      ]
+    },
+    {
+      "test_customers": 1000,
+      "churners": 204,
+      "sd": 0.028895052197023402,
+      "low": 0.6476961972300487,
+      "high": 0.7583268448303863,
+      "pairs": [
+        {
+          "better": "xgboost",
+          "worse": "random_forest",
+          "mean_gap": 0.017491453651841085,
+          "sd_gap": 0.011238235565610913,
+          "wrong_winner": 0.0545
+        },
+        {
+          "better": "xgboost",
+          "worse": "logistic",
+          "mean_gap": 0.013154834048611728,
+          "sd_gap": 0.010705597231855728,
+          "wrong_winner": 0.104
+        }
+      ]
+    },
+    {
+      "test_customers": 2000,
+      "churners": 408,
+      "sd": 0.01907743178614933,
+      "low": 0.6618571749355783,
+      "high": 0.7379102562868322,
+      "pairs": [
+        {
+          "better": "xgboost",
+          "worse": "random_forest",
+          "mean_gap": 0.017971173705077084,
+          "sd_gap": 0.0076016633535214055,
+          "wrong_winner": 0.0035
+        },
+        {
+          "better": "xgboost",
+          "worse": "logistic",
+          "mean_gap": 0.012909419568886709,
+          "sd_gap": 0.006917818573453814,
+          "wrong_winner": 0.0335
+        }
+      ]
+    },
+    {
+      "test_customers": 4000,
+      "churners": 815,
+      "sd": 0.01101268549981862,
+      "low": 0.6794358332771049,
+      "high": 0.7223980919403823,
+      "pairs": [
+        {
+          "better": "xgboost",
+          "worse": "random_forest",
+          "mean_gap": 0.018140465204496366,
+          "sd_gap": 0.004325758857783218,
+          "wrong_winner": 0.0
+        },
+        {
+          "better": "xgboost",
+          "worse": "logistic",
+          "mean_gap": 0.013184465309050526,
+          "sd_gap": 0.0040485208736256,
+          "wrong_winner": 0.0
+        }
+      ]
+    }
+  ],
+  "repeated_cv": [
+    {
+      "better": "xgboost",
+      "worse": "random_forest",
+      "diff": 0.016126761878772485,
+      "low": 0.007465034216763266,
+      "high": 0.024788489540781704,
+      "p": 0.0007834311942983192
+    },
+    {
+      "better": "xgboost",
+      "worse": "logistic",
+      "diff": 0.015913142048803487,
+      "low": 0.006511835793044304,
+      "high": 0.02531444830456267,
+      "p": 0.0018723939209352894
+    }
+  ],
+  "rounds": 2000,
+  "fits": 75
+}

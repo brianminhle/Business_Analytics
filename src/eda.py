@@ -269,7 +269,7 @@ def run_eda(
     # ------------------------------------------------------------------
     rfm = pd.DataFrame(
         {
-            "recency_q": _qcut_safe(df["recency_months"], 5, ["Q1 (recent)", "Q2", "Q3", "Q4", "Q5 (oldest)"]),
+            "recency_q": _qcut_safe(df["recency_days"], 5, ["Q1 (recent)", "Q2", "Q3", "Q4", "Q5 (oldest)"]),
             "frequency_q": _qcut_safe(df["frequency_total"], 5, ["Q1 (low)", "Q2", "Q3", "Q4", "Q5 (high)"]),
             "monetary_q": _qcut_safe(df["monetary_total"], 5, ["Q1 (low)", "Q2", "Q3", "Q4", "Q5 (high)"]),
             TARGET: df[TARGET].values,

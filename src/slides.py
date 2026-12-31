@@ -261,7 +261,7 @@ def build_slides(path: Path = SLIDES_PATH) -> Path:
                    "We never use the churn label to simulate. The consequence: simulated behaviour cannot prove anything about real customers.")
     for x, color, head, big, lines in [
         (0.6, MAIN, "Real: Kaggle", "10,000 customers", ["France, Germany and Spain", "10 profile fields, such as age, products, balance and activity", f"Churn label: {eda['churn_rate']:.1%} left", "No missing values, no duplicates"]),
-        (6.82, HOT, "Simulated: our generator", "4 tables, 12 months", ["Transactions, app engagement, complaints, channel use", "Drawn from the profile plus random noise", "The churn label is never used", "Every field is in the data dictionary"]),
+        (6.82, HOT, "Simulated: our generator", "6 tables, 12 months", ["Transactions, app engagement, complaints, products, channels", "Drawn from the profile plus random noise", "The churn label is never used", "Every field is in the data dictionary"]),
     ]:
         deck.card(s, x, 1.75, 5.91, 4.35)
         deck.text(s, head, x + 0.35, 2.0, 5.2, 0.4, size=18, bold=True, color=color)

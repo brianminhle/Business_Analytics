@@ -3,7 +3,7 @@
   "k_table": [
     {
       "k": 2,
-      "silhouette": 0.29921493712332564,
+      "silhouette": 0.2992149371233257,
       "davies_bouldin": 1.3585027255116926,
       "inertia": 27113.904189130553,
       "stability": 0.9883438207707241,
@@ -29,29 +29,29 @@
       "k": 5,
       "silhouette": 0.25572946638128224,
       "davies_bouldin": 1.1513784508032852,
-      "inertia": 16187.737716330988,
+      "inertia": 16187.737716330987,
       "stability": 0.9522835552381341,
       "min_share": 0.133875
     },
     {
       "k": 6,
       "silhouette": 0.26085245728790596,
-      "davies_bouldin": 1.1959767882643295,
+      "davies_bouldin": 1.19597678826433,
       "inertia": 14311.303991702003,
       "stability": 0.9743093334533903,
       "min_share": 0.08675
     },
     {
       "k": 7,
-      "silhouette": 0.2456573340428946,
-      "davies_bouldin": 1.1682915302397228,
-      "inertia": 13117.879907769255,
+      "silhouette": 0.24565733404289464,
+      "davies_bouldin": 1.1682915302397225,
+      "inertia": 13117.879907769253,
       "stability": 0.9367027750356229,
       "min_share": 0.083125
     },
     {
       "k": 8,
-      "silhouette": 0.24760112881340815,
+      "silhouette": 0.24760112881340812,
       "davies_bouldin": 1.1811262642933826,
       "inertia": 12232.780892634632,
       "stability": 0.6938183735232304,
@@ -82,7 +82,7 @@
       "balance": 85123.48,
       "active_share": 0.19608528486543167,
       "frequency_total": 189.0,
-      "monetary_total": 23403.65,
+      "monetary_total": 23403.649999999998,
       "app_logins_total": 106.0,
       "complaint_count_6m": 0.17371548409646975,
       "digital_share": 0.4821657462425725,
@@ -102,7 +102,7 @@
       "balance": 81233.89773387565,
       "active_share": 0.5206275421266705,
       "frequency_total": 308.0,
-      "monetary_total": 54046.310000000005,
+      "monetary_total": 54046.31,
       "app_logins_total": 186.0,
       "complaint_count_6m": 1.168506682161534,
       "digital_share": 0.5792299825682743,

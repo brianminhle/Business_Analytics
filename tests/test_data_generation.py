@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from src.data_generation import (
     CHANNELS,
@@ -13,7 +14,7 @@ from src.data_generation import (
     generate_synthetic_data,
 )
 from src.synthetic_check import consistency_violations
-from src.validation import validate_all
+from src.validation import LEDGER_TOLERANCE_USD, validate_all
 
 
 def test_generated_data_passes_validation(sample_base, sample_tables):
@@ -24,11 +25,16 @@ def test_generated_data_passes_validation(sample_base, sample_tables):
 
 def test_tables_and_grains(sample_base, sample_tables):
     n = len(sample_base)
-    assert set(sample_tables) == {"transactions", "engagement_monthly", "complaints", "channel_usage"}
+    assert set(sample_tables) == {
+        "transactions", "engagement_monthly", "complaints", "complaint_events", "product_holdings", "channel_usage",
+    }
     assert len(sample_tables["transactions"]) == n * 6
     assert len(sample_tables["engagement_monthly"]) == n * 6
     assert len(sample_tables["complaints"]) == n
     assert len(sample_tables["channel_usage"]) == n
+    # One row per complaint and per product held.
+    assert len(sample_tables["complaint_events"]) == sample_tables["complaints"]["complaint_count_6m"].sum()
+    assert len(sample_tables["product_holdings"]) == sample_base["num_of_products"].sum()
 
     for table in sample_tables.values():
         assert "customer_id" in table.columns
@@ -78,7 +84,9 @@ def test_fallback_base_shape_and_churn_rate():
 
 def test_simulated_tables_never_contradict_each_other(sample_base):
     tables = generate_synthetic_data(sample_base, n_months=12, seed=5)
-    assert set(consistency_violations(sample_base, tables).values()) == {0}
+    violations = consistency_violations(sample_base, tables)
+    assert set(violations.values()) == {0}
+    assert len(violations) == 23  # the number quoted in the report
     assert validate_all(sample_base, tables)["ok"]
 
 
@@ -89,6 +97,35 @@ def test_consistency_check_detects_contradictions(sample_base, sample_tables):
     tables["transactions"].loc[tables["transactions"]["month_index"] == 6, "balance_eom"] += 5
     broken = {rule for rule, count in consistency_violations(sample_base, tables).items() if count}
     assert "Latest month-end balance equals the Kaggle balance" in broken
+
+
+def test_every_month_can_be_added_up_by_hand(sample_base, sample_tables):
+    """Opening + salary + transfers in - payments - transfers out = closing, and closing = next opening."""
+    t = sample_tables["transactions"].sort_values(["customer_id", "month_index"])
+    closing = t["balance_open"] + t["income_in"] + t["transfer_in"] - t["txn_amount"] - t["transfer_out"]
+    assert (closing - t["balance_eom"]).abs().max() <= LEDGER_TOLERANCE_USD
+    following = t.groupby("customer_id")["balance_open"].shift(-1)
+    assert (following - t["balance_eom"]).abs().max() <= LEDGER_TOLERANCE_USD
+    assert (t[["balance_open", "income_in", "transfer_in", "txn_amount", "transfer_out", "balance_eom"]] >= 0).all().all()
+
+
+@pytest.mark.parametrize("table, change, rule", [
+    ("transactions", {"transfer_out": 50.0}, "Opening + money in - money out = closing balance"),
+    ("transactions", {"active_days": 31}, "Active days fit the number of payments, weekend payments included"),
+    ("engagement_monthly", {"login_days": 31}, "Log-in days fit the number of log-ins"),
+    ("engagement_monthly", {"push_opened": 40}, "Push messages: only after opt-in, opened <= sent, opened <= log-ins"),
+    ("complaints", {"complaint_count_6m": 9}, "Complaint summary equals the count of dated complaints"),
+    ("complaint_events", {"opened_on": pd.Timestamp("2020-01-01")}, "Complaint dates: inside the six months, resolved after opening, days match"),
+    ("product_holdings", {"opened_on": pd.Timestamp("1990-01-01")}, "Relationship starts with a current account and matches tenure"),
+])
+def test_each_new_rule_catches_its_own_mistake(sample_base, sample_tables, table, change, rule):
+    tables = {name: frame.copy() for name, frame in sample_tables.items()}
+    for column, value in change.items():
+        if isinstance(value, float):
+            tables[table].loc[3, column] += value
+        else:
+            tables[table].loc[3, column] = value
+    assert consistency_violations(sample_base, tables)[rule] >= 1
 
 
 def test_changing_the_label_does_not_change_behaviour(sample_base, sample_tables):

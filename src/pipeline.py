@@ -35,7 +35,7 @@ from .config import (
     TARGET,
     TEST_SIZE,
 )
-from .features import CATEGORICAL_FEATURES
+from .feature_catalog import CATEGORICAL_FEATURES
 from .utils import get_logger
 
 LOGGER = get_logger(__name__)

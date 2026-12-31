@@ -1,0 +1,123 @@
+{
+  "rows": [
+    {
+      "feature": "num_of_products",
+      "random_forest_loss": 0.2100007045920979,
+      "random_forest_sd": 0.01478334038908533,
+      "random_forest_best_rank": 2.0,
+      "random_forest_worst_rank": 2.0,
+      "xgboost_loss": 0.25814550133770964,
+      "xgboost_sd": 0.018456724994382397,
+      "xgboost_best_rank": 1.0,
+      "xgboost_worst_rank": 2.0
+    },
+    {
+      "feature": "age",
+      "random_forest_loss": 0.26391937546709177,
+      "random_forest_sd": 0.012728227535044307,
+      "random_forest_best_rank": 1.0,
+      "random_forest_worst_rank": 1.0,
+      "xgboost_loss": 0.24370957621299236,
+      "xgboost_sd": 0.011568840920724978,
+      "xgboost_best_rank": 1.0,
+      "xgboost_worst_rank": 2.0
+    },
+    {
+      "feature": "is_active_member",
+      "random_forest_loss": 0.09958130681415205,
+      "random_forest_sd": 0.01484271340447612,
+      "random_forest_best_rank": 3.0,
+      "random_forest_worst_rank": 3.0,
+      "xgboost_loss": 0.09127958363358718,
+      "xgboost_sd": 0.010102565945037521,
+      "xgboost_best_rank": 3.0,
+      "xgboost_worst_rank": 3.0
+    },
+    {
+      "feature": "balance",
+      "random_forest_loss": 0.04636727809043879,
+      "random_forest_sd": 0.008175874383999023,
+      "random_forest_best_rank": 4.0,
+      "random_forest_worst_rank": 5.0,
+      "xgboost_loss": 0.052822322169637156,
+      "xgboost_sd": 0.0069214947447930235,
+      "xgboost_best_rank": 4.0,
+      "xgboost_worst_rank": 5.0
+    },
+    {
+      "feature": "geography",
+      "random_forest_loss": 0.053604016969175966,
+      "random_forest_sd": 0.009460863124778729,
+      "random_forest_best_rank": 4.0,
+      "random_forest_worst_rank": 5.0,
+      "xgboost_loss": 0.04520448730143555,
+      "xgboost_sd": 0.006866928133883154,
+      "xgboost_best_rank": 4.0,
+      "xgboost_worst_rank": 5.0
+    },
+    {
+      "feature": "gender",
+      "random_forest_loss": 0.005578125475212846,
+      "random_forest_sd": 0.004590407913370539,
+      "random_forest_best_rank": 6.0,
+      "random_forest_worst_rank": 10.0,
+      "xgboost_loss": 0.007545536683943948,
+      "xgboost_sd": 0.004020583491752967,
+      "xgboost_best_rank": 6.0,
+      "xgboost_worst_rank": 10.0
+    },
+    {
+      "feature": "credit_score",
+      "random_forest_loss": 0.00267955360994101,
+      "random_forest_sd": 0.0039039806281007308,
+      "random_forest_best_rank": 6.0,
+      "random_forest_worst_rank": 10.0,
+      "xgboost_loss": 0.005463200439463606,
+      "xgboost_sd": 0.003171832856463666,
+      "xgboost_best_rank": 6.0,
+      "xgboost_worst_rank": 10.0
+    },
+    {
+      "feature": "estimated_salary",
+      "random_forest_loss": 0.0008635150985171452,
+      "random_forest_sd": 0.0019135378344759086,
+      "random_forest_best_rank": 7.0,
+      "random_forest_worst_rank": 10.0,
+      "xgboost_loss": 0.0048256721105687204,
+      "xgboost_sd": 0.003618185209220192,
+      "xgboost_best_rank": 6.0,
+      "xgboost_worst_rank": 10.0
+    },
+    {
+      "feature": "has_cr_card",
+      "random_forest_loss": 0.0011247119912220905,
+      "random_forest_sd": 0.00202680570917356,
+      "random_forest_best_rank": 6.0,
+      "random_forest_worst_rank": 10.0,
+      "xgboost_loss": 3.479420554096714e-05,
+      "xgboost_sd": 0.0008240128705422677,
+      "xgboost_best_rank": 8.0,
+      "xgboost_worst_rank": 10.0
+    },
+    {
+      "feature": "tenure",
+      "random_forest_loss": 0.0004422396039907407,
+      "random_forest_sd": 0.0030692713649976564,
+      "random_forest_best_rank": 6.0,
+      "random_forest_worst_rank": 10.0,
+      "xgboost_loss": -0.00022131406345045335,
+      "xgboost_sd": 0.0019514132399533108,
+      "xgboost_best_rank": 7.0,
+      "xgboost_worst_rank": 10.0
+    }
+  ],
+  "rank_agreement": 0.9636363636363635,
+  "always_in_top_5": [
+    "age",
+    "balance",
+    "geography",
+    "is_active_member",
+    "num_of_products"
+  ],
+  "fits": 50
+}

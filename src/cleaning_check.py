@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 from .config import ID_COL, RANDOM_SEED, TARGET, VALID_RANGES
-from .data_generation import CHANNELS, GEOGRAPHIES, NO_CHANNEL
+from .data_generation import CHANNELS, GEOGRAPHIES, NO_CHANNEL, REFERENCE_MONTH_END
 from .utils import get_logger
 
 LOGGER = get_logger(__name__)
@@ -37,11 +37,17 @@ CHECKS: list[tuple[str, str, str, Callable[[pd.DataFrame], int]]] = [
     ("base", "Unknown gender code", "set to missing, mode", lambda d: int((~d["gender"].isin(["Male", "Female"])).sum())),
     ("base", "Duplicate customer", "keep first row", lambda d: int(d[ID_COL].duplicated().sum())),
     ("transactions", "Duplicate customer-month", "keep first row", lambda d: int(d.duplicated([ID_COL, "month"]).sum())),
-    ("transactions", "Negative amount", "clip to 0", lambda d: int((d["txn_amount"] < 0).sum())),
+    ("transactions", "Negative amount", "recompute from the ledger", lambda d: int((d["txn_amount"] < 0).sum())),
+    ("transactions", "Missing closing balance", "next month or ledger", lambda d: int(d["balance_eom"].isna().sum())),
     ("transactions", "Unknown channel", "default to mobile", lambda d: int((~d["dominant_channel"].isin([*CHANNELS, NO_CHANNEL])).sum())),
-    ("engagement_monthly", "Missing login count", "0 logins", lambda d: int(d["app_logins"].isna().sum())),
-    ("complaints", "Resolved rate above 1", "clip to 1", lambda d: int((d["resolved_rate"] > 1).sum())),
+    ("engagement_monthly", "Missing login count", "number of login days", lambda d: int(d["app_logins"].isna().sum())),
+    ("engagement_monthly", "More messages opened than sent", "cap at messages sent", lambda d: int((d["push_opened"] > d["push_sent"]).sum())),
+    ("complaint_events", "Duplicate complaint", "keep first row", lambda d: int(d["complaint_id"].duplicated().sum())),
+    ("complaint_events", "Resolved before it was opened", "treat as still open", lambda d: int((d["resolved_on"] < d["opened_on"]).sum())),
+    ("complaints", "Resolved rate above 1", "recount from the dated complaints", lambda d: int((d["resolved_rate"] > 1).sum())),
     ("complaints", "Customer not in base", "drop row", lambda d: int((d[ID_COL] < 0).sum())),
+    ("product_holdings", "Product listed twice", "keep first row", lambda d: int(d.duplicated([ID_COL, "product_type"]).sum())),
+    ("product_holdings", "Opened after the snapshot", "latest valid date of the customer", lambda d: int((d["opened_on"] > REFERENCE_MONTH_END).sum())),
     ("channel_usage", "Shares do not sum to 1", "renormalise", lambda d: int((~np.isclose(d[SHARES].sum(axis=1), 1, atol=1e-3)).sum())),
 ]
 
@@ -79,10 +85,20 @@ def inject_defects(base: pd.DataFrame, tables: Frames, seed: int = RANDOM_SEED, 
     c = frames["complaints"]
     c.loc[pick("complaints"), "resolved_rate"] = 1.7
     frames["channel_usage"].loc[pick("channel_usage"), SHARES] *= 1.5
+    t.loc[pick("transactions"), "balance_eom"] = np.nan
+    rows = pick("engagement_monthly")
+    e.loc[rows, "push_opened"] = e.loc[rows, "push_sent"] + 3
+    v = frames["complaint_events"]
+    rows = v.index[v["resolved_on"].notna()][:: max(1, int(1 / rate))]
+    v.loc[rows, "resolved_on"] = v.loc[rows, "opened_on"] - pd.Timedelta(days=5)
+    h = frames["product_holdings"]
+    h.loc[pick("product_holdings"), "opened_on"] = REFERENCE_MONTH_END + pd.Timedelta(days=90)
 
     # Row-level defects last, so the copies carry the same values as the originals.
     frames["base"] = pd.concat([b, b.loc[pick("base")]], ignore_index=True)
     frames["transactions"] = pd.concat([t, t.loc[pick("transactions")]], ignore_index=True)
+    frames["complaint_events"] = pd.concat([v, v.loc[pick("complaint_events")]], ignore_index=True)
+    frames["product_holdings"] = pd.concat([h, h.loc[pick("product_holdings")]], ignore_index=True)
     orphans = c.loc[pick("complaints")].assign(**{ID_COL: lambda d: -np.arange(1, len(d) + 1)})
     frames["complaints"] = pd.concat([c, orphans], ignore_index=True)
     return frames

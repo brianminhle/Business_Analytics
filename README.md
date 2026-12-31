@@ -7,7 +7,7 @@ monitoring, a final report and slides.
 > **No Jupyter notebooks.** Every analysis is a reproducible Python module or CLI command.
 
 **Read first:** [data dictionary](reports/data_dictionary.md) ·
-[monitoring report](reports/monitoring_report.md) · [decisions](docs/decisions.md)
+[experiments](reports/experiments.md) · [monitoring report](reports/monitoring_report.md) · [decisions](docs/decisions.md)
 
 **Live demo:** [staff app](https://group-25-digital-bank-churn.streamlit.app) · [API documentation](https://churn-api-b89c.onrender.com/docs)
 
@@ -33,11 +33,12 @@ simulated behaviour.
 | 1. Business understanding, data | `data_generation.py`, `synthetic_check.py`, `schema.py`, `data_dictionary.py` | `docs/business_problem.md`, `data/synthetic/`, `reports/data_dictionary.*`, `reports/synthetic_data_check.md` |
 | 2. EDA | `eda.py` | `reports/eda_insights.md`, `reports/figures/` |
 | 3. Cleaning | `cleaning.py`, `cleaning_check.py`, `validation.py` | `reports/cleaning_log.md` |
-| 4. Features | `features.py`, `feature_selection.py`, `pipeline.py` | `reports/feature_summary.md`, `reports/feature_selection.md` |
+| 4. Features | `feature_catalog.py`, `features.py`, `feature_selection.py`, `pipeline.py` | `reports/feature_summary.md`, `reports/feature_selection.md` |
 | 5A. Churn model | `modeling.py` | `reports/model_report.md`, `models/churn_model.joblib` |
 | 5B. Segments | `segmentation.py` | `reports/segmentation_report.md`, `models/segmenter.joblib` |
 | 6. Deployment | `serving.py`, `api.py`, `app/streamlit_app.py` | API and staff app |
 | 7. Monitoring | `monitoring.py` | `reports/monitoring_report.md`, Monitoring page in the app |
+| Robustness | `experiments/` | `reports/experiments.md` |
 | 8. Report | `reporting.py`, `slides.py` | `reports/final_report.pdf`, `reports/final_slides.pptx` (built by `report`, not committed) |
 
 Code is in `src/` unless a path is given.
@@ -67,6 +68,7 @@ python -m src.run_pipeline eda        # figures and insights
 python -m src.run_pipeline features   # model dataset
 python -m src.run_pipeline train      # feature selection, churn model, segments, serving bundle
 python -m src.run_pipeline monitor    # simulated months; add --batch file.csv for a real batch
+python -m src.run_pipeline experiments --only tuning   # one of 16 experiments; without --only: all, about an hour
 python -m src.run_pipeline report     # PDF and PPTX
 ```
 
@@ -95,14 +97,16 @@ results from the fallback.
 ## 4. Synthetic data design
 
 The Kaggle base has demographics and account profile but **no transaction
-history**. `src/data_generation.py` adds four tables keyed by `customer_id`:
+history**. `src/data_generation.py` adds six tables keyed by `customer_id`:
 
-| Table | Grain | Examples |
+| Table | One row per | Examples |
 |---|---|---|
-| `transactions` | customer × month | count, amount, end-of-month balance, channel |
-| `engagement_monthly` | customer × month | app logins, session minutes, push opt-in |
-| `complaints` | customer | complaint count/type, resolution rate/days |
-| `channel_usage` | customer | ATM/mobile/branch/online shares |
+| `transactions` | customer and month | payments, active days, salary, transfers in and out, opening and closing balance |
+| `engagement_monthly` | customer and month | log-ins, days with a log-in, failed log-ins, minutes, push messages |
+| `complaint_events` | complaint | type, opening and closing date |
+| `complaints` | customer | summary counted from the dated complaints |
+| `product_holdings` | product held | type, opening date |
+| `channel_usage` | customer | ATM, app, branch and website shares |
 
 ### Latent-first generation (anti-leakage)
 
@@ -110,9 +114,10 @@ history**. `src/data_generation.py` adds four tables keyed by `customer_id`:
    `engagement_score`, `financial_stress`, `service_friction`,
    `digital_affinity`, `decline_risk`.
 2. Generate behaviour conditionally on those latents.
-3. Keep the tables consistent: channel shares are counted from the monthly
-   transactions, app payments imply log-ins, and balances end at the Kaggle balance.
-   `synthetic_check.py` stops the run if a rule is broken.
+3. Keep the tables consistent. Opening balance plus money in minus money out gives
+   the closing balance of every month, and the last one is the Kaggle balance.
+   Channel shares are counted from the transactions, and app payments imply log-ins.
+   `synthetic_check.py` stops the run if one of 23 rules is broken.
 4. **Never use `exited` to generate a feature.** The observed label is only the
    target.
 
@@ -123,15 +128,16 @@ and a model reports an artificial AUC of 0.99.
 
 ## 5. Engineered features
 
-`src/features.py` builds 38 behavioural features plus derived account ratios.
-Highlights:
+`src/feature_catalog.py` lists 118 features in 12 families, each with a formula, a
+business reason and the direction we expect. `src/features.py` computes them.
 
-- **RFM**: recency, frequency, monetary, average ticket.
-- **Trends**: 3-month ratio, linear monthly slope, declining flag.
-- **Engagement**: login frequency/trend, days since last login, session minutes.
-- **Service friction**: complaint count/rate, unresolved complaints.
-- **Channels**: ATM/mobile/branch/online shares, digital share, channel entropy.
-- **Derived account features**: balance/salary, products/tenure, high-value flag.
+- **From the Kaggle fields (27)**: profile, ratios, risk patterns such as "inactive
+  with one product".
+- **From simulated behaviour (91)**: level of use (RFM), trend, regularity, money
+  flow, app use, service problems, channels, products held, warning signs.
+
+They help logistic regression a lot and XGBoost not at all, so the served model uses
+the ten Kaggle fields. [The experiments](reports/experiments.md) show the details.
 
 The train/test split happens **before** imputation, scaling or SMOTE. SMOTE is
 embedded inside an imbalanced-learn pipeline, so it is fitted per training fold.

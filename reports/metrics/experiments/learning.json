@@ -1,0 +1,445 @@
+{
+  "rows": [
+    {
+      "model": "logistic",
+      "columns": "Kaggle fields",
+      "customers": 400,
+      "pr_auc": 0.4459739817433548,
+      "sd": 0.028637413606998657,
+      "roc_auc": 0.7424455766261201
+    },
+    {
+      "model": "logistic",
+      "columns": "All Kaggle-based",
+      "customers": 400,
+      "pr_auc": 0.640470289547794,
+      "sd": 0.02929379891286596,
+      "roc_auc": 0.8347211654836546
+    },
+    {
+      "model": "logistic",
+      "columns": "All features",
+      "customers": 400,
+      "pr_auc": 0.5347817218451139,
+      "sd": 0.024652369008232526,
+      "roc_auc": 0.7719988892206245
+    },
+    {
+      "model": "random_forest",
+      "columns": "Kaggle fields",
+      "customers": 400,
+      "pr_auc": 0.5821141624933114,
+      "sd": 0.025145094205224136,
+      "roc_auc": 0.8096782271190686
+    },
+    {
+      "model": "random_forest",
+      "columns": "All Kaggle-based",
+      "customers": 400,
+      "pr_auc": 0.610378194164911,
+      "sd": 0.024072844414182285,
+      "roc_auc": 0.8279186851710952
+    },
+    {
+      "model": "random_forest",
+      "columns": "All features",
+      "customers": 400,
+      "pr_auc": 0.5629432229140118,
+      "sd": 0.026743736715430788,
+      "roc_auc": 0.7955153085302078
+    },
+    {
+      "model": "xgboost",
+      "columns": "Kaggle fields",
+      "customers": 400,
+      "pr_auc": 0.570877982835126,
+      "sd": 0.031851343918093036,
+      "roc_auc": 0.8016029252663783
+    },
+    {
+      "model": "xgboost",
+      "columns": "All Kaggle-based",
+      "customers": 400,
+      "pr_auc": 0.5755276909857608,
+      "sd": 0.022597523202743736,
+      "roc_auc": 0.8061330431181439
+    },
+    {
+      "model": "xgboost",
+      "columns": "All features",
+      "customers": 400,
+      "pr_auc": 0.5357234459902188,
+      "sd": 0.02115479329144755,
+      "roc_auc": 0.7872067751121213
+    },
+    {
+      "model": "logistic",
+      "columns": "Kaggle fields",
+      "customers": 800,
+      "pr_auc": 0.4560047411924292,
+      "sd": 0.02669047453135162,
+      "roc_auc": 0.7547110207934047
+    },
+    {
+      "model": "logistic",
+      "columns": "All Kaggle-based",
+      "customers": 800,
+      "pr_auc": 0.6635810822269872,
+      "sd": 0.023775182482662957,
+      "roc_auc": 0.846570067385142
+    },
+    {
+      "model": "logistic",
+      "columns": "All features",
+      "customers": 800,
+      "pr_auc": 0.5847385120455632,
+      "sd": 0.02771056416958973,
+      "roc_auc": 0.8073637288799428
+    },
+    {
+      "model": "random_forest",
+      "columns": "Kaggle fields",
+      "customers": 800,
+      "pr_auc": 0.6313369405317742,
+      "sd": 0.029481249856262815,
+      "roc_auc": 0.8351852208556853
+    },
+    {
+      "model": "random_forest",
+      "columns": "All Kaggle-based",
+      "customers": 800,
+      "pr_auc": 0.6470793255200123,
+      "sd": 0.02819384915406707,
+      "roc_auc": 0.8437488161852755
+    },
+    {
+      "model": "random_forest",
+      "columns": "All features",
+      "customers": 800,
+      "pr_auc": 0.602909305843654,
+      "sd": 0.030952472058007767,
+      "roc_auc": 0.8183026584867075
+    },
+    {
+      "model": "xgboost",
+      "columns": "Kaggle fields",
+      "customers": 800,
+      "pr_auc": 0.6270448609606087,
+      "sd": 0.03104857964462475,
+      "roc_auc": 0.8278230971482505
+    },
+    {
+      "model": "xgboost",
+      "columns": "All Kaggle-based",
+      "customers": 800,
+      "pr_auc": 0.6195078164334025,
+      "sd": 0.027674460318206157,
+      "roc_auc": 0.826450032585002
+    },
+    {
+      "model": "xgboost",
+      "columns": "All features",
+      "customers": 800,
+      "pr_auc": 0.5966797344404217,
+      "sd": 0.03340994263216402,
+      "roc_auc": 0.8176532056900155
+    },
+    {
+      "model": "logistic",
+      "columns": "Kaggle fields",
+      "customers": 1600,
+      "pr_auc": 0.46392924198678565,
+      "sd": 0.03233272064721435,
+      "roc_auc": 0.7575927869968186
+    },
+    {
+      "model": "logistic",
+      "columns": "All Kaggle-based",
+      "customers": 1600,
+      "pr_auc": 0.6794612049986668,
+      "sd": 0.02047200089884934,
+      "roc_auc": 0.8539980031654001
+    },
+    {
+      "model": "logistic",
+      "columns": "All features",
+      "customers": 1600,
+      "pr_auc": 0.6308928775963648,
+      "sd": 0.02026098536629717,
+      "roc_auc": 0.8288166989306341
+    },
+    {
+      "model": "random_forest",
+      "columns": "Kaggle fields",
+      "customers": 1600,
+      "pr_auc": 0.6569387040097918,
+      "sd": 0.020697838122203452,
+      "roc_auc": 0.8445680962333022
+    },
+    {
+      "model": "random_forest",
+      "columns": "All Kaggle-based",
+      "customers": 1600,
+      "pr_auc": 0.6601155534950429,
+      "sd": 0.021687319881927705,
+      "roc_auc": 0.8479672095360088
+    },
+    {
+      "model": "random_forest",
+      "columns": "All features",
+      "customers": 1600,
+      "pr_auc": 0.6262210418092959,
+      "sd": 0.02072415757290854,
+      "roc_auc": 0.8295584491465298
+    },
+    {
+      "model": "xgboost",
+      "columns": "Kaggle fields",
+      "customers": 1600,
+      "pr_auc": 0.662777767570354,
+      "sd": 0.019409549136894563,
+      "roc_auc": 0.8446558991694838
+    },
+    {
+      "model": "xgboost",
+      "columns": "All Kaggle-based",
+      "customers": 1600,
+      "pr_auc": 0.6502530693844715,
+      "sd": 0.02264805711706509,
+      "roc_auc": 0.8388526387430858
+    },
+    {
+      "model": "xgboost",
+      "columns": "All features",
+      "customers": 1600,
+      "pr_auc": 0.6347926952204455,
+      "sd": 0.025378458038495127,
+      "roc_auc": 0.8312218894164556
+    },
+    {
+      "model": "logistic",
+      "columns": "Kaggle fields",
+      "customers": 3200,
+      "pr_auc": 0.4685965077622771,
+      "sd": 0.029368605110340007,
+      "roc_auc": 0.7617936839672159
+    },
+    {
+      "model": "logistic",
+      "columns": "All Kaggle-based",
+      "customers": 3200,
+      "pr_auc": 0.6866359170672419,
+      "sd": 0.019821208125460715,
+      "roc_auc": 0.8575606835466608
+    },
+    {
+      "model": "logistic",
+      "columns": "All features",
+      "customers": 3200,
+      "pr_auc": 0.6591895051497082,
+      "sd": 0.022476430840242687,
+      "roc_auc": 0.842342042999361
+    },
+    {
+      "model": "random_forest",
+      "columns": "Kaggle fields",
+      "customers": 3200,
+      "pr_auc": 0.6757756100823912,
+      "sd": 0.017267698021101317,
+      "roc_auc": 0.8541156623102285
+    },
+    {
+      "model": "random_forest",
+      "columns": "All Kaggle-based",
+      "customers": 3200,
+      "pr_auc": 0.6752429775792166,
+      "sd": 0.017009809749623135,
+      "roc_auc": 0.8555179410131206
+    },
+    {
+      "model": "random_forest",
+      "columns": "All features",
+      "customers": 3200,
+      "pr_auc": 0.6525375870751557,
+      "sd": 0.01981211319178473,
+      "roc_auc": 0.8417661071035304
+    },
+    {
+      "model": "xgboost",
+      "columns": "Kaggle fields",
+      "customers": 3200,
+      "pr_auc": 0.6898190723440718,
+      "sd": 0.01927189681890599,
+      "roc_auc": 0.8584596604097043
+    },
+    {
+      "model": "xgboost",
+      "columns": "All Kaggle-based",
+      "customers": 3200,
+      "pr_auc": 0.6772638958016783,
+      "sd": 0.020533554031241737,
+      "roc_auc": 0.8539859643715909
+    },
+    {
+      "model": "xgboost",
+      "columns": "All features",
+      "customers": 3200,
+      "pr_auc": 0.6622085670170765,
+      "sd": 0.02086105356892316,
+      "roc_auc": 0.8452769404127861
+    },
+    {
+      "model": "logistic",
+      "columns": "Kaggle fields",
+      "customers": 4800,
+      "pr_auc": 0.4684176311778928,
+      "sd": 0.027618557775226243,
+      "roc_auc": 0.7628112028199673
+    },
+    {
+      "model": "logistic",
+      "columns": "All Kaggle-based",
+      "customers": 4800,
+      "pr_auc": 0.6872539269105046,
+      "sd": 0.01909979377204377,
+      "roc_auc": 0.8586326177474294
+    },
+    {
+      "model": "logistic",
+      "columns": "All features",
+      "customers": 4800,
+      "pr_auc": 0.6710996847741519,
+      "sd": 0.019206279180758082,
+      "roc_auc": 0.8494439682432671
+    },
+    {
+      "model": "random_forest",
+      "columns": "Kaggle fields",
+      "customers": 4800,
+      "pr_auc": 0.6823285832524254,
+      "sd": 0.020834695011831546,
+      "roc_auc": 0.857312523876941
+    },
+    {
+      "model": "random_forest",
+      "columns": "All Kaggle-based",
+      "customers": 4800,
+      "pr_auc": 0.6766369093919714,
+      "sd": 0.019829750205717693,
+      "roc_auc": 0.8568955000593914
+    },
+    {
+      "model": "random_forest",
+      "columns": "All features",
+      "customers": 4800,
+      "pr_auc": 0.6568525163817716,
+      "sd": 0.019051501342622332,
+      "roc_auc": 0.8451917057526173
+    },
+    {
+      "model": "xgboost",
+      "columns": "Kaggle fields",
+      "customers": 4800,
+      "pr_auc": 0.698083245722143,
+      "sd": 0.02046746884220629,
+      "roc_auc": 0.8635232573444669
+    },
+    {
+      "model": "xgboost",
+      "columns": "All Kaggle-based",
+      "customers": 4800,
+      "pr_auc": 0.6878631159787018,
+      "sd": 0.021016731383569666,
+      "roc_auc": 0.859882645837948
+    },
+    {
+      "model": "xgboost",
+      "columns": "All features",
+      "customers": 4800,
+      "pr_auc": 0.6719530436411086,
+      "sd": 0.020148634641522445,
+      "roc_auc": 0.8491938021079126
+    },
+    {
+      "model": "logistic",
+      "columns": "Kaggle fields",
+      "customers": 6400,
+      "pr_auc": 0.4689702733361906,
+      "sd": 0.02897131098898508,
+      "roc_auc": 0.7631975678426159
+    },
+    {
+      "model": "logistic",
+      "columns": "All Kaggle-based",
+      "customers": 6400,
+      "pr_auc": 0.6893733758059862,
+      "sd": 0.019388876962852478,
+      "roc_auc": 0.859278699681855
+    },
+    {
+      "model": "logistic",
+      "columns": "All features",
+      "customers": 6400,
+      "pr_auc": 0.675767090004031,
+      "sd": 0.019079539993117265,
+      "roc_auc": 0.8513345404230593
+    },
+    {
+      "model": "random_forest",
+      "columns": "Kaggle fields",
+      "customers": 6400,
+      "pr_auc": 0.6879836766744146,
+      "sd": 0.018087303651903856,
+      "roc_auc": 0.8598583274744538
+    },
+    {
+      "model": "random_forest",
+      "columns": "All Kaggle-based",
+      "customers": 6400,
+      "pr_auc": 0.682052363542105,
+      "sd": 0.018226163844721185,
+      "roc_auc": 0.8589971524239709
+    },
+    {
+      "model": "random_forest",
+      "columns": "All features",
+      "customers": 6400,
+      "pr_auc": 0.6642757984396165,
+      "sd": 0.01976472390495639,
+      "roc_auc": 0.8477948140086617
+    },
+    {
+      "model": "xgboost",
+      "columns": "Kaggle fields",
+      "customers": 6400,
+      "pr_auc": 0.7048253414702976,
+      "sd": 0.021121413715677335,
+      "roc_auc": 0.8663819090637671
+    },
+    {
+      "model": "xgboost",
+      "columns": "All Kaggle-based",
+      "customers": 6400,
+      "pr_auc": 0.6940891765202096,
+      "sd": 0.021453044458500766,
+      "roc_auc": 0.8624824634903513
+    },
+    {
+      "model": "xgboost",
+      "columns": "All features",
+      "customers": 6400,
+      "pr_auc": 0.6788786753135159,
+      "sd": 0.0201773542598057,
+      "roc_auc": 0.8535363555521314
+    }
+  ],
+  "sizes": [
+    400,
+    800,
+    1600,
+    3200,
+    4800,
+    6400
+  ],
+  "fits": 810
+}

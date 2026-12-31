@@ -9,6 +9,7 @@ python -m src.run_pipeline eda
 python -m src.run_pipeline features
 python -m src.run_pipeline train      # feature selection, churn model, segments, serving bundle
 python -m src.run_pipeline monitor    # simulated months, or --batch file.csv for a real batch
+python -m src.run_pipeline experiments  # robustness experiments, about an hour; --only NAME for single ones
 python -m src.run_pipeline report     # final PDF report and PPTX slides
 """
 
@@ -24,6 +25,7 @@ import pandas as pd
 from .cleaning import run_cleaning
 from .config import (
     BASE_DATA_PATH,
+    CLEAN_TABLE_PATHS,
     CLEANED_BASE_PATH,
     METRICS_DIR,
     MODEL_DATASET_PATH,
@@ -51,13 +53,6 @@ from .utils import get_logger, save_json
 from .validation import validate_all
 
 LOGGER = get_logger(__name__)
-
-CLEAN_TABLE_PATHS = {
-    "transactions": PROCESSED_DIR / "transactions_clean.parquet",
-    "engagement_monthly": PROCESSED_DIR / "engagement_monthly_clean.parquet",
-    "complaints": PROCESSED_DIR / "complaints_clean.parquet",
-    "channel_usage": PROCESSED_DIR / "channel_usage_clean.parquet",
-}
 
 
 def _save_cleaned(
@@ -172,6 +167,13 @@ def run_monitor_stage(batch: Path | None = None) -> dict[str, Any]:
     return {row["month"]: row["decision"] for row in run_monitoring(scored)["history"]}
 
 
+def run_experiments_stage(only: list[str] | None = None) -> dict[str, float]:
+    """Robustness experiments on the training customers. Not part of ``all`` because they take long."""
+    from .experiments.registry import run_experiments
+
+    return run_experiments(load_model_dataset(), only)
+
+
 def run_report_stage() -> dict[str, str]:
     from .reporting import build_report
     from .slides import build_slides
@@ -264,13 +266,16 @@ def main() -> None:
         "stage",
         nargs="?",
         default="all",
-        choices=["all", "generate", "clean", "eda", "features", "train", "monitor", "report"],
-        help="Pipeline stage to run (default: all).",
+        choices=["all", "generate", "clean", "eda", "features", "train", "monitor", "experiments", "report"],
+        help="Pipeline stage to run (default: all, which leaves out the experiments).",
     )
+    parser.add_argument("--only", nargs="+", metavar="NAME", help="Run only these experiments (experiments stage only).")
     parser.add_argument("--batch", type=Path, help="CSV of new customers to check for drift (monitor stage only).")
     args = parser.parse_args()
     if args.batch and args.stage != "monitor":
         parser.error("--batch only applies to the monitor stage")
+    if args.only and args.stage != "experiments":
+        parser.error("--only applies to the experiments stage")
 
     ensure_directories()
     if args.stage == "all":
@@ -291,6 +296,8 @@ def main() -> None:
         LOGGER.info("Train stage complete: %s", run_train_stage()["test"])
     elif args.stage == "monitor":
         run_monitor_stage(args.batch)
+    elif args.stage == "experiments":
+        LOGGER.info("Experiments complete, seconds per experiment: %s", run_experiments_stage(args.only))
     elif args.stage == "report":
         LOGGER.info("Report stage complete: %s", run_report_stage())
     else:  # pragma: no cover - argparse protects this

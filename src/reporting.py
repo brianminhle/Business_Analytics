@@ -210,10 +210,10 @@ def build_report(path: Path = FINAL_REPORT_PATH) -> Path:
         _p("3. Data", "h1"),
         _p("<b>Real base.</b> The Kaggle file <i>Bank Customer Churn Prediction</i> (gauravtopre) has 10,000 customers in France, Germany and Spain "
            "with ten profile fields and a churn label. It has no missing values and no duplicates."),
-        _p("<b>Simulated extension.</b> The brief asks for behavioural data, which Kaggle does not provide. We generate four tables: monthly transactions, "
-           "monthly app engagement, complaints and channel use, covering 12 months. Each customer first receives hidden scores (engagement, financial stress, "
+        _p("<b>Simulated extension.</b> The brief asks for behavioural data, which Kaggle does not provide. We generate six tables covering 12 months: monthly "
+           "transactions with money in and out, monthly app engagement, dated complaints and their summary, products held, and channel use. Each customer first receives hidden scores (engagement, financial stress, "
            "service friction, digital affinity) computed from the profile plus random noise; behaviour is then drawn from those scores. The tables "
-           "describe the same events: channel shares are counted from the transactions, and balances end at the Kaggle balance. Eleven consistency rules are "
+           "describe the same events: every month can be added up from opening to closing balance, and the last one equals the Kaggle balance. 23 consistency rules are "
            "checked on every run. The churn label is never read. All fields are described in <font face='Courier'>reports/data_dictionary.xlsx</font>."),
         _p("<b>What this means for the results.</b> Simulated behaviour can only repeat what the profile already says, plus noise. It is useful for building and "
            "testing the full system, but it is not evidence about real customers. We mark it as simulated wherever it appears."),

@@ -105,13 +105,13 @@
     "transactions": {
       "before": {
         "rows": 118633,
-        "columns": 8,
+        "columns": 16,
         "missing_cells": 0,
         "duplicate_rows": 0
       },
       "after": {
         "rows": 118633,
-        "columns": 8,
+        "columns": 16,
         "missing_cells": 0,
         "duplicate_rows": 0
       },
@@ -128,15 +128,15 @@
           "decision": "One row per customer-month."
         },
         {
-          "step": "clip_ranges_and_recompute_ticket",
+          "step": "repair_ledger_and_clip_counts",
           "before_rows": 118633,
           "after_rows": 118633,
           "removed_rows": 0,
           "affected_rows": null,
-          "affected_cells": 110530,
+          "affected_cells": 0,
           "before_missing": 0,
           "after_missing": 0,
-          "decision": "Clipped counts/amounts to valid ranges and recomputed avg ticket."
+          "decision": "Restored impossible or missing amounts from the monthly ledger, clipped counts and recomputed the average ticket."
         },
         {
           "step": "drop_orphan_customers",
@@ -154,13 +154,13 @@
     "engagement_monthly": {
       "before": {
         "rows": 118633,
-        "columns": 6,
+        "columns": 11,
         "missing_cells": 0,
         "duplicate_rows": 0
       },
       "after": {
         "rows": 118633,
-        "columns": 6,
+        "columns": 11,
         "missing_cells": 0,
         "duplicate_rows": 0
       },
@@ -185,7 +185,7 @@
           "affected_cells": 0,
           "before_missing": 0,
           "after_missing": 0,
-          "decision": "Clipped logins/minutes and enforced binary push opt-in."
+          "decision": "Clipped logins, minutes and messages; a lost login count becomes the number of login days."
         },
         {
           "step": "drop_orphan_customers",
@@ -196,6 +196,55 @@
           "affected_cells": null,
           "before_missing": 0,
           "after_missing": 0,
+          "decision": "Removed rows without a matching base customer."
+        }
+      ]
+    },
+    "complaint_events": {
+      "before": {
+        "rows": 2508,
+        "columns": 6,
+        "missing_cells": 864,
+        "duplicate_rows": 0
+      },
+      "after": {
+        "rows": 2508,
+        "columns": 6,
+        "missing_cells": 864,
+        "duplicate_rows": 0
+      },
+      "steps": [
+        {
+          "step": "drop_duplicate_complaints",
+          "before_rows": 2508,
+          "after_rows": 2508,
+          "removed_rows": 0,
+          "affected_rows": 0,
+          "affected_cells": null,
+          "before_missing": 864,
+          "after_missing": 864,
+          "decision": "One row per complaint."
+        },
+        {
+          "step": "check_dates_and_types",
+          "before_rows": 2508,
+          "after_rows": 2508,
+          "removed_rows": 0,
+          "affected_rows": null,
+          "affected_cells": 0,
+          "before_missing": 864,
+          "after_missing": 864,
+          "decision": "A complaint resolved before it was opened counts as open; days recomputed from the dates."
+        },
+        {
+          "step": "drop_orphan_customers",
+          "before_rows": 2508,
+          "after_rows": 2508,
+          "removed_rows": 0,
+          "affected_rows": 0,
+          "affected_cells": null,
+          "before_missing": 864,
+          "after_missing": 864,
           "decision": "Removed rows without a matching base customer."
         }
       ]
@@ -226,7 +275,18 @@
           "decision": "One complaint summary per customer."
         },
         {
-          "step": "clip_ranges_and_align_none",
+          "step": "drop_orphan_customers",
+          "before_rows": 10000,
+          "after_rows": 10000,
+          "removed_rows": 0,
+          "affected_rows": 0,
+          "affected_cells": null,
+          "before_missing": 0,
+          "after_missing": 0,
+          "decision": "Removed rows without a matching base customer."
+        },
+        {
+          "step": "recount_from_events",
           "before_rows": 10000,
           "after_rows": 10000,
           "removed_rows": 0,
@@ -234,12 +294,50 @@
           "affected_cells": 0,
           "before_missing": 0,
           "after_missing": 0,
-          "decision": "Clipped complaint fields; zero-complaint rows forced to type=none."
+          "decision": "Counts, latest type, resolved share and days recounted from the dated complaints."
+        }
+      ]
+    },
+    "product_holdings": {
+      "before": {
+        "rows": 15302,
+        "columns": 3,
+        "missing_cells": 0,
+        "duplicate_rows": 0
+      },
+      "after": {
+        "rows": 15302,
+        "columns": 3,
+        "missing_cells": 0,
+        "duplicate_rows": 0
+      },
+      "steps": [
+        {
+          "step": "drop_duplicate_products",
+          "before_rows": 15302,
+          "after_rows": 15302,
+          "removed_rows": 0,
+          "affected_rows": 0,
+          "affected_cells": null,
+          "before_missing": 0,
+          "after_missing": 0,
+          "decision": "A customer holds each product once; unknown products removed."
+        },
+        {
+          "step": "check_opening_dates",
+          "before_rows": 15302,
+          "after_rows": 15302,
+          "removed_rows": 0,
+          "affected_rows": null,
+          "affected_cells": 0,
+          "before_missing": 0,
+          "after_missing": 0,
+          "decision": "An opening date after the snapshot is replaced by the customer's latest valid one."
         },
         {
           "step": "drop_orphan_customers",
-          "before_rows": 10000,
-          "after_rows": 10000,
+          "before_rows": 15302,
+          "after_rows": 15302,
           "removed_rows": 0,
           "affected_rows": 0,
           "affected_cells": null,
@@ -280,7 +378,7 @@
           "after_rows": 10000,
           "removed_rows": 0,
           "affected_rows": null,
-          "affected_cells": 3397,
+          "affected_cells": 0,
           "before_missing": 0,
           "after_missing": 0,
           "decision": "Clipped shares to [0,1] and renormalised so they sum to 1."
@@ -305,35 +403,35 @@
         "table": "base",
         "defect": "Impossible age",
         "treatment": "set to missing, median",
-        "before": 101,
+        "before": 104,
         "after": 0
       },
       {
         "table": "base",
         "defect": "Negative balance",
         "treatment": "set to missing, median",
-        "before": 100,
+        "before": 101,
         "after": 0
       },
       {
         "table": "base",
         "defect": "Missing credit score",
         "treatment": "median",
-        "before": 102,
+        "before": 100,
         "after": 0
       },
       {
         "table": "base",
         "defect": "Country spelling and case",
         "treatment": "trim + title case",
-        "before": 100,
+        "before": 101,
         "after": 0
       },
       {
         "table": "base",
         "defect": "Unknown gender code",
         "treatment": "set to missing, mode",
-        "before": 101,
+        "before": 103,
         "after": 0
       },
       {
@@ -353,29 +451,57 @@
       {
         "table": "transactions",
         "defect": "Negative amount",
-        "treatment": "clip to 0",
-        "before": 1206,
+        "treatment": "recompute from the ledger",
+        "before": 1197,
+        "after": 0
+      },
+      {
+        "table": "transactions",
+        "defect": "Missing closing balance",
+        "treatment": "next month or ledger",
+        "before": 1194,
         "after": 0
       },
       {
         "table": "transactions",
         "defect": "Unknown channel",
         "treatment": "default to mobile",
-        "before": 1199,
+        "before": 1196,
         "after": 0
       },
       {
         "table": "engagement_monthly",
         "defect": "Missing login count",
-        "treatment": "0 logins",
+        "treatment": "number of login days",
         "before": 1186,
+        "after": 0
+      },
+      {
+        "table": "engagement_monthly",
+        "defect": "More messages opened than sent",
+        "treatment": "cap at messages sent",
+        "before": 1186,
+        "after": 0
+      },
+      {
+        "table": "complaint_events",
+        "defect": "Duplicate complaint",
+        "treatment": "keep first row",
+        "before": 25,
+        "after": 0
+      },
+      {
+        "table": "complaint_events",
+        "defect": "Resolved before it was opened",
+        "treatment": "treat as still open",
+        "before": 21,
         "after": 0
       },
       {
         "table": "complaints",
         "defect": "Resolved rate above 1",
-        "treatment": "clip to 1",
-        "before": 101,
+        "treatment": "recount from the dated complaints",
+        "before": 100,
         "after": 0
       },
       {
@@ -383,6 +509,20 @@
         "defect": "Customer not in base",
         "treatment": "drop row",
         "before": 100,
+        "after": 0
+      },
+      {
+        "table": "product_holdings",
+        "defect": "Product listed twice",
+        "treatment": "keep first row",
+        "before": 153,
+        "after": 0
+      },
+      {
+        "table": "product_holdings",
+        "defect": "Opened after the snapshot",
+        "treatment": "latest valid date of the customer",
+        "before": 153,
         "after": 0
       },
       {
@@ -403,26 +543,26 @@
       {
         "kpi": "Churn rate (%)",
         "original": 20.369999999999997,
-        "damaged": 20.396039603960396,
+        "damaged": 20.316831683168317,
         "cleaned": 20.369999999999997
       },
       {
         "kpi": "Mean age",
         "original": 38.9218,
-        "damaged": 40.35574257425743,
+        "damaged": 40.37623762376238,
         "cleaned": 38.9076
       },
       {
         "kpi": "Mean balance (USD)",
         "original": 76485.889288,
-        "damaged": 75681.28955643564,
+        "damaged": 75814.6330950495,
         "cleaned": 76757.352607
       },
       {
         "kpi": "Total transaction value (USD m)",
         "original": 573.37361593,
-        "damaged": 566.5638320999999,
-        "cleaned": 567.20587554
+        "damaged": 566.59415124,
+        "cleaned": 573.37361593
       }
     ],
     "remaining": 0

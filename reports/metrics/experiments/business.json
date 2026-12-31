@@ -1,0 +1,4691 @@
+{
+  "thresholds": [
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.05,
+      "contacted": 0.8945,
+      "precision": 0.2227501397428731,
+      "recall": 0.9779141104294479,
+      "f1": 0.3628499886182563,
+      "value": 7567.5
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.075,
+      "contacted": 0.781625,
+      "precision": 0.2464417079801695,
+      "recall": 0.945398773006135,
+      "f1": 0.3909679056196879,
+      "value": 11056.875
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.1,
+      "contacted": 0.6835,
+      "precision": 0.26993416239941476,
+      "recall": 0.905521472392638,
+      "f1": 0.4158918005071851,
+      "value": 13522.5
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.125,
+      "contacted": 0.59175,
+      "precision": 0.29319814110688636,
+      "recall": 0.8515337423312883,
+      "f1": 0.43620364550597107,
+      "value": 15011.25
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.15,
+      "contacted": 0.51025,
+      "precision": 0.3204311611954924,
+      "recall": 0.8024539877300614,
+      "f1": 0.4579831932773109,
+      "value": 16278.749999999998
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.175,
+      "contacted": 0.44175,
+      "precision": 0.34465195246179964,
+      "recall": 0.747239263803681,
+      "f1": 0.47172734314484893,
+      "value": 16661.25
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.2,
+      "contacted": 0.382,
+      "precision": 0.3704188481675393,
+      "recall": 0.694478527607362,
+      "f1": 0.48314127187366623,
+      "value": 16770.0
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.225,
+      "contacted": 0.331875,
+      "precision": 0.39246704331450094,
+      "recall": 0.6392638036809816,
+      "f1": 0.48634772462077014,
+      "value": 16325.624999999998
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.25,
+      "contacted": 0.2865,
+      "precision": 0.4175392670157068,
+      "recall": 0.587116564417178,
+      "f1": 0.48801631820499747,
+      "value": 15817.5
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.275,
+      "contacted": 0.24925,
+      "precision": 0.44132397191574724,
+      "recall": 0.5398773006134969,
+      "f1": 0.4856512141280353,
+      "value": 15183.75
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.3,
+      "contacted": 0.2165,
+      "precision": 0.4630484988452656,
+      "recall": 0.4920245398773006,
+      "f1": 0.4770969660916121,
+      "value": 14317.5
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.325,
+      "contacted": 0.19,
+      "precision": 0.4901315789473684,
+      "recall": 0.4570552147239264,
+      "f1": 0.473015873015873,
+      "value": 13800.0
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.35,
+      "contacted": 0.168125,
+      "precision": 0.5078066914498142,
+      "recall": 0.4190184049079755,
+      "f1": 0.45915966386554624,
+      "value": 12924.375
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.375,
+      "contacted": 0.14675,
+      "precision": 0.5119250425894378,
+      "recall": 0.36871165644171777,
+      "f1": 0.42867332382310985,
+      "value": 11426.25
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.4,
+      "contacted": 0.126625,
+      "precision": 0.5320829220138203,
+      "recall": 0.33067484662576685,
+      "f1": 0.4078698448732501,
+      "value": 10471.875
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.425,
+      "contacted": 0.11,
+      "precision": 0.5465909090909091,
+      "recall": 0.2950920245398773,
+      "f1": 0.38326693227091635,
+      "value": 9480.0
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.45,
+      "contacted": 0.095,
+      "precision": 0.5631578947368421,
+      "recall": 0.2625766871165644,
+      "f1": 0.3581589958158996,
+      "value": 8565.0
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.475,
+      "contacted": 0.084625,
+      "precision": 0.5834564254062038,
+      "recall": 0.24233128834355827,
+      "f1": 0.3424360641525791,
+      "value": 8041.874999999999
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.5,
+      "contacted": 0.073,
+      "precision": 0.5976027397260274,
+      "recall": 0.21411042944785277,
+      "f1": 0.3152664859981933,
+      "value": 7185.0
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.525,
+      "contacted": 0.0615,
+      "precision": 0.6382113821138211,
+      "recall": 0.19263803680981595,
+      "f1": 0.29594721960414705,
+      "value": 6652.5
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.55,
+      "contacted": 0.050625,
+      "precision": 0.6592592592592592,
+      "recall": 0.1638036809815951,
+      "f1": 0.2624078624078624,
+      "value": 5731.875
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.575,
+      "contacted": 0.04125,
+      "precision": 0.6666666666666666,
+      "recall": 0.13496932515337423,
+      "f1": 0.22448979591836735,
+      "value": 4743.75
+    },
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "threshold": 0.6,
+      "contacted": 0.034,
+      "precision": 0.6838235294117647,
+      "recall": 0.11411042944785275,
+      "f1": 0.19558359621451105,
+      "value": 4050.0
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.05,
+      "contacted": 0.685375,
+      "precision": 0.2834214845887288,
+      "recall": 0.9533742331288344,
+      "f1": 0.4369464361029102,
+      "value": 15778.125
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.075,
+      "contacted": 0.592,
+      "precision": 0.3171452702702703,
+      "recall": 0.9214723926380368,
+      "f1": 0.47188187244737667,
+      "value": 18420.0
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.1,
+      "contacted": 0.520125,
+      "precision": 0.3501562124489305,
+      "recall": 0.8938650306748466,
+      "f1": 0.5031946123294768,
+      "value": 20304.375
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.125,
+      "contacted": 0.45825,
+      "precision": 0.38488816148390614,
+      "recall": 0.8656441717791411,
+      "f1": 0.5328549848942599,
+      "value": 21708.75
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.15,
+      "contacted": 0.407375,
+      "precision": 0.41761276465173364,
+      "recall": 0.8349693251533742,
+      "f1": 0.5567600736346902,
+      "value": 22498.125
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.175,
+      "contacted": 0.358625,
+      "precision": 0.4527710003485535,
+      "recall": 0.7969325153374233,
+      "f1": 0.5774616581462547,
+      "value": 22831.875
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.2,
+      "contacted": 0.321625,
+      "precision": 0.4838709677419355,
+      "recall": 0.7638036809815951,
+      "f1": 0.5924339757316203,
+      "value": 22876.875
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.225,
+      "contacted": 0.289875,
+      "precision": 0.5097024579560155,
+      "recall": 0.7251533742331289,
+      "f1": 0.5986325652063814,
+      "value": 22415.625
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.25,
+      "contacted": 0.265,
+      "precision": 0.5372641509433962,
+      "recall": 0.6987730061349693,
+      "f1": 0.6074666666666667,
+      "value": 22245.0
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.275,
+      "contacted": 0.241,
+      "precision": 0.5632780082987552,
+      "recall": 0.6662576687116565,
+      "f1": 0.6104553119730185,
+      "value": 21735.0
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.3,
+      "contacted": 0.220375,
+      "precision": 0.5904707884288145,
+      "recall": 0.6386503067484662,
+      "f1": 0.6136162687886826,
+      "value": 21313.125
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.325,
+      "contacted": 0.203125,
+      "precision": 0.6172307692307692,
+      "recall": 0.6153374233128834,
+      "f1": 0.6162826420890937,
+      "value": 20949.375
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.35,
+      "contacted": 0.190375,
+      "precision": 0.6401838476690742,
+      "recall": 0.598159509202454,
+      "f1": 0.6184586108468125,
+      "value": 20683.125
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.375,
+      "contacted": 0.176,
+      "precision": 0.6576704545454546,
+      "recall": 0.5680981595092025,
+      "f1": 0.6096115865701119,
+      "value": 19860.0
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.4,
+      "contacted": 0.164,
+      "precision": 0.6798780487804879,
+      "recall": 0.5472392638036809,
+      "f1": 0.6063902107409925,
+      "value": 19380.0
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.425,
+      "contacted": 0.154625,
+      "precision": 0.7000808407437349,
+      "recall": 0.5312883435582823,
+      "f1": 0.6041158004883153,
+      "value": 19021.875
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.45,
+      "contacted": 0.145625,
+      "precision": 0.7167381974248928,
+      "recall": 0.5122699386503068,
+      "f1": 0.5974955277280859,
+      "value": 18496.875
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.475,
+      "contacted": 0.135125,
+      "precision": 0.7280296022201665,
+      "recall": 0.48282208588957054,
+      "f1": 0.5805975654739949,
+      "value": 17529.375
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.5,
+      "contacted": 0.127625,
+      "precision": 0.7335945151811949,
+      "recall": 0.45950920245398774,
+      "f1": 0.5650697849867974,
+      "value": 16726.875
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.525,
+      "contacted": 0.1195,
+      "precision": 0.7531380753138075,
+      "recall": 0.44171779141104295,
+      "f1": 0.5568445475638051,
+      "value": 16222.5
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.55,
+      "contacted": 0.112,
+      "precision": 0.7712053571428571,
+      "recall": 0.42392638036809815,
+      "f1": 0.5471100554235946,
+      "value": 15690.0
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.575,
+      "contacted": 0.105375,
+      "precision": 0.7888493475682088,
+      "recall": 0.40797546012269936,
+      "f1": 0.537808329963607,
+      "value": 15208.125
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "threshold": 0.6,
+      "contacted": 0.098375,
+      "precision": 0.8030495552731893,
+      "recall": 0.38773006134969323,
+      "f1": 0.5229623500206868,
+      "value": 14533.125
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.05,
+      "contacted": 0.771625,
+      "precision": 0.2569253199416815,
+      "recall": 0.9730061349693252,
+      "f1": 0.40651031654491865,
+      "value": 12856.875
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.075,
+      "contacted": 0.66325,
+      "precision": 0.29212212589521297,
+      "recall": 0.950920245398773,
+      "f1": 0.4469434832756632,
+      "value": 16653.75
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.1,
+      "contacted": 0.567,
+      "precision": 0.32958553791887124,
+      "recall": 0.9171779141104295,
+      "f1": 0.4849172883554979,
+      "value": 19335.0
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.125,
+      "contacted": 0.494375,
+      "precision": 0.36106194690265486,
+      "recall": 0.8760736196319019,
+      "f1": 0.5113697403760071,
+      "value": 20593.125
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.15,
+      "contacted": 0.43675,
+      "precision": 0.3938179736691471,
+      "recall": 0.8441717791411043,
+      "f1": 0.537080405932865,
+      "value": 21626.25
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.175,
+      "contacted": 0.383625,
+      "precision": 0.4291300097751711,
+      "recall": 0.8079754601226994,
+      "f1": 0.5605447967652692,
+      "value": 22246.875
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.2,
+      "contacted": 0.34125,
+      "precision": 0.46263736263736266,
+      "recall": 0.7748466257668711,
+      "f1": 0.5793577981651377,
+      "value": 22533.75
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.225,
+      "contacted": 0.304,
+      "precision": 0.4975328947368421,
+      "recall": 0.7423312883435583,
+      "f1": 0.5957656326932546,
+      "value": 22620.0
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.25,
+      "contacted": 0.272125,
+      "precision": 0.5282498851630685,
+      "recall": 0.7055214723926381,
+      "f1": 0.6041502495403205,
+      "value": 22254.375
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.275,
+      "contacted": 0.247375,
+      "precision": 0.562910560889338,
+      "recall": 0.6834355828220859,
+      "f1": 0.6173455250761984,
+      "value": 22288.125
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.3,
+      "contacted": 0.223625,
+      "precision": 0.5947456679709335,
+      "recall": 0.652760736196319,
+      "f1": 0.6224042117578239,
+      "value": 21856.875
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.325,
+      "contacted": 0.204375,
+      "precision": 0.6244648318042814,
+      "recall": 0.6263803680981596,
+      "f1": 0.6254211332312404,
+      "value": 21433.125
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.35,
+      "contacted": 0.184875,
+      "precision": 0.6511156186612576,
+      "recall": 0.59079754601227,
+      "f1": 0.6194917980057897,
+      "value": 20570.625
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.375,
+      "contacted": 0.169375,
+      "precision": 0.6789667896678967,
+      "recall": 0.5644171779141104,
+      "f1": 0.6164154103852596,
+      "value": 19978.125
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.4,
+      "contacted": 0.156,
+      "precision": 0.6979166666666666,
+      "recall": 0.5343558282208589,
+      "f1": 0.6052814454482279,
+      "value": 19110.0
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.425,
+      "contacted": 0.14275,
+      "precision": 0.7171628721541156,
+      "recall": 0.5024539877300613,
+      "f1": 0.5909090909090909,
+      "value": 18146.25
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.45,
+      "contacted": 0.13375,
+      "precision": 0.7411214953271028,
+      "recall": 0.4865030674846626,
+      "f1": 0.5874074074074074,
+      "value": 17771.25
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.475,
+      "contacted": 0.12425,
+      "precision": 0.755533199195171,
+      "recall": 0.4607361963190184,
+      "f1": 0.5724085365853658,
+      "value": 16938.75
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.5,
+      "contacted": 0.11575,
+      "precision": 0.7883369330453563,
+      "recall": 0.44785276073619634,
+      "f1": 0.5712050078247262,
+      "value": 16691.25
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.525,
+      "contacted": 0.10775,
+      "precision": 0.8039443155452436,
+      "recall": 0.4251533742331288,
+      "f1": 0.5561797752808989,
+      "value": 15941.25
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.55,
+      "contacted": 0.098875,
+      "precision": 0.8217446270543616,
+      "recall": 0.3987730061349693,
+      "f1": 0.53696819496076,
+      "value": 15050.625
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.575,
+      "contacted": 0.09125,
+      "precision": 0.8424657534246576,
+      "recall": 0.3773006134969325,
+      "f1": 0.5211864406779662,
+      "value": 14343.75
+    },
+    {
+      "scorer": "Random Forest",
+      "threshold": 0.6,
+      "contacted": 0.086625,
+      "precision": 0.847041847041847,
+      "recall": 0.36012269938650304,
+      "f1": 0.5053809728798967,
+      "value": 13711.875
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.05,
+      "contacted": 0.691375,
+      "precision": 0.2831314409690833,
+      "recall": 0.9607361963190184,
+      "f1": 0.4373690825303729,
+      "value": 15868.125
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.075,
+      "contacted": 0.57675,
+      "precision": 0.32639791937581275,
+      "recall": 0.9239263803680982,
+      "f1": 0.4823830877642537,
+      "value": 19226.25
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.1,
+      "contacted": 0.49075,
+      "precision": 0.36805909322465613,
+      "recall": 0.8865030674846626,
+      "f1": 0.5201583873290136,
+      "value": 21266.25
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.125,
+      "contacted": 0.428875,
+      "precision": 0.4054211600116584,
+      "recall": 0.8533742331288343,
+      "f1": 0.5496937364157282,
+      "value": 22430.625
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.15,
+      "contacted": 0.38075,
+      "precision": 0.43795141168745894,
+      "recall": 0.8184049079754602,
+      "f1": 0.5705731394354149,
+      "value": 22886.25
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.175,
+      "contacted": 0.341625,
+      "precision": 0.4723746798390048,
+      "recall": 0.7920245398773006,
+      "f1": 0.5917946367178547,
+      "value": 23356.875
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.2,
+      "contacted": 0.30725,
+      "precision": 0.49959316517493896,
+      "recall": 0.7533742331288343,
+      "f1": 0.6007827788649707,
+      "value": 23013.75
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.225,
+      "contacted": 0.2785,
+      "precision": 0.5309694793536804,
+      "recall": 0.7257668711656442,
+      "f1": 0.6132711249351996,
+      "value": 22957.5
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.25,
+      "contacted": 0.256625,
+      "precision": 0.5586945932781295,
+      "recall": 0.7036809815950921,
+      "f1": 0.6228617974477328,
+      "value": 22861.875
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.275,
+      "contacted": 0.237,
+      "precision": 0.5806962025316456,
+      "recall": 0.6754601226993865,
+      "f1": 0.624503686897334,
+      "value": 22365.0
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.3,
+      "contacted": 0.2205,
+      "precision": 0.6031746031746031,
+      "recall": 0.652760736196319,
+      "f1": 0.6269888037713612,
+      "value": 21997.5
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.325,
+      "contacted": 0.203625,
+      "precision": 0.6243093922651933,
+      "recall": 0.6239263803680981,
+      "f1": 0.6241178275544645,
+      "value": 21346.875
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.35,
+      "contacted": 0.1895,
+      "precision": 0.6477572559366754,
+      "recall": 0.6024539877300613,
+      "f1": 0.6242848061029879,
+      "value": 20932.5
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.375,
+      "contacted": 0.177625,
+      "precision": 0.6713581984517946,
+      "recall": 0.5852760736196319,
+      "f1": 0.6253687315634219,
+      "value": 20626.875
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.4,
+      "contacted": 0.165375,
+      "precision": 0.691609977324263,
+      "recall": 0.5613496932515337,
+      "f1": 0.6197087707416187,
+      "value": 20008.125
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.425,
+      "contacted": 0.155375,
+      "precision": 0.7071600965406275,
+      "recall": 0.5392638036809816,
+      "f1": 0.6119039331709015,
+      "value": 19378.125
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.45,
+      "contacted": 0.145375,
+      "precision": 0.7291487532244196,
+      "recall": 0.5202453987730061,
+      "f1": 0.6072323666308629,
+      "value": 18898.125
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.475,
+      "contacted": 0.135375,
+      "precision": 0.7442289935364728,
+      "recall": 0.49447852760736194,
+      "f1": 0.5941761887209731,
+      "value": 18088.125
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.5,
+      "contacted": 0.127625,
+      "precision": 0.7590597453476984,
+      "recall": 0.4754601226993865,
+      "f1": 0.5846850245190495,
+      "value": 17506.875
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.525,
+      "contacted": 0.120375,
+      "precision": 0.7767393561786086,
+      "recall": 0.4588957055214724,
+      "f1": 0.5769379097570382,
+      "value": 17023.125
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.55,
+      "contacted": 0.113625,
+      "precision": 0.7887788778877888,
+      "recall": 0.43987730061349695,
+      "f1": 0.5647892871209137,
+      "value": 16396.875
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.575,
+      "contacted": 0.107125,
+      "precision": 0.8039673278879813,
+      "recall": 0.4226993865030675,
+      "f1": 0.5540812223562526,
+      "value": 15849.375
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "threshold": 0.6,
+      "contacted": 0.100125,
+      "precision": 0.8202247191011236,
+      "recall": 0.4030674846625767,
+      "f1": 0.5405183052241875,
+      "value": 15204.375
+    }
+  ],
+  "best_thresholds": [
+    {
+      "scorer": "Logistic, Kaggle fields",
+      "best_threshold": 0.17,
+      "best_value": 16888.125,
+      "rule_value": 16647.375,
+      "value_at_half": 7188.75,
+      "f1_threshold": 0.245,
+      "value_at_f1_threshold": 16162.5
+    },
+    {
+      "scorer": "Logistic, Kaggle-based",
+      "best_threshold": 0.18,
+      "best_value": 22963.875,
+      "rule_value": 22821.0,
+      "value_at_half": 16868.25,
+      "f1_threshold": 0.335,
+      "value_at_f1_threshold": 20763.75
+    },
+    {
+      "scorer": "Random Forest",
+      "best_threshold": 0.23,
+      "best_value": 22847.625,
+      "rule_value": 22621.875,
+      "value_at_half": 16455.0,
+      "f1_threshold": 0.315,
+      "value_at_f1_threshold": 21678.0
+    },
+    {
+      "scorer": "XGBoost (served)",
+      "best_threshold": 0.18,
+      "best_value": 23533.5,
+      "rule_value": 23412.0,
+      "value_at_half": 17680.125,
+      "f1_threshold": 0.3,
+      "value_at_f1_threshold": 21865.875
+    }
+  ],
+  "budgets": [
+    {
+      "share": 0.02,
+      "scorer": "Logistic, Kaggle fields",
+      "precision": 0.7,
+      "recall": 0.0687116564417178,
+      "lift": 3.4355828220858897,
+      "value": 2460.0
+    },
+    {
+      "share": 0.02,
+      "scorer": "Logistic, Kaggle-based",
+      "precision": 0.96875,
+      "recall": 0.0950920245398773,
+      "lift": 4.754601226993866,
+      "value": 3750.0
+    },
+    {
+      "share": 0.02,
+      "scorer": "Random Forest",
+      "precision": 0.925,
+      "recall": 0.09079754601226994,
+      "lift": 4.539877300613497,
+      "value": 3540.0
+    },
+    {
+      "share": 0.02,
+      "scorer": "XGBoost (served)",
+      "precision": 0.94375,
+      "recall": 0.09263803680981596,
+      "lift": 4.631901840490798,
+      "value": 3630.0
+    },
+    {
+      "share": 0.02,
+      "scorer": "Random order",
+      "precision": 0.20375,
+      "recall": 0.02,
+      "lift": 1.0,
+      "value": 77.99999999999997
+    },
+    {
+      "share": 0.05,
+      "scorer": "Logistic, Kaggle fields",
+      "precision": 0.6625,
+      "recall": 0.16257668711656442,
+      "lift": 3.2515337423312887,
+      "value": 5700.0
+    },
+    {
+      "share": 0.05,
+      "scorer": "Logistic, Kaggle-based",
+      "precision": 0.915,
+      "recall": 0.2245398773006135,
+      "lift": 4.490797546012271,
+      "value": 8730.0
+    },
+    {
+      "share": 0.05,
+      "scorer": "Random Forest",
+      "precision": 0.9,
+      "recall": 0.22085889570552147,
+      "lift": 4.41717791411043,
+      "value": 8550.0
+    },
+    {
+      "share": 0.05,
+      "scorer": "XGBoost (served)",
+      "precision": 0.93,
+      "recall": 0.2282208588957055,
+      "lift": 4.564417177914111,
+      "value": 8910.0
+    },
+    {
+      "share": 0.05,
+      "scorer": "Random order",
+      "precision": 0.20375,
+      "recall": 0.05,
+      "lift": 1.0,
+      "value": 194.99999999999994
+    },
+    {
+      "share": 0.1,
+      "scorer": "Logistic, Kaggle fields",
+      "precision": 0.56125,
+      "recall": 0.2754601226993865,
+      "lift": 2.7546012269938656,
+      "value": 8970.0
+    },
+    {
+      "share": 0.1,
+      "scorer": "Logistic, Kaggle-based",
+      "precision": 0.7975,
+      "recall": 0.3914110429447853,
+      "lift": 3.914110429447853,
+      "value": 14640.0
+    },
+    {
+      "share": 0.1,
+      "scorer": "Random Forest",
+      "precision": 0.82125,
+      "recall": 0.4030674846625767,
+      "lift": 4.030674846625767,
+      "value": 15210.0
+    },
+    {
+      "share": 0.1,
+      "scorer": "XGBoost (served)",
+      "precision": 0.82125,
+      "recall": 0.4030674846625767,
+      "lift": 4.030674846625767,
+      "value": 15210.0
+    },
+    {
+      "share": 0.1,
+      "scorer": "Random order",
+      "precision": 0.20375,
+      "recall": 0.1,
+      "lift": 1.0,
+      "value": 389.9999999999999
+    },
+    {
+      "share": 0.15,
+      "scorer": "Logistic, Kaggle fields",
+      "precision": 0.51,
+      "recall": 0.3754601226993865,
+      "lift": 2.503067484662577,
+      "value": 11610.0
+    },
+    {
+      "share": 0.15,
+      "scorer": "Logistic, Kaggle-based",
+      "precision": 0.7066666666666667,
+      "recall": 0.5202453987730061,
+      "lift": 3.468302658486708,
+      "value": 18690.0
+    },
+    {
+      "share": 0.15,
+      "scorer": "Random Forest",
+      "precision": 0.7075,
+      "recall": 0.5208588957055215,
+      "lift": 3.47239263803681,
+      "value": 18720.0
+    },
+    {
+      "share": 0.15,
+      "scorer": "XGBoost (served)",
+      "precision": 0.7183333333333334,
+      "recall": 0.5288343558282208,
+      "lift": 3.5255623721881397,
+      "value": 19110.0
+    },
+    {
+      "share": 0.15,
+      "scorer": "Random order",
+      "precision": 0.20375,
+      "recall": 0.15,
+      "lift": 1.0,
+      "value": 584.9999999999998
+    },
+    {
+      "share": 0.2,
+      "scorer": "Logistic, Kaggle fields",
+      "precision": 0.479375,
+      "recall": 0.4705521472392638,
+      "lift": 2.352760736196319,
+      "value": 14010.0
+    },
+    {
+      "share": 0.2,
+      "scorer": "Logistic, Kaggle-based",
+      "precision": 0.6225,
+      "recall": 0.6110429447852761,
+      "lift": 3.055214723926381,
+      "value": 20880.0
+    },
+    {
+      "share": 0.2,
+      "scorer": "Random Forest",
+      "precision": 0.629375,
+      "recall": 0.6177914110429448,
+      "lift": 3.088957055214724,
+      "value": 21210.0
+    },
+    {
+      "share": 0.2,
+      "scorer": "XGBoost (served)",
+      "precision": 0.628125,
+      "recall": 0.6165644171779141,
+      "lift": 3.082822085889571,
+      "value": 21150.0
+    },
+    {
+      "share": 0.2,
+      "scorer": "Random order",
+      "precision": 0.20375,
+      "recall": 0.2,
+      "lift": 1.0,
+      "value": 779.9999999999998
+    },
+    {
+      "share": 0.3,
+      "scorer": "Logistic, Kaggle fields",
+      "precision": 0.41125,
+      "recall": 0.605521472392638,
+      "lift": 2.0184049079754605,
+      "value": 16110.0
+    },
+    {
+      "share": 0.3,
+      "scorer": "Logistic, Kaggle-based",
+      "precision": 0.49875,
+      "recall": 0.7343558282208589,
+      "lift": 2.4478527607361964,
+      "value": 22410.0
+    },
+    {
+      "share": 0.3,
+      "scorer": "Random Forest",
+      "precision": 0.5004166666666666,
+      "recall": 0.7368098159509202,
+      "lift": 2.4560327198364007,
+      "value": 22530.0
+    },
+    {
+      "share": 0.3,
+      "scorer": "XGBoost (served)",
+      "precision": 0.5054166666666666,
+      "recall": 0.7441717791411043,
+      "lift": 2.480572597137014,
+      "value": 22890.0
+    },
+    {
+      "share": 0.3,
+      "scorer": "Random order",
+      "precision": 0.20375,
+      "recall": 0.3,
+      "lift": 1.0,
+      "value": 1169.9999999999995
+    },
+    {
+      "share": 0.4,
+      "scorer": "Logistic, Kaggle fields",
+      "precision": 0.3603125,
+      "recall": 0.7073619631901841,
+      "lift": 1.7684049079754602,
+      "value": 16590.0
+    },
+    {
+      "share": 0.4,
+      "scorer": "Logistic, Kaggle-based",
+      "precision": 0.4228125,
+      "recall": 0.8300613496932515,
+      "lift": 2.0751533742331287,
+      "value": 22590.0
+    },
+    {
+      "share": 0.4,
+      "scorer": "Random Forest",
+      "precision": 0.4165625,
+      "recall": 0.8177914110429448,
+      "lift": 2.044478527607362,
+      "value": 21990.0
+    },
+    {
+      "share": 0.4,
+      "scorer": "XGBoost (served)",
+      "precision": 0.4253125,
+      "recall": 0.8349693251533742,
+      "lift": 2.0874233128834354,
+      "value": 22830.0
+    },
+    {
+      "share": 0.4,
+      "scorer": "Random order",
+      "precision": 0.20375,
+      "recall": 0.4,
+      "lift": 1.0,
+      "value": 1559.9999999999995
+    },
+    {
+      "share": 0.5,
+      "scorer": "Logistic, Kaggle fields",
+      "precision": 0.324,
+      "recall": 0.7950920245398773,
+      "lift": 1.5901840490797547,
+      "value": 16379.999999999998
+    },
+    {
+      "share": 0.5,
+      "scorer": "Logistic, Kaggle-based",
+      "precision": 0.3615,
+      "recall": 0.8871165644171779,
+      "lift": 1.7742331288343558,
+      "value": 20880.0
+    },
+    {
+      "share": 0.5,
+      "scorer": "Random Forest",
+      "precision": 0.3585,
+      "recall": 0.8797546012269939,
+      "lift": 1.7595092024539878,
+      "value": 20520.0
+    },
+    {
+      "share": 0.5,
+      "scorer": "XGBoost (served)",
+      "precision": 0.3625,
+      "recall": 0.8895705521472392,
+      "lift": 1.7791411042944787,
+      "value": 21000.0
+    },
+    {
+      "share": 0.5,
+      "scorer": "Random order",
+      "precision": 0.20375,
+      "recall": 0.5,
+      "lift": 1.0,
+      "value": 1949.9999999999993
+    }
+  ],
+  "break_even_curve": [
+    {
+      "break_even": 0.01,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 871875.0,
+      "everyone": 871875.0,
+      "gain_over_simple": 0.0,
+      "hindsight": 871875.0
+    },
+    {
+      "break_even": 0.01,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 872251.875,
+      "everyone": 871875.0,
+      "gain_over_simple": 376.875,
+      "hindsight": 872251.875
+    },
+    {
+      "break_even": 0.01,
+      "scorer": "Random Forest",
+      "value": 872302.5,
+      "everyone": 871875.0,
+      "gain_over_simple": 427.5,
+      "hindsight": 872302.5
+    },
+    {
+      "break_even": 0.01,
+      "scorer": "XGBoost (served)",
+      "value": 871278.75,
+      "everyone": 871875.0,
+      "gain_over_simple": -596.25,
+      "hindsight": 871278.75
+    },
+    {
+      "break_even": 0.02,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 413133.75,
+      "everyone": 413437.5,
+      "gain_over_simple": -303.75,
+      "hindsight": 413437.5
+    },
+    {
+      "break_even": 0.02,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 415524.375,
+      "everyone": 413437.5,
+      "gain_over_simple": 2086.875,
+      "hindsight": 415524.375
+    },
+    {
+      "break_even": 0.02,
+      "scorer": "Random Forest",
+      "value": 414888.75,
+      "everyone": 413437.5,
+      "gain_over_simple": 1451.25,
+      "hindsight": 414888.75
+    },
+    {
+      "break_even": 0.02,
+      "scorer": "XGBoost (served)",
+      "value": 415563.75,
+      "everyone": 413437.5,
+      "gain_over_simple": 2126.25,
+      "hindsight": 415563.75
+    },
+    {
+      "break_even": 0.03,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 260510.625,
+      "everyone": 260625.0,
+      "gain_over_simple": -114.375,
+      "hindsight": 260801.24999999997
+    },
+    {
+      "break_even": 0.03,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 263938.125,
+      "everyone": 260625.0,
+      "gain_over_simple": 3313.125,
+      "hindsight": 264305.625
+    },
+    {
+      "break_even": 0.03,
+      "scorer": "Random Forest",
+      "value": 263188.125,
+      "everyone": 260625.0,
+      "gain_over_simple": 2563.125,
+      "hindsight": 263188.125
+    },
+    {
+      "break_even": 0.03,
+      "scorer": "XGBoost (served)",
+      "value": 264487.5,
+      "everyone": 260625.0,
+      "gain_over_simple": 3862.5,
+      "hindsight": 264487.5
+    },
+    {
+      "break_even": 0.04,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 185051.25,
+      "everyone": 184218.75,
+      "gain_over_simple": 832.5,
+      "hindsight": 185051.25
+    },
+    {
+      "break_even": 0.04,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 187903.125,
+      "everyone": 184218.75,
+      "gain_over_simple": 3684.375,
+      "hindsight": 189219.375
+    },
+    {
+      "break_even": 0.04,
+      "scorer": "Random Forest",
+      "value": 187813.125,
+      "everyone": 184218.75,
+      "gain_over_simple": 3594.375,
+      "hindsight": 188375.625
+    },
+    {
+      "break_even": 0.04,
+      "scorer": "XGBoost (served)",
+      "value": 188623.125,
+      "everyone": 184218.75,
+      "gain_over_simple": 4404.375,
+      "hindsight": 189253.125
+    },
+    {
+      "break_even": 0.05,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 139072.5,
+      "everyone": 138375.0,
+      "gain_over_simple": 697.5,
+      "hindsight": 139865.625
+    },
+    {
+      "break_even": 0.05,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 143983.125,
+      "everyone": 138375.0,
+      "gain_over_simple": 5608.125,
+      "hindsight": 144388.125
+    },
+    {
+      "break_even": 0.05,
+      "scorer": "Random Forest",
+      "value": 143701.875,
+      "everyone": 138375.0,
+      "gain_over_simple": 5326.875,
+      "hindsight": 144815.625
+    },
+    {
+      "break_even": 0.05,
+      "scorer": "XGBoost (served)",
+      "value": 145063.125,
+      "everyone": 138375.0,
+      "gain_over_simple": 6688.125,
+      "hindsight": 145063.125
+    },
+    {
+      "break_even": 0.06,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 110184.375,
+      "everyone": 107812.5,
+      "gain_over_simple": 2371.875,
+      "hindsight": 110184.375
+    },
+    {
+      "break_even": 0.06,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 114397.5,
+      "everyone": 107812.5,
+      "gain_over_simple": 6585.0,
+      "hindsight": 114845.625
+    },
+    {
+      "break_even": 0.06,
+      "scorer": "Random Forest",
+      "value": 114688.125,
+      "everyone": 107812.5,
+      "gain_over_simple": 6875.625,
+      "hindsight": 115865.625
+    },
+    {
+      "break_even": 0.06,
+      "scorer": "XGBoost (served)",
+      "value": 115348.125,
+      "everyone": 107812.5,
+      "gain_over_simple": 7535.625,
+      "hindsight": 115700.625
+    },
+    {
+      "break_even": 0.07,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 88728.74999999999,
+      "everyone": 85982.14285714284,
+      "gain_over_simple": 2746.607142857145,
+      "hindsight": 88983.48214285713
+    },
+    {
+      "break_even": 0.07,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 93853.92857142855,
+      "everyone": 85982.14285714284,
+      "gain_over_simple": 7871.78571428571,
+      "hindsight": 94367.4107142857
+    },
+    {
+      "break_even": 0.07,
+      "scorer": "Random Forest",
+      "value": 94328.83928571428,
+      "everyone": 85982.14285714284,
+      "gain_over_simple": 8346.696428571435,
+      "hindsight": 95187.05357142855
+    },
+    {
+      "break_even": 0.07,
+      "scorer": "XGBoost (served)",
+      "value": 94743.48214285713,
+      "everyone": 85982.14285714284,
+      "gain_over_simple": 8761.33928571429,
+      "hindsight": 94814.99999999999
+    },
+    {
+      "break_even": 0.08,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 73155.9375,
+      "everyone": 69609.375,
+      "gain_over_simple": 3546.5625,
+      "hindsight": 73155.9375
+    },
+    {
+      "break_even": 0.08,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 79194.375,
+      "everyone": 69609.375,
+      "gain_over_simple": 9585.0,
+      "hindsight": 79481.25
+    },
+    {
+      "break_even": 0.08,
+      "scorer": "Random Forest",
+      "value": 79678.125,
+      "everyone": 69609.375,
+      "gain_over_simple": 10068.75,
+      "hindsight": 79678.125
+    },
+    {
+      "break_even": 0.08,
+      "scorer": "XGBoost (served)",
+      "value": 79838.4375,
+      "everyone": 69609.375,
+      "gain_over_simple": 10229.0625,
+      "hindsight": 79838.4375
+    },
+    {
+      "break_even": 0.09,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 61105.625,
+      "everyone": 56875.0,
+      "gain_over_simple": 4230.625,
+      "hindsight": 61492.5
+    },
+    {
+      "break_even": 0.09,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 67903.125,
+      "everyone": 56875.0,
+      "gain_over_simple": 11028.125,
+      "hindsight": 67903.125
+    },
+    {
+      "break_even": 0.09,
+      "scorer": "Random Forest",
+      "value": 67523.75,
+      "everyone": 56875.0,
+      "gain_over_simple": 10648.75,
+      "hindsight": 67922.5
+    },
+    {
+      "break_even": 0.09,
+      "scorer": "XGBoost (served)",
+      "value": 68191.25,
+      "everyone": 56875.0,
+      "gain_over_simple": 11316.25,
+      "hindsight": 68228.75
+    },
+    {
+      "break_even": 0.1,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 52267.5,
+      "everyone": 46687.5,
+      "gain_over_simple": 5580.0,
+      "hindsight": 52402.5
+    },
+    {
+      "break_even": 0.1,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 58550.625,
+      "everyone": 46687.5,
+      "gain_over_simple": 11863.125,
+      "hindsight": 58888.125
+    },
+    {
+      "break_even": 0.1,
+      "scorer": "Random Forest",
+      "value": 58578.75,
+      "everyone": 46687.5,
+      "gain_over_simple": 11891.25,
+      "hindsight": 58668.75
+    },
+    {
+      "break_even": 0.1,
+      "scorer": "XGBoost (served)",
+      "value": 59197.5,
+      "everyone": 46687.5,
+      "gain_over_simple": 12510.0,
+      "hindsight": 59321.25
+    },
+    {
+      "break_even": 0.11,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 44997.954545454544,
+      "everyone": 38352.27272727272,
+      "gain_over_simple": 6645.6818181818235,
+      "hindsight": 44997.954545454544
+    },
+    {
+      "break_even": 0.11,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 51428.86363636363,
+      "everyone": 38352.27272727272,
+      "gain_over_simple": 13076.590909090912,
+      "hindsight": 51616.53409090909
+    },
+    {
+      "break_even": 0.11,
+      "scorer": "Random Forest",
+      "value": 51141.477272727265,
+      "everyone": 38352.27272727272,
+      "gain_over_simple": 12789.204545454544,
+      "hindsight": 51141.477272727265
+    },
+    {
+      "break_even": 0.11,
+      "scorer": "XGBoost (served)",
+      "value": 52039.43181818181,
+      "everyone": 38352.27272727272,
+      "gain_over_simple": 13687.159090909088,
+      "hindsight": 52057.329545454544
+    },
+    {
+      "break_even": 0.12,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 38726.25,
+      "everyone": 31406.25,
+      "gain_over_simple": 7320.0,
+      "hindsight": 38827.5
+    },
+    {
+      "break_even": 0.12,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 45556.875,
+      "everyone": 31406.25,
+      "gain_over_simple": 14150.625,
+      "hindsight": 45556.875
+    },
+    {
+      "break_even": 0.12,
+      "scorer": "Random Forest",
+      "value": 44760.0,
+      "everyone": 31406.25,
+      "gain_over_simple": 13353.75,
+      "hindsight": 44868.75
+    },
+    {
+      "break_even": 0.12,
+      "scorer": "XGBoost (served)",
+      "value": 46074.375,
+      "everyone": 31406.25,
+      "gain_over_simple": 14668.125,
+      "hindsight": 46074.375
+    },
+    {
+      "break_even": 0.13,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 33345.86538461538,
+      "everyone": 25528.846153846156,
+      "gain_over_simple": 7817.019230769227,
+      "hindsight": 33891.92307692307
+    },
+    {
+      "break_even": 0.13,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 40364.13461538461,
+      "everyone": 25528.846153846156,
+      "gain_over_simple": 14835.288461538454,
+      "hindsight": 40557.54807692307
+    },
+    {
+      "break_even": 0.13,
+      "scorer": "Random Forest",
+      "value": 39650.62499999999,
+      "everyone": 25528.846153846156,
+      "gain_over_simple": 14121.778846153837,
+      "hindsight": 39890.76923076923
+    },
+    {
+      "break_even": 0.13,
+      "scorer": "XGBoost (served)",
+      "value": 40956.05769230769,
+      "everyone": 25528.846153846156,
+      "gain_over_simple": 15427.211538461532,
+      "hindsight": 41011.87499999999
+    },
+    {
+      "break_even": 0.14,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 29725.714285714275,
+      "everyone": 20491.07142857142,
+      "gain_over_simple": 9234.642857142855,
+      "hindsight": 29725.714285714275
+    },
+    {
+      "break_even": 0.14,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 36185.62499999999,
+      "everyone": 20491.07142857142,
+      "gain_over_simple": 15694.553571428572,
+      "hindsight": 36351.16071428571
+    },
+    {
+      "break_even": 0.14,
+      "scorer": "Random Forest",
+      "value": 35482.49999999999,
+      "everyone": 20491.07142857142,
+      "gain_over_simple": 14991.428571428572,
+      "hindsight": 35749.28571428571
+    },
+    {
+      "break_even": 0.14,
+      "scorer": "XGBoost (served)",
+      "value": 36700.714285714275,
+      "everyone": 20491.07142857142,
+      "gain_over_simple": 16209.642857142855,
+      "hindsight": 36700.714285714275
+    },
+    {
+      "break_even": 0.15,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 26088.75,
+      "everyone": 16125.0,
+      "gain_over_simple": 9963.75,
+      "hindsight": 26115.0
+    },
+    {
+      "break_even": 0.15,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 32705.624999999996,
+      "everyone": 16125.0,
+      "gain_over_simple": 16580.624999999996,
+      "hindsight": 32763.75
+    },
+    {
+      "break_even": 0.15,
+      "scorer": "Random Forest",
+      "value": 31946.25,
+      "everyone": 16125.0,
+      "gain_over_simple": 15821.25,
+      "hindsight": 32291.249999999996
+    },
+    {
+      "break_even": 0.15,
+      "scorer": "XGBoost (served)",
+      "value": 32891.25,
+      "everyone": 16125.0,
+      "gain_over_simple": 16766.25,
+      "hindsight": 33088.125
+    },
+    {
+      "break_even": 0.16,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 23052.65625,
+      "everyone": 12304.6875,
+      "gain_over_simple": 10747.96875,
+      "hindsight": 23189.0625
+    },
+    {
+      "break_even": 0.16,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 29625.46875,
+      "everyone": 12304.6875,
+      "gain_over_simple": 17320.78125,
+      "hindsight": 29625.46875
+    },
+    {
+      "break_even": 0.16,
+      "scorer": "Random Forest",
+      "value": 28913.90625,
+      "everyone": 12304.6875,
+      "gain_over_simple": 16609.21875,
+      "hindsight": 29265.46875
+    },
+    {
+      "break_even": 0.16,
+      "scorer": "XGBoost (served)",
+      "value": 29996.71875,
+      "everyone": 12304.6875,
+      "gain_over_simple": 17692.03125,
+      "hindsight": 29996.71875
+    },
+    {
+      "break_even": 0.17,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 20620.58823529411,
+      "everyone": 8933.823529411762,
+      "gain_over_simple": 11686.76470588235,
+      "hindsight": 20620.58823529411
+    },
+    {
+      "break_even": 0.17,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 26839.85294117647,
+      "everyone": 8933.823529411762,
+      "gain_over_simple": 17906.029411764706,
+      "hindsight": 26856.397058823524
+    },
+    {
+      "break_even": 0.17,
+      "scorer": "Random Forest",
+      "value": 26205.55147058823,
+      "everyone": 8933.823529411762,
+      "gain_over_simple": 17271.72794117647,
+      "hindsight": 26595.66176470588
+    },
+    {
+      "break_even": 0.17,
+      "scorer": "XGBoost (served)",
+      "value": 27293.492647058818,
+      "everyone": 8933.823529411762,
+      "gain_over_simple": 18359.669117647056,
+      "hindsight": 27293.492647058818
+    },
+    {
+      "break_even": 0.18,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 18181.25,
+      "everyone": 5937.5,
+      "gain_over_simple": 12243.75,
+      "hindsight": 18337.5
+    },
+    {
+      "break_even": 0.18,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 24488.75,
+      "everyone": 5937.5,
+      "gain_over_simple": 18551.25,
+      "hindsight": 24488.75
+    },
+    {
+      "break_even": 0.18,
+      "scorer": "Random Forest",
+      "value": 23966.25,
+      "everyone": 5937.5,
+      "gain_over_simple": 18028.75,
+      "hindsight": 24222.5
+    },
+    {
+      "break_even": 0.18,
+      "scorer": "XGBoost (served)",
+      "value": 24853.75,
+      "everyone": 5937.5,
+      "gain_over_simple": 18916.25,
+      "hindsight": 24905.625
+    },
+    {
+      "break_even": 0.19,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 16142.269736842107,
+      "everyone": 3256.57894736842,
+      "gain_over_simple": 12885.690789473687,
+      "hindsight": 16323.157894736842
+    },
+    {
+      "break_even": 0.19,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 22344.572368421053,
+      "everyone": 3256.57894736842,
+      "gain_over_simple": 19087.993421052633,
+      "hindsight": 22385.427631578947
+    },
+    {
+      "break_even": 0.19,
+      "scorer": "Random Forest",
+      "value": 22099.144736842107,
+      "everyone": 3256.57894736842,
+      "gain_over_simple": 18842.565789473687,
+      "hindsight": 22161.61184210526
+    },
+    {
+      "break_even": 0.19,
+      "scorer": "XGBoost (served)",
+      "value": 22736.25,
+      "everyone": 3256.57894736842,
+      "gain_over_simple": 19479.67105263158,
+      "hindsight": 22769.11184210526
+    },
+    {
+      "break_even": 0.2,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 14647.5,
+      "everyone": 843.75,
+      "gain_over_simple": 13803.75,
+      "hindsight": 14647.5
+    },
+    {
+      "break_even": 0.2,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 20542.5,
+      "everyone": 843.75,
+      "gain_over_simple": 19698.75,
+      "hindsight": 20542.5
+    },
+    {
+      "break_even": 0.2,
+      "scorer": "Random Forest",
+      "value": 20165.625,
+      "everyone": 843.75,
+      "gain_over_simple": 19321.875,
+      "hindsight": 20373.75
+    },
+    {
+      "break_even": 0.2,
+      "scorer": "XGBoost (served)",
+      "value": 20711.25,
+      "everyone": 843.75,
+      "gain_over_simple": 19867.5,
+      "hindsight": 20880.0
+    },
+    {
+      "break_even": 0.21,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 13113.482142857145,
+      "everyone": -1339.2857142857101,
+      "gain_over_simple": 13113.482142857145,
+      "hindsight": 13131.428571428576
+    },
+    {
+      "break_even": 0.21,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 18629.732142857145,
+      "everyone": -1339.2857142857101,
+      "gain_over_simple": 18629.732142857145,
+      "hindsight": 18875.08928571429
+    },
+    {
+      "break_even": 0.21,
+      "scorer": "Random Forest",
+      "value": 18659.732142857145,
+      "everyone": -1339.2857142857101,
+      "gain_over_simple": 18659.732142857145,
+      "hindsight": 18796.33928571429
+    },
+    {
+      "break_even": 0.21,
+      "scorer": "XGBoost (served)",
+      "value": 19085.08928571429,
+      "everyone": -1339.2857142857101,
+      "gain_over_simple": 19085.08928571429,
+      "hindsight": 19200.535714285717
+    },
+    {
+      "break_even": 0.22,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 11686.19318181818,
+      "everyone": -3323.8636363636397,
+      "gain_over_simple": 11686.19318181818,
+      "hindsight": 11794.602272727272
+    },
+    {
+      "break_even": 0.22,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 17029.431818181816,
+      "everyone": -3323.8636363636397,
+      "gain_over_simple": 17029.431818181816,
+      "hindsight": 17359.26136363636
+    },
+    {
+      "break_even": 0.22,
+      "scorer": "Random Forest",
+      "value": 17209.431818181816,
+      "everyone": -3323.8636363636397,
+      "gain_over_simple": 17209.431818181816,
+      "hindsight": 17408.352272727272
+    },
+    {
+      "break_even": 0.22,
+      "scorer": "XGBoost (served)",
+      "value": 17730.51136363636,
+      "everyone": -3323.8636363636397,
+      "gain_over_simple": 17730.51136363636,
+      "hindsight": 17778.579545454544
+    },
+    {
+      "break_even": 0.23,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 10485.978260869564,
+      "everyone": -5135.869565217392,
+      "gain_over_simple": 10485.978260869564,
+      "hindsight": 10686.277173913044
+    },
+    {
+      "break_even": 0.23,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 15864.456521739128,
+      "everyone": -5135.869565217392,
+      "gain_over_simple": 15864.456521739128,
+      "hindsight": 15996.277173913044
+    },
+    {
+      "break_even": 0.23,
+      "scorer": "Random Forest",
+      "value": 15982.581521739128,
+      "everyone": -5135.869565217392,
+      "gain_over_simple": 15982.581521739128,
+      "hindsight": 16141.059782608696
+    },
+    {
+      "break_even": 0.23,
+      "scorer": "XGBoost (served)",
+      "value": 16353.586956521734,
+      "everyone": -5135.869565217392,
+      "gain_over_simple": 16353.586956521734,
+      "hindsight": 16503.505434782608
+    },
+    {
+      "break_even": 0.24,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 9670.3125,
+      "everyone": -6796.875,
+      "gain_over_simple": 9670.3125,
+      "hindsight": 9670.3125
+    },
+    {
+      "break_even": 0.24,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 14816.25,
+      "everyone": -6796.875,
+      "gain_over_simple": 14816.25,
+      "hindsight": 14816.25
+    },
+    {
+      "break_even": 0.24,
+      "scorer": "Random Forest",
+      "value": 14654.0625,
+      "everyone": -6796.875,
+      "gain_over_simple": 14654.0625,
+      "hindsight": 14996.25
+    },
+    {
+      "break_even": 0.24,
+      "scorer": "XGBoost (served)",
+      "value": 15250.3125,
+      "everyone": -6796.875,
+      "gain_over_simple": 15250.3125,
+      "hindsight": 15334.6875
+    },
+    {
+      "break_even": 0.25,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 8640.0,
+      "everyone": -8325.0,
+      "gain_over_simple": 8640.0,
+      "hindsight": 8780.625
+    },
+    {
+      "break_even": 0.25,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 13702.5,
+      "everyone": -8325.0,
+      "gain_over_simple": 13702.5,
+      "hindsight": 13730.625
+    },
+    {
+      "break_even": 0.25,
+      "scorer": "Random Forest",
+      "value": 13629.375,
+      "everyone": -8325.0,
+      "gain_over_simple": 13629.375,
+      "hindsight": 13978.125
+    },
+    {
+      "break_even": 0.25,
+      "scorer": "XGBoost (served)",
+      "value": 14259.375,
+      "everyone": -8325.0,
+      "gain_over_simple": 14259.375,
+      "hindsight": 14270.625
+    },
+    {
+      "break_even": 0.26,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 7973.221153846152,
+      "everyone": -9735.576923076922,
+      "gain_over_simple": 7973.221153846152,
+      "hindsight": 7973.221153846152
+    },
+    {
+      "break_even": 0.26,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 12702.115384615383,
+      "everyone": -9735.576923076922,
+      "gain_over_simple": 12702.115384615383,
+      "hindsight": 12728.509615384613
+    },
+    {
+      "break_even": 0.26,
+      "scorer": "Random Forest",
+      "value": 12924.086538461535,
+      "everyone": -9735.576923076922,
+      "gain_over_simple": 12924.086538461535,
+      "hindsight": 13038.317307692305
+    },
+    {
+      "break_even": 0.26,
+      "scorer": "XGBoost (served)",
+      "value": 13290.14423076923,
+      "everyone": -9735.576923076922,
+      "gain_over_simple": 13290.14423076923,
+      "hindsight": 13290.14423076923
+    },
+    {
+      "break_even": 0.27,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 7169.791666666664,
+      "everyone": -11041.666666666672,
+      "gain_over_simple": 7169.791666666664,
+      "hindsight": 7225.625
+    },
+    {
+      "break_even": 0.27,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 11708.125,
+      "everyone": -11041.666666666672,
+      "gain_over_simple": 11708.125,
+      "hindsight": 11807.083333333332
+    },
+    {
+      "break_even": 0.27,
+      "scorer": "Random Forest",
+      "value": 12051.875,
+      "everyone": -11041.666666666672,
+      "gain_over_simple": 12051.875,
+      "hindsight": 12168.125
+    },
+    {
+      "break_even": 0.27,
+      "scorer": "XGBoost (served)",
+      "value": 12259.166666666664,
+      "everyone": -11041.666666666672,
+      "gain_over_simple": 12259.166666666664,
+      "hindsight": 12382.291666666664
+    },
+    {
+      "break_even": 0.28,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 6452.678571428569,
+      "everyone": -12254.46428571429,
+      "gain_over_simple": 6452.678571428569,
+      "hindsight": 6531.428571428569
+    },
+    {
+      "break_even": 0.28,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 10971.16071428571,
+      "everyone": -12254.46428571429,
+      "gain_over_simple": 10971.16071428571,
+      "hindsight": 11024.196428571428
+    },
+    {
+      "break_even": 0.28,
+      "scorer": "Random Forest",
+      "value": 11269.28571428571,
+      "everyone": -12254.46428571429,
+      "gain_over_simple": 11269.28571428571,
+      "hindsight": 11360.089285714283
+    },
+    {
+      "break_even": 0.28,
+      "scorer": "XGBoost (served)",
+      "value": 11524.821428571428,
+      "everyone": -12254.46428571429,
+      "gain_over_simple": 11524.821428571428,
+      "hindsight": 11539.28571428571
+    },
+    {
+      "break_even": 0.29,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 5852.327586206899,
+      "everyone": -13383.62068965517,
+      "gain_over_simple": 5852.327586206899,
+      "hindsight": 5940.000000000002
+    },
+    {
+      "break_even": 0.29,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 10261.551724137931,
+      "everyone": -13383.62068965517,
+      "gain_over_simple": 10261.551724137931,
+      "hindsight": 10344.762931034486
+    },
+    {
+      "break_even": 0.29,
+      "scorer": "Random Forest",
+      "value": 10607.780172413793,
+      "everyone": -13383.62068965517,
+      "gain_over_simple": 10607.780172413793,
+      "hindsight": 10621.551724137931
+    },
+    {
+      "break_even": 0.29,
+      "scorer": "XGBoost (served)",
+      "value": 10683.814655172417,
+      "everyone": -13383.62068965517,
+      "gain_over_simple": 10683.814655172417,
+      "hindsight": 10764.892241379312
+    },
+    {
+      "break_even": 0.3,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 5295.0,
+      "everyone": -14437.5,
+      "gain_over_simple": 5295.0,
+      "hindsight": 5435.625
+    },
+    {
+      "break_even": 0.3,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 9601.875,
+      "everyone": -14437.5,
+      "gain_over_simple": 9601.875,
+      "hindsight": 9714.375
+    },
+    {
+      "break_even": 0.3,
+      "scorer": "Random Forest",
+      "value": 9886.875,
+      "everyone": -14437.5,
+      "gain_over_simple": 9886.875,
+      "hindsight": 9956.25
+    },
+    {
+      "break_even": 0.3,
+      "scorer": "XGBoost (served)",
+      "value": 10027.5,
+      "everyone": -14437.5,
+      "gain_over_simple": 10027.5,
+      "hindsight": 10059.375
+    },
+    {
+      "break_even": 0.31,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 4960.16129032258,
+      "everyone": -15423.387096774193,
+      "gain_over_simple": 4960.16129032258,
+      "hindsight": 4975.947580645161
+    },
+    {
+      "break_even": 0.31,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 8990.020161290322,
+      "everyone": -15423.387096774193,
+      "gain_over_simple": 8990.020161290322,
+      "hindsight": 9124.657258064515
+    },
+    {
+      "break_even": 0.31,
+      "scorer": "Random Forest",
+      "value": 9229.173387096773,
+      "everyone": -15423.387096774193,
+      "gain_over_simple": 9229.173387096773,
+      "hindsight": 9333.870967741936
+    },
+    {
+      "break_even": 0.31,
+      "scorer": "XGBoost (served)",
+      "value": 9425.504032258064,
+      "everyone": -15423.387096774193,
+      "gain_over_simple": 9425.504032258064,
+      "hindsight": 9425.504032258064
+    },
+    {
+      "break_even": 0.32,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 4545.0,
+      "everyone": -16347.65625,
+      "gain_over_simple": 4545.0,
+      "hindsight": 4545.0
+    },
+    {
+      "break_even": 0.32,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 8467.03125,
+      "everyone": -16347.65625,
+      "gain_over_simple": 8467.03125,
+      "hindsight": 8571.796875
+    },
+    {
+      "break_even": 0.32,
+      "scorer": "Random Forest",
+      "value": 8750.390625,
+      "everyone": -16347.65625,
+      "gain_over_simple": 8750.390625,
+      "hindsight": 8750.390625
+    },
+    {
+      "break_even": 0.32,
+      "scorer": "XGBoost (served)",
+      "value": 8805.234375,
+      "everyone": -16347.65625,
+      "gain_over_simple": 8805.234375,
+      "hindsight": 8831.25
+    },
+    {
+      "break_even": 0.33,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 4129.261363636362,
+      "everyone": -17215.909090909096,
+      "gain_over_simple": 4129.261363636362,
+      "hindsight": 4140.170454545452
+    },
+    {
+      "break_even": 0.33,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 7971.81818181818,
+      "everyone": -17215.909090909096,
+      "gain_over_simple": 7971.81818181818,
+      "hindsight": 8052.44318181818
+    },
+    {
+      "break_even": 0.33,
+      "scorer": "Random Forest",
+      "value": 8165.624999999996,
+      "everyone": -17215.909090909096,
+      "gain_over_simple": 8165.624999999996,
+      "hindsight": 8202.272727272724
+    },
+    {
+      "break_even": 0.33,
+      "scorer": "XGBoost (served)",
+      "value": 8153.863636363633,
+      "everyone": -17215.909090909096,
+      "gain_over_simple": 8153.863636363633,
+      "hindsight": 8286.136363636362
+    },
+    {
+      "break_even": 0.34,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 3770.4044117647045,
+      "everyone": -18033.08823529412,
+      "gain_over_simple": 3770.4044117647045,
+      "hindsight": 3770.4044117647045
+    },
+    {
+      "break_even": 0.34,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 7532.2058823529405,
+      "everyone": -18033.08823529412,
+      "gain_over_simple": 7532.2058823529405,
+      "hindsight": 7563.639705882351
+    },
+    {
+      "break_even": 0.34,
+      "scorer": "Random Forest",
+      "value": 7705.257352941175,
+      "everyone": -18033.08823529412,
+      "gain_over_simple": 7705.257352941175,
+      "hindsight": 7705.257352941175
+    },
+    {
+      "break_even": 0.34,
+      "scorer": "XGBoost (served)",
+      "value": 7620.220588235294,
+      "everyone": -18033.08823529412,
+      "gain_over_simple": 7620.220588235294,
+      "hindsight": 7804.85294117647
+    },
+    {
+      "break_even": 0.35,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 3411.1607142857156,
+      "everyone": -18803.571428571428,
+      "gain_over_simple": 3411.1607142857156,
+      "hindsight": 3435.2678571428587
+    },
+    {
+      "break_even": 0.35,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 7102.767857142859,
+      "everyone": -18803.571428571428,
+      "gain_over_simple": 7102.767857142859,
+      "hindsight": 7102.767857142859
+    },
+    {
+      "break_even": 0.35,
+      "scorer": "Random Forest",
+      "value": 7157.410714285716,
+      "everyone": -18803.571428571428,
+      "gain_over_simple": 7157.410714285716,
+      "hindsight": 7237.767857142859
+    },
+    {
+      "break_even": 0.35,
+      "scorer": "XGBoost (served)",
+      "value": 7254.642857142859,
+      "everyone": -18803.571428571428,
+      "gain_over_simple": 7254.642857142859,
+      "hindsight": 7351.071428571429
+    },
+    {
+      "break_even": 0.36,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 3024.375,
+      "everyone": -19531.25,
+      "gain_over_simple": 3024.375,
+      "hindsight": 3118.75
+    },
+    {
+      "break_even": 0.36,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 6646.25,
+      "everyone": -19531.25,
+      "gain_over_simple": 6646.25,
+      "hindsight": 6667.5
+    },
+    {
+      "break_even": 0.36,
+      "scorer": "Random Forest",
+      "value": 6651.875,
+      "everyone": -19531.25,
+      "gain_over_simple": 6651.875,
+      "hindsight": 6796.25
+    },
+    {
+      "break_even": 0.36,
+      "scorer": "XGBoost (served)",
+      "value": 6805.625,
+      "everyone": -19531.25,
+      "gain_over_simple": 6805.625,
+      "hindsight": 6922.5
+    },
+    {
+      "break_even": 0.37,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 2581.114864864865,
+      "everyone": -20219.594594594593,
+      "gain_over_simple": 2581.114864864865,
+      "hindsight": 2819.3412162162167
+    },
+    {
+      "break_even": 0.37,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 6184.307432432433,
+      "everyone": -20219.594594594593,
+      "gain_over_simple": 6184.307432432433,
+      "hindsight": 6255.760135135137
+    },
+    {
+      "break_even": 0.37,
+      "scorer": "Random Forest",
+      "value": 6352.905405405407,
+      "everyone": -20219.594594594593,
+      "gain_over_simple": 6352.905405405407,
+      "hindsight": 6378.597972972973
+    },
+    {
+      "break_even": 0.37,
+      "scorer": "XGBoost (served)",
+      "value": 6517.094594594595,
+      "everyone": -20219.594594594593,
+      "gain_over_simple": 6517.094594594595,
+      "hindsight": 6517.094594594595
+    },
+    {
+      "break_even": 0.38,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 2350.6578947368416,
+      "everyone": -20871.71052631579,
+      "gain_over_simple": 2350.6578947368416,
+      "hindsight": 2544.5723684210516
+    },
+    {
+      "break_even": 0.38,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 5755.263157894737,
+      "everyone": -20871.71052631579,
+      "gain_over_simple": 5755.263157894737,
+      "hindsight": 5865.690789473683
+    },
+    {
+      "break_even": 0.38,
+      "scorer": "Random Forest",
+      "value": 5970.197368421052,
+      "everyone": -20871.71052631579,
+      "gain_over_simple": 5970.197368421052,
+      "hindsight": 5982.927631578947
+    },
+    {
+      "break_even": 0.38,
+      "scorer": "XGBoost (served)",
+      "value": 6126.217105263158,
+      "everyone": -20871.71052631579,
+      "gain_over_simple": 6126.217105263158,
+      "hindsight": 6133.026315789473
+    },
+    {
+      "break_even": 0.39,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 2179.6153846153848,
+      "everyone": -21490.384615384613,
+      "gain_over_simple": 2179.6153846153848,
+      "hindsight": 2285.336538461539
+    },
+    {
+      "break_even": 0.39,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 5493.6057692307695,
+      "everyone": -21490.384615384613,
+      "gain_over_simple": 5493.6057692307695,
+      "hindsight": 5534.423076923078
+    },
+    {
+      "break_even": 0.39,
+      "scorer": "Random Forest",
+      "value": 5551.4423076923085,
+      "everyone": -21490.384615384613,
+      "gain_over_simple": 5551.4423076923085,
+      "hindsight": 5630.1923076923085
+    },
+    {
+      "break_even": 0.39,
+      "scorer": "XGBoost (served)",
+      "value": 5725.8173076923085,
+      "everyone": -21490.384615384613,
+      "gain_over_simple": 5725.8173076923085,
+      "hindsight": 5768.653846153846
+    },
+    {
+      "break_even": 0.4,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 1881.5625,
+      "everyone": -22078.125,
+      "gain_over_simple": 1881.5625,
+      "hindsight": 2039.0625
+    },
+    {
+      "break_even": 0.4,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 5163.75,
+      "everyone": -22078.125,
+      "gain_over_simple": 5163.75,
+      "hindsight": 5220.0
+    },
+    {
+      "break_even": 0.4,
+      "scorer": "Random Forest",
+      "value": 5228.4375,
+      "everyone": -22078.125,
+      "gain_over_simple": 5228.4375,
+      "hindsight": 5295.9375
+    },
+    {
+      "break_even": 0.4,
+      "scorer": "XGBoost (served)",
+      "value": 5425.3125,
+      "everyone": -22078.125,
+      "gain_over_simple": 5425.3125,
+      "hindsight": 5425.3125
+    },
+    {
+      "break_even": 0.41,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 1668.0182926829275,
+      "everyone": -22637.19512195122,
+      "gain_over_simple": 1668.0182926829275,
+      "hindsight": 1804.8018292682937
+    },
+    {
+      "break_even": 0.41,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 4875.6402439024405,
+      "everyone": -22637.19512195122,
+      "gain_over_simple": 4875.6402439024405,
+      "hindsight": 4920.914634146342
+    },
+    {
+      "break_even": 0.41,
+      "scorer": "Random Forest",
+      "value": 4894.71036585366,
+      "everyone": -22637.19512195122,
+      "gain_over_simple": 4894.71036585366,
+      "hindsight": 4983.4756097560985
+    },
+    {
+      "break_even": 0.41,
+      "scorer": "XGBoost (served)",
+      "value": 5091.3109756097565,
+      "everyone": -22637.19512195122,
+      "gain_over_simple": 5091.3109756097565,
+      "hindsight": 5111.4786585365855
+    },
+    {
+      "break_even": 0.42,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 1486.6071428571431,
+      "everyone": -23169.642857142855,
+      "gain_over_simple": 1486.6071428571431,
+      "hindsight": 1585.1785714285725
+    },
+    {
+      "break_even": 0.42,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 4636.071428571429,
+      "everyone": -23169.642857142855,
+      "gain_over_simple": 4636.071428571429,
+      "hindsight": 4639.821428571429
+    },
+    {
+      "break_even": 0.42,
+      "scorer": "Random Forest",
+      "value": 4567.767857142859,
+      "everyone": -23169.642857142855,
+      "gain_over_simple": 4567.767857142859,
+      "hindsight": 4685.892857142859
+    },
+    {
+      "break_even": 0.42,
+      "scorer": "XGBoost (served)",
+      "value": 4810.982142857143,
+      "everyone": -23169.642857142855,
+      "gain_over_simple": 4810.982142857143,
+      "hindsight": 4817.142857142859
+    },
+    {
+      "break_even": 0.43,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 1355.7558139534885,
+      "everyone": -23677.325581395347,
+      "gain_over_simple": 1355.7558139534885,
+      "hindsight": 1405.4651162790706
+    },
+    {
+      "break_even": 0.43,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 4372.587209302326,
+      "everyone": -23677.325581395347,
+      "gain_over_simple": 4372.587209302326,
+      "hindsight": 4372.587209302326
+    },
+    {
+      "break_even": 0.43,
+      "scorer": "Random Forest",
+      "value": 4322.093023255815,
+      "everyone": -23677.325581395347,
+      "gain_over_simple": 4322.093023255815,
+      "hindsight": 4402.151162790698
+    },
+    {
+      "break_even": 0.43,
+      "scorer": "XGBoost (served)",
+      "value": 4540.683139534885,
+      "everyone": -23677.325581395347,
+      "gain_over_simple": 4540.683139534885,
+      "hindsight": 4551.148255813954
+    },
+    {
+      "break_even": 0.44,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 1230.340909090909,
+      "everyone": -24161.93181818182,
+      "gain_over_simple": 1230.340909090909,
+      "hindsight": 1247.727272727272
+    },
+    {
+      "break_even": 0.44,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 4115.965909090908,
+      "everyone": -24161.93181818182,
+      "gain_over_simple": 4115.965909090908,
+      "hindsight": 4121.590909090908
+    },
+    {
+      "break_even": 0.44,
+      "scorer": "Random Forest",
+      "value": 4114.943181818182,
+      "everyone": -24161.93181818182,
+      "gain_over_simple": 4114.943181818182,
+      "hindsight": 4131.306818181818
+    },
+    {
+      "break_even": 0.44,
+      "scorer": "XGBoost (served)",
+      "value": 4292.386363636362,
+      "everyone": -24161.93181818182,
+      "gain_over_simple": 4292.386363636362,
+      "hindsight": 4299.03409090909
+    },
+    {
+      "break_even": 0.45,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 1075.0,
+      "everyone": -24625.0,
+      "gain_over_simple": 1075.0,
+      "hindsight": 1156.25
+    },
+    {
+      "break_even": 0.45,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 3884.375,
+      "everyone": -24625.0,
+      "gain_over_simple": 3884.375,
+      "hindsight": 3884.375
+    },
+    {
+      "break_even": 0.45,
+      "scorer": "Random Forest",
+      "value": 3893.75,
+      "everyone": -24625.0,
+      "gain_over_simple": 3893.75,
+      "hindsight": 3916.25
+    },
+    {
+      "break_even": 0.45,
+      "scorer": "XGBoost (served)",
+      "value": 4058.1250000000005,
+      "everyone": -24625.0,
+      "gain_over_simple": 4058.1250000000005,
+      "hindsight": 4058.1250000000005
+    },
+    {
+      "break_even": 0.46,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 960.163043478261,
+      "everyone": -25067.934782608696,
+      "gain_over_simple": 960.163043478261,
+      "hindsight": 1068.75
+    },
+    {
+      "break_even": 0.46,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 3573.097826086956,
+      "everyone": -25067.934782608696,
+      "gain_over_simple": 3573.097826086956,
+      "hindsight": 3657.472826086956
+    },
+    {
+      "break_even": 0.46,
+      "scorer": "Random Forest",
+      "value": 3613.695652173912,
+      "everyone": -25067.934782608696,
+      "gain_over_simple": 3613.695652173912,
+      "hindsight": 3717.880434782608
+    },
+    {
+      "break_even": 0.46,
+      "scorer": "XGBoost (served)",
+      "value": 3783.66847826087,
+      "everyone": -25067.934782608696,
+      "gain_over_simple": 3783.66847826087,
+      "hindsight": 3827.690217391304
+    },
+    {
+      "break_even": 0.47,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 902.5132978723404,
+      "everyone": -25492.021276595744,
+      "gain_over_simple": 902.5132978723404,
+      "hindsight": 984.9734042553191
+    },
+    {
+      "break_even": 0.47,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 3349.6276595744675,
+      "everyone": -25492.021276595744,
+      "gain_over_simple": 3349.6276595744675,
+      "hindsight": 3440.2260638297885
+    },
+    {
+      "break_even": 0.47,
+      "scorer": "Random Forest",
+      "value": 3418.6835106382987,
+      "everyone": -25492.021276595744,
+      "gain_over_simple": 3418.6835106382987,
+      "hindsight": 3527.952127659575
+    },
+    {
+      "break_even": 0.47,
+      "scorer": "XGBoost (served)",
+      "value": 3553.0851063829796,
+      "everyone": -25492.021276595744,
+      "gain_over_simple": 3553.0851063829796,
+      "hindsight": 3607.0611702127662
+    },
+    {
+      "break_even": 0.48,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 814.21875,
+      "everyone": -25898.4375,
+      "gain_over_simple": 814.21875,
+      "hindsight": 904.6875
+    },
+    {
+      "break_even": 0.48,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 3144.375,
+      "everyone": -25898.4375,
+      "gain_over_simple": 3144.375,
+      "hindsight": 3232.03125
+    },
+    {
+      "break_even": 0.48,
+      "scorer": "Random Forest",
+      "value": 3230.625,
+      "everyone": -25898.4375,
+      "gain_over_simple": 3230.625,
+      "hindsight": 3345.9375
+    },
+    {
+      "break_even": 0.48,
+      "scorer": "XGBoost (served)",
+      "value": 3355.3125,
+      "everyone": -25898.4375,
+      "gain_over_simple": 3355.3125,
+      "hindsight": 3395.625
+    },
+    {
+      "break_even": 0.49,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 742.1556122448983,
+      "everyone": -26288.26530612245,
+      "gain_over_simple": 742.1556122448983,
+      "hindsight": 830.8928571428573
+    },
+    {
+      "break_even": 0.49,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 2891.823979591838,
+      "everyone": -26288.26530612245,
+      "gain_over_simple": 2891.823979591838,
+      "hindsight": 3032.3341836734708
+    },
+    {
+      "break_even": 0.49,
+      "scorer": "Random Forest",
+      "value": 3134.5025510204086,
+      "everyone": -26288.26530612245,
+      "gain_over_simple": 3134.5025510204086,
+      "hindsight": 3171.3520408163276
+    },
+    {
+      "break_even": 0.49,
+      "scorer": "XGBoost (served)",
+      "value": 3133.125,
+      "everyone": -26288.26530612245,
+      "gain_over_simple": 3133.125,
+      "hindsight": 3192.8188775510207
+    },
+    {
+      "break_even": 0.5,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 641.25,
+      "everyone": -26662.5,
+      "gain_over_simple": 641.25,
+      "hindsight": 765.0
+    },
+    {
+      "break_even": 0.5,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 2683.125,
+      "everyone": -26662.5,
+      "gain_over_simple": 2683.125,
+      "hindsight": 2840.625
+    },
+    {
+      "break_even": 0.5,
+      "scorer": "Random Forest",
+      "value": 3003.75,
+      "everyone": -26662.5,
+      "gain_over_simple": 3003.75,
+      "hindsight": 3003.75
+    },
+    {
+      "break_even": 0.5,
+      "scorer": "XGBoost (served)",
+      "value": 2975.625,
+      "everyone": -26662.5,
+      "gain_over_simple": 2975.625,
+      "hindsight": 3015.0
+    },
+    {
+      "break_even": 0.51,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 579.044117647059,
+      "everyone": -27022.058823529413,
+      "gain_over_simple": 579.044117647059,
+      "hindsight": 701.6911764705883
+    },
+    {
+      "break_even": 0.51,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 2543.4926470588234,
+      "everyone": -27022.058823529413,
+      "gain_over_simple": 2543.4926470588234,
+      "hindsight": 2656.433823529411
+    },
+    {
+      "break_even": 0.51,
+      "scorer": "Random Forest",
+      "value": 2795.8455882352937,
+      "everyone": -27022.058823529413,
+      "gain_over_simple": 2795.8455882352937,
+      "hindsight": 2842.7205882352937
+    },
+    {
+      "break_even": 0.51,
+      "scorer": "XGBoost (served)",
+      "value": 2823.5294117647063,
+      "everyone": -27022.058823529413,
+      "gain_over_simple": 2823.5294117647063,
+      "hindsight": 2848.4558823529405
+    },
+    {
+      "break_even": 0.52,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 614.4230769230767,
+      "everyone": -27367.78846153846,
+      "gain_over_simple": 614.4230769230767,
+      "hindsight": 640.8173076923076
+    },
+    {
+      "break_even": 0.52,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 2397.115384615384,
+      "everyone": -27367.78846153846,
+      "gain_over_simple": 2397.115384615384,
+      "hindsight": 2479.326923076922
+    },
+    {
+      "break_even": 0.52,
+      "scorer": "Random Forest",
+      "value": 2650.240384615384,
+      "everyone": -27367.78846153846,
+      "gain_over_simple": 2650.240384615384,
+      "hindsight": 2687.8846153846152
+    },
+    {
+      "break_even": 0.52,
+      "scorer": "XGBoost (served)",
+      "value": 2688.3173076923076,
+      "everyone": -27367.78846153846,
+      "gain_over_simple": 2688.3173076923076,
+      "hindsight": 2688.3173076923076
+    },
+    {
+      "break_even": 0.53,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 545.8372641509432,
+      "everyone": -27700.471698113208,
+      "gain_over_simple": 545.8372641509432,
+      "hindsight": 582.2405660377358
+    },
+    {
+      "break_even": 0.53,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 2255.9433962264147,
+      "everyone": -27700.471698113208,
+      "gain_over_simple": 2255.9433962264147,
+      "hindsight": 2318.455188679245
+    },
+    {
+      "break_even": 0.53,
+      "scorer": "Random Forest",
+      "value": 2509.3867924528295,
+      "everyone": -27700.471698113208,
+      "gain_over_simple": 2509.3867924528295,
+      "hindsight": 2538.891509433962
+    },
+    {
+      "break_even": 0.53,
+      "scorer": "XGBoost (served)",
+      "value": 2521.91037735849,
+      "everyone": -27700.471698113208,
+      "gain_over_simple": 2521.91037735849,
+      "hindsight": 2534.221698113207
+    },
+    {
+      "break_even": 0.54,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 525.833333333333,
+      "everyone": -28020.833333333336,
+      "gain_over_simple": 525.833333333333,
+      "hindsight": 525.833333333333
+    },
+    {
+      "break_even": 0.54,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 2136.666666666666,
+      "everyone": -28020.833333333336,
+      "gain_over_simple": 2136.666666666666,
+      "hindsight": 2188.541666666666
+    },
+    {
+      "break_even": 0.54,
+      "scorer": "Random Forest",
+      "value": 2357.083333333333,
+      "everyone": -28020.833333333336,
+      "gain_over_simple": 2357.083333333333,
+      "hindsight": 2395.416666666666
+    },
+    {
+      "break_even": 0.54,
+      "scorer": "XGBoost (served)",
+      "value": 2375.416666666666,
+      "everyone": -28020.833333333336,
+      "gain_over_simple": 2375.416666666666,
+      "hindsight": 2386.458333333333
+    },
+    {
+      "break_even": 0.55,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 452.556818181818,
+      "everyone": -28329.545454545456,
+      "gain_over_simple": 452.556818181818,
+      "hindsight": 471.4772727272725
+    },
+    {
+      "break_even": 0.55,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 2027.0454545454538,
+      "everyone": -28329.545454545456,
+      "gain_over_simple": 2027.0454545454538,
+      "hindsight": 2063.352272727272
+    },
+    {
+      "break_even": 0.55,
+      "scorer": "Random Forest",
+      "value": 2198.352272727272,
+      "everyone": -28329.545454545456,
+      "gain_over_simple": 2198.352272727272,
+      "hindsight": 2257.15909090909
+    },
+    {
+      "break_even": 0.55,
+      "scorer": "XGBoost (served)",
+      "value": 2219.829545454545,
+      "everyone": -28329.545454545456,
+      "gain_over_simple": 2219.829545454545,
+      "hindsight": 2252.556818181818
+    },
+    {
+      "break_even": 0.56,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 389.3303571428569,
+      "everyone": -28627.232142857145,
+      "gain_over_simple": 389.3303571428569,
+      "hindsight": 419.06249999999955
+    },
+    {
+      "break_even": 0.56,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 1897.6339285714275,
+      "everyone": -28627.232142857145,
+      "gain_over_simple": 1897.6339285714275,
+      "hindsight": 1943.437499999999
+    },
+    {
+      "break_even": 0.56,
+      "scorer": "Random Forest",
+      "value": 2087.2767857142853,
+      "everyone": -28627.232142857145,
+      "gain_over_simple": 2087.2767857142853,
+      "hindsight": 2123.8392857142844
+    },
+    {
+      "break_even": 0.56,
+      "scorer": "XGBoost (served)",
+      "value": 2123.437499999999,
+      "everyone": -28627.232142857145,
+      "gain_over_simple": 2123.437499999999,
+      "hindsight": 2126.249999999999
+    },
+    {
+      "break_even": 0.57,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 329.0131578947371,
+      "everyone": -28914.473684210523,
+      "gain_over_simple": 329.0131578947371,
+      "hindsight": 368.4868421052638
+    },
+    {
+      "break_even": 0.57,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 1815.0986842105276,
+      "everyone": -28914.473684210523,
+      "gain_over_simple": 1815.0986842105276,
+      "hindsight": 1833.6513157894751
+    },
+    {
+      "break_even": 0.57,
+      "scorer": "Random Forest",
+      "value": 1946.0526315789484,
+      "everyone": -28914.473684210523,
+      "gain_over_simple": 1946.0526315789484,
+      "hindsight": 1996.9736842105276
+    },
+    {
+      "break_even": 0.57,
+      "scorer": "XGBoost (served)",
+      "value": 1967.565789473685,
+      "everyone": -28914.473684210523,
+      "gain_over_simple": 1967.565789473685,
+      "hindsight": 2007.828947368422
+    },
+    {
+      "break_even": 0.58,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 269.8060344827586,
+      "everyone": -29191.810344827587,
+      "gain_over_simple": 269.8060344827586,
+      "hindsight": 319.6551724137935
+    },
+    {
+      "break_even": 0.58,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 1713.685344827587,
+      "everyone": -29191.810344827587,
+      "gain_over_simple": 1713.685344827587,
+      "hindsight": 1727.6508620689656
+    },
+    {
+      "break_even": 0.58,
+      "scorer": "Random Forest",
+      "value": 1851.5948275862074,
+      "everyone": -29191.810344827587,
+      "gain_over_simple": 1851.5948275862074,
+      "hindsight": 1879.9137931034484
+    },
+    {
+      "break_even": 0.58,
+      "scorer": "XGBoost (served)",
+      "value": 1878.9439655172418,
+      "everyone": -29191.810344827587,
+      "gain_over_simple": 1878.9439655172418,
+      "hindsight": 1893.491379310345
+    },
+    {
+      "break_even": 0.59,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 243.49576271186447,
+      "everyone": -29459.745762711864,
+      "gain_over_simple": 243.49576271186447,
+      "hindsight": 272.47881355932213
+    },
+    {
+      "break_even": 0.59,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 1577.4788135593217,
+      "everyone": -29459.745762711864,
+      "gain_over_simple": 1577.4788135593217,
+      "hindsight": 1626.0063559322034
+    },
+    {
+      "break_even": 0.59,
+      "scorer": "Random Forest",
+      "value": 1701.4194915254238,
+      "everyone": -29459.745762711864,
+      "gain_over_simple": 1701.4194915254238,
+      "hindsight": 1767.3940677966102
+    },
+    {
+      "break_even": 0.59,
+      "scorer": "XGBoost (served)",
+      "value": 1783.029661016949,
+      "everyone": -29459.745762711864,
+      "gain_over_simple": 1783.029661016949,
+      "hindsight": 1783.029661016949
+    },
+    {
+      "break_even": 0.6,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 213.75,
+      "everyone": -29718.75,
+      "gain_over_simple": 213.75,
+      "hindsight": 226.875
+    },
+    {
+      "break_even": 0.6,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 1498.125,
+      "everyone": -29718.75,
+      "gain_over_simple": 1498.125,
+      "hindsight": 1537.5
+    },
+    {
+      "break_even": 0.6,
+      "scorer": "Random Forest",
+      "value": 1605.0,
+      "everyone": -29718.75,
+      "gain_over_simple": 1605.0,
+      "hindsight": 1661.25
+    },
+    {
+      "break_even": 0.6,
+      "scorer": "XGBoost (served)",
+      "value": 1653.75,
+      "everyone": -29718.75,
+      "gain_over_simple": 1653.75,
+      "hindsight": 1680.0
+    },
+    {
+      "break_even": 0.61,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 187.00819672131138,
+      "everyone": -29969.262295081968,
+      "gain_over_simple": 187.00819672131138,
+      "hindsight": 187.00819672131138
+    },
+    {
+      "break_even": 0.61,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 1430.502049180328,
+      "everyone": -29969.262295081968,
+      "gain_over_simple": 1430.502049180328,
+      "hindsight": 1453.8319672131147
+    },
+    {
+      "break_even": 0.61,
+      "scorer": "Random Forest",
+      "value": 1525.8504098360654,
+      "everyone": -29969.262295081968,
+      "gain_over_simple": 1525.8504098360654,
+      "hindsight": 1561.1680327868853
+    },
+    {
+      "break_even": 0.61,
+      "scorer": "XGBoost (served)",
+      "value": 1571.0348360655735,
+      "everyone": -29969.262295081968,
+      "gain_over_simple": 1571.0348360655735,
+      "hindsight": 1582.1004098360654
+    },
+    {
+      "break_even": 0.62,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 161.3104838709678,
+      "everyone": -30211.6935483871,
+      "gain_over_simple": 161.3104838709678,
+      "hindsight": 161.3104838709678
+    },
+    {
+      "break_even": 0.62,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 1320.2419354838712,
+      "everyone": -30211.6935483871,
+      "gain_over_simple": 1320.2419354838712,
+      "hindsight": 1376.4919354838712
+    },
+    {
+      "break_even": 0.62,
+      "scorer": "Random Forest",
+      "value": 1414.052419354839,
+      "everyone": -30211.6935483871,
+      "gain_over_simple": 1414.052419354839,
+      "hindsight": 1468.6693548387093
+    },
+    {
+      "break_even": 0.62,
+      "scorer": "XGBoost (served)",
+      "value": 1487.3588709677415,
+      "everyone": -30211.6935483871,
+      "gain_over_simple": 1487.3588709677415,
+      "hindsight": 1487.3588709677415
+    },
+    {
+      "break_even": 0.63,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 116.69642857142867,
+      "everyone": -30446.428571428572,
+      "gain_over_simple": 116.69642857142867,
+      "hindsight": 138.125
+    },
+    {
+      "break_even": 0.63,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 1227.4107142857147,
+      "everyone": -30446.428571428572,
+      "gain_over_simple": 1227.4107142857147,
+      "hindsight": 1301.6071428571431
+    },
+    {
+      "break_even": 0.63,
+      "scorer": "Random Forest",
+      "value": 1322.6785714285716,
+      "everyone": -30446.428571428572,
+      "gain_over_simple": 1322.6785714285716,
+      "hindsight": 1380.5357142857147
+    },
+    {
+      "break_even": 0.63,
+      "scorer": "XGBoost (served)",
+      "value": 1389.7321428571431,
+      "everyone": -30446.428571428572,
+      "gain_over_simple": 1389.7321428571431,
+      "hindsight": 1395.625
+    },
+    {
+      "break_even": 0.64,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 100.1953125,
+      "everyone": -30673.828125,
+      "gain_over_simple": 100.1953125,
+      "hindsight": 115.6640625
+    },
+    {
+      "break_even": 0.64,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 1126.7578125,
+      "everyone": -30673.828125,
+      "gain_over_simple": 1126.7578125,
+      "hindsight": 1229.0625
+    },
+    {
+      "break_even": 0.64,
+      "scorer": "Random Forest",
+      "value": 1188.28125,
+      "everyone": -30673.828125,
+      "gain_over_simple": 1188.28125,
+      "hindsight": 1295.15625
+    },
+    {
+      "break_even": 0.64,
+      "scorer": "XGBoost (served)",
+      "value": 1282.1484375,
+      "everyone": -30673.828125,
+      "gain_over_simple": 1282.1484375,
+      "hindsight": 1313.4375
+    },
+    {
+      "break_even": 0.65,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 74.4230769230769,
+      "everyone": -30894.23076923077,
+      "gain_over_simple": 74.4230769230769,
+      "hindsight": 93.89423076923072
+    },
+    {
+      "break_even": 0.65,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 1090.3846153846152,
+      "everyone": -30894.23076923077,
+      "gain_over_simple": 1090.3846153846152,
+      "hindsight": 1158.75
+    },
+    {
+      "break_even": 0.65,
+      "scorer": "Random Forest",
+      "value": 1101.6346153846152,
+      "everyone": -30894.23076923077,
+      "gain_over_simple": 1101.6346153846152,
+      "hindsight": 1212.4038461538457
+    },
+    {
+      "break_even": 0.65,
+      "scorer": "XGBoost (served)",
+      "value": 1221.9230769230762,
+      "everyone": -30894.23076923077,
+      "gain_over_simple": 1221.9230769230762,
+      "hindsight": 1234.4711538461534
+    },
+    {
+      "break_even": 0.66,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 57.61363636363626,
+      "everyone": -31107.954545454548,
+      "gain_over_simple": 57.61363636363626,
+      "hindsight": 72.78409090909076
+    },
+    {
+      "break_even": 0.66,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 1038.579545454545,
+      "everyone": -31107.954545454548,
+      "gain_over_simple": 1038.579545454545,
+      "hindsight": 1090.568181818181
+    },
+    {
+      "break_even": 0.66,
+      "scorer": "Random Forest",
+      "value": 1011.8181818181811,
+      "everyone": -31107.954545454548,
+      "gain_over_simple": 1011.8181818181811,
+      "hindsight": 1132.15909090909
+    },
+    {
+      "break_even": 0.66,
+      "scorer": "XGBoost (served)",
+      "value": 1152.954545454545,
+      "everyone": -31107.954545454548,
+      "gain_over_simple": 1152.954545454545,
+      "hindsight": 1157.897727272727
+    },
+    {
+      "break_even": 0.67,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 49.197761194029795,
+      "everyone": -31315.298507462685,
+      "gain_over_simple": 49.197761194029795,
+      "hindsight": 52.38805970149258
+    },
+    {
+      "break_even": 0.67,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 991.9309701492539,
+      "everyone": -31315.298507462685,
+      "gain_over_simple": 991.9309701492539,
+      "hindsight": 1024.4216417910447
+    },
+    {
+      "break_even": 0.67,
+      "scorer": "Random Forest",
+      "value": 950.5410447761192,
+      "everyone": -31315.298507462685,
+      "gain_over_simple": 950.5410447761192,
+      "hindsight": 1054.309701492537
+    },
+    {
+      "break_even": 0.67,
+      "scorer": "XGBoost (served)",
+      "value": 1083.6100746268658,
+      "everyone": -31315.298507462685,
+      "gain_over_simple": 1083.6100746268658,
+      "hindsight": 1083.6100746268658
+    },
+    {
+      "break_even": 0.68,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 41.029411764705856,
+      "everyone": -31516.54411764706,
+      "gain_over_simple": 41.029411764705856,
+      "hindsight": 41.029411764705856
+    },
+    {
+      "break_even": 0.68,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 925.4779411764703,
+      "everyone": -31516.54411764706,
+      "gain_over_simple": 925.4779411764703,
+      "hindsight": 960.2205882352937
+    },
+    {
+      "break_even": 0.68,
+      "scorer": "Random Forest",
+      "value": 864.9264705882351,
+      "everyone": -31516.54411764706,
+      "gain_over_simple": 864.9264705882351,
+      "hindsight": 979.0808823529405
+    },
+    {
+      "break_even": 0.68,
+      "scorer": "XGBoost (served)",
+      "value": 1007.536764705882,
+      "everyone": -31516.54411764706,
+      "gain_over_simple": 1007.536764705882,
+      "hindsight": 1011.5073529411767
+    },
+    {
+      "break_even": 0.69,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 13.451086956521749,
+      "everyone": -31711.95652173913,
+      "gain_over_simple": 13.451086956521749,
+      "hindsight": 30.0
+    },
+    {
+      "break_even": 0.69,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 882.635869565218,
+      "everyone": -31711.95652173913,
+      "gain_over_simple": 882.635869565218,
+      "hindsight": 899.429347826087
+    },
+    {
+      "break_even": 0.69,
+      "scorer": "Random Forest",
+      "value": 789.130434782609,
+      "everyone": -31711.95652173913,
+      "gain_over_simple": 789.130434782609,
+      "hindsight": 910.027173913044
+    },
+    {
+      "break_even": 0.69,
+      "scorer": "XGBoost (served)",
+      "value": 938.478260869565,
+      "everyone": -31711.95652173913,
+      "gain_over_simple": 938.478260869565,
+      "hindsight": 943.940217391304
+    },
+    {
+      "break_even": 0.7,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -6.428571428571331,
+      "everyone": -31901.785714285714,
+      "gain_over_simple": -6.428571428571331,
+      "hindsight": 19.285714285714334
+    },
+    {
+      "break_even": 0.7,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 837.3214285714294,
+      "everyone": -31901.785714285714,
+      "gain_over_simple": 837.3214285714294,
+      "hindsight": 842.9464285714289
+    },
+    {
+      "break_even": 0.7,
+      "scorer": "Random Forest",
+      "value": 737.6785714285716,
+      "everyone": -31901.785714285714,
+      "gain_over_simple": 737.6785714285716,
+      "hindsight": 842.9464285714294
+    },
+    {
+      "break_even": 0.7,
+      "scorer": "XGBoost (served)",
+      "value": 871.875,
+      "everyone": -31901.785714285714,
+      "gain_over_simple": 871.875,
+      "hindsight": 881.5178571428578
+    },
+    {
+      "break_even": 0.71,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -21.70774647887322,
+      "everyone": -32086.2676056338,
+      "gain_over_simple": -21.70774647887322,
+      "hindsight": 8.87323943661977
+    },
+    {
+      "break_even": 0.71,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 770.0704225352115,
+      "everyone": -32086.2676056338,
+      "gain_over_simple": 770.0704225352115,
+      "hindsight": 788.054577464789
+    },
+    {
+      "break_even": 0.71,
+      "scorer": "Random Forest",
+      "value": 653.1338028169016,
+      "everyone": -32086.2676056338,
+      "gain_over_simple": 653.1338028169016,
+      "hindsight": 779.4190140845076
+    },
+    {
+      "break_even": 0.71,
+      "scorer": "XGBoost (served)",
+      "value": 813.4066901408451,
+      "everyone": -32086.2676056338,
+      "gain_over_simple": 813.4066901408451,
+      "hindsight": 820.8538732394372
+    },
+    {
+      "break_even": 0.72,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -30.625,
+      "everyone": -32265.625,
+      "gain_over_simple": -30.625,
+      "hindsight": 2.1875
+    },
+    {
+      "break_even": 0.72,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 730.625,
+      "everyone": -32265.625,
+      "gain_over_simple": 730.625,
+      "hindsight": 734.6875
+    },
+    {
+      "break_even": 0.72,
+      "scorer": "Random Forest",
+      "value": 586.5625,
+      "everyone": -32265.625,
+      "gain_over_simple": 586.5625,
+      "hindsight": 720.0
+    },
+    {
+      "break_even": 0.72,
+      "scorer": "XGBoost (served)",
+      "value": 761.875,
+      "everyone": -32265.625,
+      "gain_over_simple": 761.875,
+      "hindsight": 761.875
+    },
+    {
+      "break_even": 0.73,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -45.770547945205465,
+      "everyone": -32440.068493150684,
+      "gain_over_simple": -45.770547945205465,
+      "hindsight": 2.080479452054795
+    },
+    {
+      "break_even": 0.73,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 682.7825342465753,
+      "everyone": -32440.068493150684,
+      "gain_over_simple": 682.7825342465753,
+      "hindsight": 682.7825342465753
+    },
+    {
+      "break_even": 0.73,
+      "scorer": "Random Forest",
+      "value": 508.17636986301386,
+      "everyone": -32440.068493150684,
+      "gain_over_simple": 508.17636986301386,
+      "hindsight": 662.2089041095896
+    },
+    {
+      "break_even": 0.73,
+      "scorer": "XGBoost (served)",
+      "value": 680.3938356164385,
+      "everyone": -32440.068493150684,
+      "gain_over_simple": 680.3938356164385,
+      "hindsight": 704.5119863013697
+    },
+    {
+      "break_even": 0.74,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -48.34459459459458,
+      "everyone": -32609.797297297297,
+      "gain_over_simple": -48.34459459459458,
+      "hindsight": 1.9763513513513515
+    },
+    {
+      "break_even": 0.74,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 624.8310810810813,
+      "everyone": -32609.797297297297,
+      "gain_over_simple": 624.8310810810813,
+      "hindsight": 632.2804054054054
+    },
+    {
+      "break_even": 0.74,
+      "scorer": "Random Forest",
+      "value": 477.8209459459463,
+      "everyone": -32609.797297297297,
+      "gain_over_simple": 477.8209459459463,
+      "hindsight": 605.97972972973
+    },
+    {
+      "break_even": 0.74,
+      "scorer": "XGBoost (served)",
+      "value": 636.3851351351354,
+      "everyone": -32609.797297297297,
+      "gain_over_simple": 636.3851351351354,
+      "hindsight": 654.9324324324325
+    },
+    {
+      "break_even": 0.75,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -58.125,
+      "everyone": -32775.0,
+      "gain_over_simple": -58.125,
+      "hindsight": 1.875
+    },
+    {
+      "break_even": 0.75,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 555.0,
+      "everyone": -32775.0,
+      "gain_over_simple": 555.0,
+      "hindsight": 583.125
+    },
+    {
+      "break_even": 0.75,
+      "scorer": "Random Forest",
+      "value": 410.625,
+      "everyone": -32775.0,
+      "gain_over_simple": 410.625,
+      "hindsight": 551.25
+    },
+    {
+      "break_even": 0.75,
+      "scorer": "XGBoost (served)",
+      "value": 598.125,
+      "everyone": -32775.0,
+      "gain_over_simple": 598.125,
+      "hindsight": 607.5
+    },
+    {
+      "break_even": 0.76,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -48.5526315789474,
+      "everyone": -32935.85526315789,
+      "gain_over_simple": -48.5526315789474,
+      "hindsight": 1.776315789473684
+    },
+    {
+      "break_even": 0.76,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 498.2565789473683,
+      "everyone": -32935.85526315789,
+      "gain_over_simple": 498.2565789473683,
+      "hindsight": 535.2631578947367
+    },
+    {
+      "break_even": 0.76,
+      "scorer": "Random Forest",
+      "value": 380.72368421052624,
+      "everyone": -32935.85526315789,
+      "gain_over_simple": 380.72368421052624,
+      "hindsight": 497.9605263157896
+    },
+    {
+      "break_even": 0.76,
+      "scorer": "XGBoost (served)",
+      "value": 553.0263157894738,
+      "everyone": -32935.85526315789,
+      "gain_over_simple": 553.0263157894738,
+      "hindsight": 561.3157894736842
+    },
+    {
+      "break_even": 0.77,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -47.48376623376623,
+      "everyone": -33092.53246753247,
+      "gain_over_simple": -47.48376623376623,
+      "hindsight": 1.6801948051948052
+    },
+    {
+      "break_even": 0.77,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 474.3993506493507,
+      "everyone": -33092.53246753247,
+      "gain_over_simple": 474.3993506493507,
+      "hindsight": 488.64448051948057
+    },
+    {
+      "break_even": 0.77,
+      "scorer": "Random Forest",
+      "value": 335.0162337662339,
+      "everyone": -33092.53246753247,
+      "gain_over_simple": 335.0162337662339,
+      "hindsight": 446.0551948051948
+    },
+    {
+      "break_even": 0.77,
+      "scorer": "XGBoost (served)",
+      "value": 516.3311688311687,
+      "everyone": -33092.53246753247,
+      "gain_over_simple": 516.3311688311687,
+      "hindsight": 518.3766233766232
+    },
+    {
+      "break_even": 0.78,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -55.96153846153845,
+      "everyone": -33245.192307692305,
+      "gain_over_simple": -55.96153846153845,
+      "hindsight": 1.5865384615384617
+    },
+    {
+      "break_even": 0.78,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 446.9711538461538,
+      "everyone": -33245.192307692305,
+      "gain_over_simple": 446.9711538461538,
+      "hindsight": 448.8461538461538
+    },
+    {
+      "break_even": 0.78,
+      "scorer": "Random Forest",
+      "value": 289.9038461538462,
+      "everyone": -33245.192307692305,
+      "gain_over_simple": 289.9038461538462,
+      "hindsight": 395.4807692307695
+    },
+    {
+      "break_even": 0.78,
+      "scorer": "XGBoost (served)",
+      "value": 463.99038461538476,
+      "everyone": -33245.192307692305,
+      "gain_over_simple": 463.99038461538476,
+      "hindsight": 479.13461538461524
+    },
+    {
+      "break_even": 0.79,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -54.46993670886076,
+      "everyone": -33393.987341772154,
+      "gain_over_simple": -54.46993670886076,
+      "hindsight": 1.4952531645569618
+    },
+    {
+      "break_even": 0.79,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 411.69303797468365,
+      "everyone": -33393.987341772154,
+      "gain_over_simple": 411.69303797468365,
+      "hindsight": 411.69303797468365
+    },
+    {
+      "break_even": 0.79,
+      "scorer": "Random Forest",
+      "value": 239.73892405063293,
+      "everyone": -33393.987341772154,
+      "gain_over_simple": 239.73892405063293,
+      "hindsight": 355.0158227848101
+    },
+    {
+      "break_even": 0.79,
+      "scorer": "XGBoost (served)",
+      "value": 422.8006329113923,
+      "everyone": -33393.987341772154,
+      "gain_over_simple": 422.8006329113923,
+      "hindsight": 440.88607594936684
+    },
+    {
+      "break_even": 0.8,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -57.65625,
+      "everyone": -33539.0625,
+      "gain_over_simple": -57.65625,
+      "hindsight": 1.40625
+    },
+    {
+      "break_even": 0.8,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 348.75,
+      "everyone": -33539.0625,
+      "gain_over_simple": 348.75,
+      "hindsight": 375.46875
+    },
+    {
+      "break_even": 0.8,
+      "scorer": "Random Forest",
+      "value": 196.875,
+      "everyone": -33539.0625,
+      "gain_over_simple": 196.875,
+      "hindsight": 317.8125
+    },
+    {
+      "break_even": 0.8,
+      "scorer": "XGBoost (served)",
+      "value": 403.59375,
+      "everyone": -33539.0625,
+      "gain_over_simple": 403.59375,
+      "hindsight": 403.59375
+    },
+    {
+      "break_even": 0.81,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -49.027777777777786,
+      "everyone": -33680.555555555555,
+      "gain_over_simple": -49.027777777777786,
+      "hindsight": 1.3194444444444438
+    },
+    {
+      "break_even": 0.81,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 296.94444444444434,
+      "everyone": -33680.555555555555,
+      "gain_over_simple": 296.94444444444434,
+      "hindsight": 340.1388888888887
+    },
+    {
+      "break_even": 0.81,
+      "scorer": "Random Forest",
+      "value": 155.1388888888887,
+      "everyone": -33680.555555555555,
+      "gain_over_simple": 155.1388888888887,
+      "hindsight": 281.5277777777774
+    },
+    {
+      "break_even": 0.81,
+      "scorer": "XGBoost (served)",
+      "value": 357.36111111111086,
+      "everyone": -33680.555555555555,
+      "gain_over_simple": 357.36111111111086,
+      "hindsight": 367.2222222222217
+    },
+    {
+      "break_even": 0.82,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -34.57317073170731,
+      "everyone": -33818.59756097561,
+      "gain_over_simple": -34.57317073170731,
+      "hindsight": 1.2347560975609762
+    },
+    {
+      "break_even": 0.82,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 269.7256097560976,
+      "everyone": -33818.59756097561,
+      "gain_over_simple": 269.7256097560976,
+      "hindsight": 305.6707317073174
+    },
+    {
+      "break_even": 0.82,
+      "scorer": "Random Forest",
+      "value": 116.4786585365855,
+      "everyone": -33818.59756097561,
+      "gain_over_simple": 116.4786585365855,
+      "hindsight": 246.12804878048792
+    },
+    {
+      "break_even": 0.82,
+      "scorer": "XGBoost (served)",
+      "value": 317.88109756097583,
+      "everyone": -33818.59756097561,
+      "gain_over_simple": 317.88109756097583,
+      "hindsight": 331.7378048780488
+    },
+    {
+      "break_even": 0.83,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -32.32680722891567,
+      "everyone": -33953.31325301205,
+      "gain_over_simple": -32.32680722891567,
+      "hindsight": 1.1521084337349397
+    },
+    {
+      "break_even": 0.83,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 242.8915662650602,
+      "everyone": -33953.31325301205,
+      "gain_over_simple": 242.8915662650602,
+      "hindsight": 272.0331325301204
+    },
+    {
+      "break_even": 0.83,
+      "scorer": "Random Forest",
+      "value": 93.52409638554218,
+      "everyone": -33953.31325301205,
+      "gain_over_simple": 93.52409638554218,
+      "hindsight": 211.58132530120474
+    },
+    {
+      "break_even": 0.83,
+      "scorer": "XGBoost (served)",
+      "value": 281.0466867469877,
+      "everyone": -33953.31325301205,
+      "gain_over_simple": 281.0466867469877,
+      "hindsight": 297.1084337349398
+    },
+    {
+      "break_even": 0.84,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -30.803571428571423,
+      "everyone": -34084.82142857143,
+      "gain_over_simple": -30.803571428571423,
+      "hindsight": 1.071428571428572
+    },
+    {
+      "break_even": 0.84,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 224.1964285714289,
+      "everyone": -34084.82142857143,
+      "gain_over_simple": 224.1964285714289,
+      "hindsight": 239.1964285714289
+    },
+    {
+      "break_even": 0.84,
+      "scorer": "Random Forest",
+      "value": 61.875000000000114,
+      "everyone": -34084.82142857143,
+      "gain_over_simple": 61.875000000000114,
+      "hindsight": 180.53571428571445
+    },
+    {
+      "break_even": 0.84,
+      "scorer": "XGBoost (served)",
+      "value": 257.14285714285734,
+      "everyone": -34084.82142857143,
+      "gain_over_simple": 257.14285714285734,
+      "hindsight": 263.30357142857156
+    },
+    {
+      "break_even": 0.85,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -20.18382352941176,
+      "everyone": -34213.23529411765,
+      "gain_over_simple": -20.18382352941176,
+      "hindsight": 0.99264705882353
+    },
+    {
+      "break_even": 0.85,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 192.90441176470608,
+      "everyone": -34213.23529411765,
+      "gain_over_simple": 192.90441176470608,
+      "hindsight": 207.13235294117658
+    },
+    {
+      "break_even": 0.85,
+      "scorer": "Random Forest",
+      "value": 40.367647058823536,
+      "everyone": -34213.23529411765,
+      "gain_over_simple": 40.367647058823536,
+      "hindsight": 158.16176470588243
+    },
+    {
+      "break_even": 0.85,
+      "scorer": "XGBoost (served)",
+      "value": 227.3161764705883,
+      "everyone": -34213.23529411765,
+      "gain_over_simple": 227.3161764705883,
+      "hindsight": 230.294117647059
+    },
+    {
+      "break_even": 0.86,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -21.71511627906976,
+      "everyone": -34338.66279069767,
+      "gain_over_simple": -21.71511627906976,
+      "hindsight": 0.9156976744186052
+    },
+    {
+      "break_even": 0.86,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 157.3691860465117,
+      "everyone": -34338.66279069767,
+      "gain_over_simple": 157.3691860465117,
+      "hindsight": 176.075581395349
+    },
+    {
+      "break_even": 0.86,
+      "scorer": "Random Forest",
+      "value": 21.06104651162792,
+      "everyone": -34338.66279069767,
+      "gain_over_simple": 21.06104651162792,
+      "hindsight": 136.30813953488382
+    },
+    {
+      "break_even": 0.86,
+      "scorer": "XGBoost (served)",
+      "value": 193.7354651162791,
+      "everyone": -34338.66279069767,
+      "gain_over_simple": 193.7354651162791,
+      "hindsight": 203.41569767441888
+    },
+    {
+      "break_even": 0.87,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -7.887931034482758,
+      "everyone": -34461.206896551725,
+      "gain_over_simple": -7.887931034482758,
+      "hindsight": 0.8405172413793105
+    },
+    {
+      "break_even": 0.87,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 122.97413793103442,
+      "everyone": -34461.206896551725,
+      "gain_over_simple": 122.97413793103442,
+      "hindsight": 152.84482758620697
+    },
+    {
+      "break_even": 0.87,
+      "scorer": "Random Forest",
+      "value": 7.176724137931046,
+      "everyone": -34461.206896551725,
+      "gain_over_simple": 7.176724137931046,
+      "hindsight": 114.95689655172418
+    },
+    {
+      "break_even": 0.87,
+      "scorer": "XGBoost (served)",
+      "value": 159.63362068965512,
+      "everyone": -34461.206896551725,
+      "gain_over_simple": 159.63362068965512,
+      "hindsight": 177.47844827586232
+    },
+    {
+      "break_even": 0.88,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -8.948863636363637,
+      "everyone": -34580.96590909091,
+      "gain_over_simple": -8.948863636363637,
+      "hindsight": 0.7670454545454541
+    },
+    {
+      "break_even": 0.88,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 98.69318181818176,
+      "everyone": -34580.96590909091,
+      "gain_over_simple": 98.69318181818176,
+      "hindsight": 130.14204545454527
+    },
+    {
+      "break_even": 0.88,
+      "scorer": "Random Forest",
+      "value": 17.386363636363626,
+      "everyone": -34580.96590909091,
+      "gain_over_simple": 17.386363636363626,
+      "hindsight": 94.8579545454545
+    },
+    {
+      "break_even": 0.88,
+      "scorer": "XGBoost (served)",
+      "value": 141.64772727272725,
+      "everyone": -34580.96590909091,
+      "gain_over_simple": 141.64772727272725,
+      "hindsight": 152.6420454545455
+    },
+    {
+      "break_even": 0.89,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -9.859550561797754,
+      "everyone": -34698.03370786517,
+      "gain_over_simple": -9.859550561797754,
+      "hindsight": 0.6952247191011232
+    },
+    {
+      "break_even": 0.89,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 86.90308988764036,
+      "everyone": -34698.03370786517,
+      "gain_over_simple": 86.90308988764036,
+      "hindsight": 108.13904494382018
+    },
+    {
+      "break_even": 0.89,
+      "scorer": "Random Forest",
+      "value": 15.294943820224717,
+      "everyone": -34698.03370786517,
+      "gain_over_simple": 15.294943820224717,
+      "hindsight": 75.96910112359546
+    },
+    {
+      "break_even": 0.89,
+      "scorer": "XGBoost (served)",
+      "value": 123.74999999999977,
+      "everyone": -34698.03370786517,
+      "gain_over_simple": 123.74999999999977,
+      "hindsight": 128.86938202247165
+    },
+    {
+      "break_even": 0.9,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -10.0,
+      "everyone": -34812.5,
+      "gain_over_simple": -10.0,
+      "hindsight": 0.625
+    },
+    {
+      "break_even": 0.9,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 81.25,
+      "everyone": -34812.5,
+      "gain_over_simple": 81.25,
+      "hindsight": 88.125
+    },
+    {
+      "break_even": 0.9,
+      "scorer": "Random Forest",
+      "value": 10.625,
+      "everyone": -34812.5,
+      "gain_over_simple": 10.625,
+      "hindsight": 57.5
+    },
+    {
+      "break_even": 0.9,
+      "scorer": "XGBoost (served)",
+      "value": 93.125,
+      "everyone": -34812.5,
+      "gain_over_simple": 93.125,
+      "hindsight": 105.625
+    },
+    {
+      "break_even": 0.91,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -10.137362637362639,
+      "everyone": -34924.45054945055,
+      "gain_over_simple": -10.137362637362639,
+      "hindsight": 0.5563186813186807
+    },
+    {
+      "break_even": 0.91,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 60.26785714285711,
+      "everyone": -34924.45054945055,
+      "gain_over_simple": 60.26785714285711,
+      "hindsight": 68.55082417582389
+    },
+    {
+      "break_even": 0.91,
+      "scorer": "Random Forest",
+      "value": 6.119505494505489,
+      "everyone": -34924.45054945055,
+      "gain_over_simple": 6.119505494505489,
+      "hindsight": 39.74587912087895
+    },
+    {
+      "break_even": 0.91,
+      "scorer": "XGBoost (served)",
+      "value": 64.96565934065916,
+      "everyone": -34924.45054945055,
+      "gain_over_simple": 64.96565934065916,
+      "hindsight": 86.66208791208783
+    },
+    {
+      "break_even": 0.92,
+      "scorer": "Logistic, Kaggle fields",
+      "value": -10.76086956521739,
+      "everyone": -35033.96739130435,
+      "gain_over_simple": -10.76086956521739,
+      "hindsight": 0.4891304347826084
+    },
+    {
+      "break_even": 0.92,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 50.869565217391255,
+      "everyone": -35033.96739130435,
+      "gain_over_simple": 50.869565217391255,
+      "hindsight": 56.25
+    },
+    {
+      "break_even": 0.92,
+      "scorer": "Random Forest",
+      "value": 3.423913043478258,
+      "everyone": -35033.96739130435,
+      "gain_over_simple": 3.423913043478258,
+      "hindsight": 25.434782608695514
+    },
+    {
+      "break_even": 0.92,
+      "scorer": "XGBoost (served)",
+      "value": 50.625,
+      "everyone": -35033.96739130435,
+      "gain_over_simple": 50.625,
+      "hindsight": 68.7228260869565
+    },
+    {
+      "break_even": 0.93,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 0.42338709677419306,
+      "everyone": -35141.12903225807,
+      "gain_over_simple": 0.42338709677419306,
+      "hindsight": 0.42338709677419306
+    },
+    {
+      "break_even": 0.93,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 47.17741935483866,
+      "everyone": -35141.12903225807,
+      "gain_over_simple": 47.17741935483866,
+      "hindsight": 47.17741935483866
+    },
+    {
+      "break_even": 0.93,
+      "scorer": "Random Forest",
+      "value": 1.6935483870967722,
+      "everyone": -35141.12903225807,
+      "gain_over_simple": 1.6935483870967722,
+      "hindsight": 11.431451612903174
+    },
+    {
+      "break_even": 0.93,
+      "scorer": "XGBoost (served)",
+      "value": 22.197580645161224,
+      "everyone": -35141.12903225807,
+      "gain_over_simple": 22.197580645161224,
+      "hindsight": 51.16935483870952
+    },
+    {
+      "break_even": 0.94,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 0.0,
+      "everyone": -35246.01063829787,
+      "gain_over_simple": 0.0,
+      "hindsight": 0.3590425531914896
+    },
+    {
+      "break_even": 0.94,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 33.63031914893622,
+      "everyone": -35246.01063829787,
+      "gain_over_simple": 33.63031914893622,
+      "hindsight": 38.297872340425556
+    },
+    {
+      "break_even": 0.94,
+      "scorer": "Random Forest",
+      "value": 0.7180851063829792,
+      "everyone": -35246.01063829787,
+      "gain_over_simple": 0.7180851063829792,
+      "hindsight": 7.898936170212778
+    },
+    {
+      "break_even": 0.94,
+      "scorer": "XGBoost (served)",
+      "value": 16.156914893617,
+      "everyone": -35246.01063829787,
+      "gain_over_simple": 16.156914893617,
+      "hindsight": 33.98936170212778
+    },
+    {
+      "break_even": 0.95,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 0.0,
+      "everyone": -35348.68421052631,
+      "gain_over_simple": 0.0,
+      "hindsight": 0.2960526315789478
+    },
+    {
+      "break_even": 0.95,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 20.13157894736844,
+      "everyone": -35348.68421052631,
+      "gain_over_simple": 20.13157894736844,
+      "hindsight": 29.605263157894797
+    },
+    {
+      "break_even": 0.95,
+      "scorer": "Random Forest",
+      "value": 0.2960526315789478,
+      "everyone": -35348.68421052631,
+      "gain_over_simple": 0.2960526315789478,
+      "hindsight": 6.51315789473685
+    },
+    {
+      "break_even": 0.95,
+      "scorer": "XGBoost (served)",
+      "value": 11.54605263157896,
+      "everyone": -35348.68421052631,
+      "gain_over_simple": 11.54605263157896,
+      "hindsight": 17.46710526315792
+    },
+    {
+      "break_even": 0.96,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 0.0,
+      "everyone": -35449.21875,
+      "gain_over_simple": 0.0,
+      "hindsight": 0.234375
+    },
+    {
+      "break_even": 0.96,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 21.328125,
+      "everyone": -35449.21875,
+      "gain_over_simple": 21.328125,
+      "hindsight": 21.328125
+    },
+    {
+      "break_even": 0.96,
+      "scorer": "Random Forest",
+      "value": 0.0,
+      "everyone": -35449.21875,
+      "gain_over_simple": 0.0,
+      "hindsight": 5.15625
+    },
+    {
+      "break_even": 0.96,
+      "scorer": "XGBoost (served)",
+      "value": 11.484375,
+      "everyone": -35449.21875,
+      "gain_over_simple": 11.484375,
+      "hindsight": 12.421875
+    },
+    {
+      "break_even": 0.97,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 0.0,
+      "everyone": -35547.68041237113,
+      "gain_over_simple": 0.0,
+      "hindsight": 0.17396907216494828
+    },
+    {
+      "break_even": 0.97,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 13.395618556701038,
+      "everyone": -35547.68041237113,
+      "gain_over_simple": 13.395618556701038,
+      "hindsight": 15.831185567010266
+    },
+    {
+      "break_even": 0.97,
+      "scorer": "Random Forest",
+      "value": 0.0,
+      "everyone": -35547.68041237113,
+      "gain_over_simple": 0.0,
+      "hindsight": 3.827319587628864
+    },
+    {
+      "break_even": 0.97,
+      "scorer": "XGBoost (served)",
+      "value": 7.770618556701038,
+      "everyone": -35547.68041237113,
+      "gain_over_simple": 7.770618556701038,
+      "hindsight": 8.002577319587601
+    },
+    {
+      "break_even": 0.98,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 0.0,
+      "everyone": -35644.13265306123,
+      "gain_over_simple": 0.0,
+      "hindsight": 0.11479591836734748
+    },
+    {
+      "break_even": 0.98,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 7.461734693877588,
+      "everyone": -35644.13265306123,
+      "gain_over_simple": 7.461734693877588,
+      "hindsight": 10.446428571428669
+    },
+    {
+      "break_even": 0.98,
+      "scorer": "Random Forest",
+      "value": 0.0,
+      "everyone": -35644.13265306123,
+      "gain_over_simple": 0.0,
+      "hindsight": 2.525510204081641
+    },
+    {
+      "break_even": 0.98,
+      "scorer": "XGBoost (served)",
+      "value": 5.280612244898009,
+      "everyone": -35644.13265306123,
+      "gain_over_simple": 5.280612244898009,
+      "hindsight": 5.280612244898009
+    },
+    {
+      "break_even": 0.99,
+      "scorer": "Logistic, Kaggle fields",
+      "value": 0.0,
+      "everyone": -35738.63636363637,
+      "gain_over_simple": 0.0,
+      "hindsight": 0.05681818181818166
+    },
+    {
+      "break_even": 0.99,
+      "scorer": "Logistic, Kaggle-based",
+      "value": 2.386363636363626,
+      "everyone": -35738.63636363637,
+      "gain_over_simple": 2.386363636363626,
+      "hindsight": 5.170454545454504
+    },
+    {
+      "break_even": 0.99,
+      "scorer": "Random Forest",
+      "value": 0.0,
+      "everyone": -35738.63636363637,
+      "gain_over_simple": 0.0,
+      "hindsight": 1.25
+    },
+    {
+      "break_even": 0.99,
+      "scorer": "XGBoost (served)",
+      "value": 1.193181818181813,
+      "everyone": -35738.63636363637,
+      "gain_over_simple": 1.193181818181813,
+      "hindsight": 2.613636363636374
+    }
+  ],
+  "one_at_a_time": [
+    {
+      "changed": "clv",
+      "value_of_it": 300,
+      "break_even": 0.75,
+      "contacted": 0.068375,
+      "model": 598.125,
+      "everyone": -32775.0,
+      "gain_over_simple": 598.125
+    },
+    {
+      "changed": "clv",
+      "value_of_it": 600,
+      "break_even": 0.375,
+      "contacted": 0.177625,
+      "model": 6316.875,
+      "everyone": -20550.0,
+      "gain_over_simple": 6316.875
+    },
+    {
+      "changed": "clv",
+      "value_of_it": 900,
+      "break_even": 0.25,
+      "contacted": 0.256625,
+      "model": 14259.375,
+      "everyone": -8325.0,
+      "gain_over_simple": 14259.375
+    },
+    {
+      "changed": "clv",
+      "value_of_it": 1200,
+      "break_even": 0.1875,
+      "contacted": 0.3225,
+      "model": 23287.5,
+      "everyone": 3900.0,
+      "gain_over_simple": 19387.5
+    },
+    {
+      "changed": "clv",
+      "value_of_it": 1800,
+      "break_even": 0.125,
+      "contacted": 0.428875,
+      "model": 43295.625,
+      "everyone": 28350.0,
+      "gain_over_simple": 14945.625
+    },
+    {
+      "changed": "clv",
+      "value_of_it": 2400,
+      "break_even": 0.09375,
+      "contacted": 0.507375,
+      "model": 64468.125,
+      "everyone": 52800.0,
+      "gain_over_simple": 11668.125
+    },
+    {
+      "changed": "clv",
+      "value_of_it": 3600,
+      "break_even": 0.0625,
+      "contacted": 0.629625,
+      "model": 109546.875,
+      "everyone": 101700.0,
+      "gain_over_simple": 7846.875
+    },
+    {
+      "changed": "cost",
+      "value_of_it": 15,
+      "break_even": 0.0625,
+      "contacted": 0.629625,
+      "model": 36515.625,
+      "everyone": 33900.0,
+      "gain_over_simple": 2615.625
+    },
+    {
+      "changed": "cost",
+      "value_of_it": 30,
+      "break_even": 0.125,
+      "contacted": 0.428875,
+      "model": 28863.75,
+      "everyone": 18900.0,
+      "gain_over_simple": 9963.75
+    },
+    {
+      "changed": "cost",
+      "value_of_it": 45,
+      "break_even": 0.1875,
+      "contacted": 0.3225,
+      "model": 23287.5,
+      "everyone": 3900.0,
+      "gain_over_simple": 19387.5
+    },
+    {
+      "changed": "cost",
+      "value_of_it": 60,
+      "break_even": 0.25,
+      "contacted": 0.256625,
+      "model": 19012.5,
+      "everyone": -11100.0,
+      "gain_over_simple": 19012.5
+    },
+    {
+      "changed": "cost",
+      "value_of_it": 90,
+      "break_even": 0.375,
+      "contacted": 0.177625,
+      "model": 12633.75,
+      "everyone": -41100.0,
+      "gain_over_simple": 12633.75
+    },
+    {
+      "changed": "cost",
+      "value_of_it": 120,
+      "break_even": 0.5,
+      "contacted": 0.127625,
+      "model": 7935.0,
+      "everyone": -71100.0,
+      "gain_over_simple": 7935.0
+    },
+    {
+      "changed": "success",
+      "value_of_it": 0.05,
+      "break_even": 0.75,
+      "contacted": 0.068375,
+      "model": 598.125,
+      "everyone": -32775.0,
+      "gain_over_simple": 598.125
+    },
+    {
+      "changed": "success",
+      "value_of_it": 0.1,
+      "break_even": 0.375,
+      "contacted": 0.177625,
+      "model": 6316.875,
+      "everyone": -20550.0,
+      "gain_over_simple": 6316.875
+    },
+    {
+      "changed": "success",
+      "value_of_it": 0.15,
+      "break_even": 0.25,
+      "contacted": 0.256625,
+      "model": 14259.375,
+      "everyone": -8325.0,
+      "gain_over_simple": 14259.375
+    },
+    {
+      "changed": "success",
+      "value_of_it": 0.2,
+      "break_even": 0.1875,
+      "contacted": 0.3225,
+      "model": 23287.5,
+      "everyone": 3900.0,
+      "gain_over_simple": 19387.5
+    },
+    {
+      "changed": "success",
+      "value_of_it": 0.3,
+      "break_even": 0.125,
+      "contacted": 0.428875,
+      "model": 43295.625,
+      "everyone": 28350.0,
+      "gain_over_simple": 14945.625
+    },
+    {
+      "changed": "success",
+      "value_of_it": 0.4,
+      "break_even": 0.09375,
+      "contacted": 0.507375,
+      "model": 64468.125,
+      "everyone": 52800.0,
+      "gain_over_simple": 11668.125
+    }
+  ],
+  "wrong_formula": [
+    {
+      "effect": "value",
+      "strength": 0.25,
+      "simple": 25253.772726040246,
+      "informed": 25363.070149395375,
+      "everyone": 6293.755911501839,
+      "simple_contacts": 0.3225,
+      "informed_contacts": 0.33675,
+      "same_decision": 0.957
+    },
+    {
+      "effect": "value",
+      "strength": 0.5,
+      "simple": 27220.04545208049,
+      "informed": 27984.78721305124,
+      "everyone": 8687.511823003679,
+      "simple_contacts": 0.3225,
+      "informed_contacts": 0.341125,
+      "same_decision": 0.918875
+    },
+    {
+      "effect": "value",
+      "strength": 0.75,
+      "simple": 29186.318178120728,
+      "informed": 31347.014630427875,
+      "everyone": 11081.267734505516,
+      "simple_contacts": 0.3225,
+      "informed_contacts": 0.329625,
+      "same_decision": 0.872125
+    },
+    {
+      "effect": "value",
+      "strength": 1.0,
+      "simple": 31152.59090416097,
+      "informed": 35678.74792438142,
+      "everyone": 13475.023646007357,
+      "simple_contacts": 0.3225,
+      "informed_contacts": 0.332625,
+      "same_decision": 0.835125
+    },
+    {
+      "effect": "success",
+      "strength": 0.25,
+      "simple": 22027.19708011941,
+      "informed": 22137.05961254189,
+      "everyone": 3900.000000000001,
+      "simple_contacts": 0.3225,
+      "informed_contacts": 0.34625,
+      "same_decision": 0.97625
+    },
+    {
+      "effect": "success",
+      "strength": 0.5,
+      "simple": 20347.869474977553,
+      "informed": 20545.01449983062,
+      "everyone": 3900.0000000000036,
+      "simple_contacts": 0.3225,
+      "informed_contacts": 0.376625,
+      "same_decision": 0.945875
+    },
+    {
+      "effect": "success",
+      "strength": 0.75,
+      "simple": 17998.87491960785,
+      "informed": 18822.787309683517,
+      "everyone": 3900.000000000001,
+      "simple_contacts": 0.3225,
+      "informed_contacts": 0.41775,
+      "same_decision": 0.90475
+    },
+    {
+      "effect": "success",
+      "strength": 1.0,
+      "simple": 14479.890860480675,
+      "informed": 17068.785426982657,
+      "everyone": 3900.0000000000064,
+      "simple_contacts": 0.3225,
+      "informed_contacts": 0.440875,
+      "same_decision": 0.814375
+    },
+    {
+      "effect": "harm",
+      "strength": 0.005,
+      "simple": 22297.5,
+      "informed": 22045.5,
+      "everyone": -877.5,
+      "simple_contacts": 0.3225,
+      "informed_contacts": 0.2985,
+      "same_decision": 0.976
+    },
+    {
+      "effect": "harm",
+      "strength": 0.01,
+      "simple": 21307.5,
+      "informed": 21359.625,
+      "everyone": -5655.0,
+      "simple_contacts": 0.3225,
+      "informed_contacts": 0.277375,
+      "same_decision": 0.954875
+    },
+    {
+      "effect": "harm",
+      "strength": 0.02,
+      "simple": 19327.5,
+      "informed": 20145.0,
+      "everyone": -15210.0,
+      "simple_contacts": 0.3225,
+      "informed_contacts": 0.248,
+      "same_decision": 0.9255
+    },
+    {
+      "effect": "harm",
+      "strength": 0.04,
+      "simple": 15367.5,
+      "informed": 17693.25,
+      "everyone": -34320.0,
+      "simple_contacts": 0.3225,
+      "informed_contacts": 0.20575,
+      "same_decision": 0.88325
+    }
+  ],
+  "churn_rate": 0.20375,
+  "base_case": {
+    "Model, break-even rule": {
+      "value": 23287.5,
+      "low": 21665.296875,
+      "high": 24853.265625
+    },
+    "Model, top 10%": {
+      "value": 15210.0,
+      "low": 14075.578125,
+      "high": 16318.171874999998
+    },
+    "Contact everyone": {
+      "value": 3900.0,
+      "low": 1800.0,
+      "high": 6030.749999999996
+    },
+    "Model minus everyone": {
+      "value": 19387.5,
+      "low": 18228.65625,
+      "high": 20488.21875
+    },
+    "Model minus logistic": {
+      "value": 457.5,
+      "low": -148.171875,
+      "high": 1059.4687499999995
+    },
+    "Contact nobody": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    }
+  },
+  "fits": 100
+}

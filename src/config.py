@@ -55,8 +55,11 @@ SYNTHETIC_TABLES = {
     "transactions": "transactions.csv",
     "engagement_monthly": "engagement_monthly.csv",
     "complaints": "complaints.csv",
+    "complaint_events": "complaint_events.csv",
+    "product_holdings": "product_holdings.csv",
     "channel_usage": "channel_usage.csv",
 }
+CLEAN_TABLE_PATHS = {name: PROCESSED_DIR / f"{name}_clean.parquet" for name in SYNTHETIC_TABLES}
 
 # ---------------------------------------------------------------------------
 # Reproducibility
@@ -102,6 +105,7 @@ CONTACT_CAPACITY = 0.10  # share of customers a retention team can contact per c
 TEST_SIZE = 0.20
 CV_FOLDS = 5
 N_JOBS = 4  # leaves cores free on a laptop
+EXPERIMENT_JOBS = 7  # experiments run many small fits side by side, one core each
 
 # ---------------------------------------------------------------------------
 # Monitoring triggers (Module 7)

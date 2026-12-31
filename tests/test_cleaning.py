@@ -49,7 +49,30 @@ def test_clean_synthetic_clips_and_renormalises(sample_tables):
     shares = cleaned["channel_usage"][["pct_atm", "pct_mobile", "pct_branch", "pct_online"]]
     assert np.allclose(shares.sum(axis=1), 1.0, atol=1e-3)
     assert (shares >= 0).all().all()
-    assert set(logs) == {"transactions", "engagement_monthly", "complaints", "channel_usage"}
+    assert set(logs) == set(sample_tables)
+
+
+def test_lost_amounts_are_worked_out_from_the_ledger(sample_tables):
+    """One missing amount per month can be computed from the others, so nothing has to be guessed."""
+    tables = {name: table.copy() for name, table in sample_tables.items()}
+    for row, column in enumerate(["txn_amount", "income_in", "transfer_in", "transfer_out", "balance_open", "balance_eom"]):
+        tables["transactions"].loc[row * 7, column] = np.nan
+    cleaned, _ = clean_synthetic(tables, set(tables["complaints"]["customer_id"]))
+    money = ["txn_amount", "income_in", "transfer_in", "transfer_out", "balance_open", "balance_eom"]
+    keys = ["customer_id", "month_index"]
+    restored = cleaned["transactions"].set_index(keys)[money].sort_index()
+    original = sample_tables["transactions"].set_index(keys)[money].sort_index()
+    assert (restored - original).abs().max().max() <= 0.02
+
+
+def test_complaint_summary_is_recounted_from_the_dated_complaints(sample_tables):
+    tables = {name: table.copy() for name, table in sample_tables.items()}
+    tables["complaints"]["complaint_count_6m"] = 7
+    cleaned, _ = clean_synthetic(tables, set(tables["complaints"]["customer_id"]))
+    pd.testing.assert_series_equal(
+        cleaned["complaints"].set_index("customer_id")["complaint_count_6m"].sort_index(),
+        sample_tables["complaints"].set_index("customer_id")["complaint_count_6m"].sort_index(), check_dtype=False,
+    )
 
 
 def test_cleaning_log_is_written(sample_base, sample_tables, tmp_path):

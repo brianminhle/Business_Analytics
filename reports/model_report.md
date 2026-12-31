@@ -39,29 +39,29 @@ Assumes USD 1,200 lifetime value, 20% campaign success and USD 45 per contact. N
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | XGBoost | Kaggle profile | None | 0.702 ± 0.011 | 0.866 | 4.04 | 0.489 | 0.773 | 0.598 | 0.102 |
 | XGBoost | Kaggle profile | Class weights | 0.701 ± 0.011 | 0.865 | 4.06 | 0.308 | 0.939 | 0.464 | 0.136 |
-| XGBoost | Selected | None | 0.695 ± 0.010 | 0.863 | 4.01 | 0.484 | 0.768 | 0.593 | 0.103 |
-| XGBoost | Selected | Class weights | 0.694 ± 0.010 | 0.861 | 4.01 | 0.308 | 0.931 | 0.463 | 0.138 |
 | XGBoost | Kaggle profile | SMOTE | 0.693 ± 0.011 | 0.862 | 3.99 | 0.380 | 0.864 | 0.528 | 0.110 |
-| XGBoost | All features | SMOTE | 0.691 ± 0.008 | 0.859 | 3.93 | 0.438 | 0.812 | 0.569 | 0.105 |
-| XGBoost | All features | None | 0.689 ± 0.010 | 0.857 | 3.93 | 0.481 | 0.769 | 0.591 | 0.104 |
-| XGBoost | Selected | SMOTE | 0.687 ± 0.009 | 0.860 | 3.99 | 0.391 | 0.859 | 0.537 | 0.110 |
 | Random Forest | Kaggle profile | None | 0.684 ± 0.009 | 0.859 | 4.04 | 0.446 | 0.793 | 0.571 | 0.105 |
-| XGBoost | All features | Class weights | 0.683 ± 0.011 | 0.854 | 3.88 | 0.313 | 0.923 | 0.468 | 0.134 |
-| Random Forest | Selected | None | 0.679 ± 0.008 | 0.856 | 4.02 | 0.435 | 0.802 | 0.564 | 0.107 |
+| Logistic Regression | All features | None | 0.677 ± 0.009 | 0.852 | 3.87 | 0.469 | 0.776 | 0.585 | 0.107 |
+| XGBoost | All features | None | 0.677 ± 0.008 | 0.853 | 3.91 | 0.478 | 0.756 | 0.586 | 0.106 |
+| Logistic Regression | All features | Class weights | 0.675 ± 0.008 | 0.851 | 3.87 | 0.294 | 0.937 | 0.448 | 0.150 |
+| Random Forest | Selected | None | 0.675 ± 0.012 | 0.850 | 3.92 | 0.444 | 0.775 | 0.565 | 0.107 |
+| XGBoost | Selected | None | 0.675 ± 0.011 | 0.853 | 3.90 | 0.471 | 0.766 | 0.583 | 0.106 |
+| Random Forest | Selected | Class weights | 0.673 ± 0.014 | 0.850 | 3.90 | 0.299 | 0.930 | 0.452 | 0.135 |
+| XGBoost | All features | SMOTE | 0.673 ± 0.008 | 0.850 | 3.90 | 0.448 | 0.790 | 0.572 | 0.107 |
+| Logistic Regression | Selected | None | 0.672 ± 0.012 | 0.849 | 3.95 | 0.454 | 0.764 | 0.569 | 0.107 |
+| XGBoost | All features | Class weights | 0.672 ± 0.009 | 0.850 | 3.88 | 0.316 | 0.910 | 0.469 | 0.134 |
+| XGBoost | Selected | Class weights | 0.672 ± 0.011 | 0.852 | 3.87 | 0.308 | 0.920 | 0.462 | 0.141 |
+| Logistic Regression | Selected | Class weights | 0.671 ± 0.012 | 0.849 | 3.95 | 0.282 | 0.948 | 0.435 | 0.153 |
 | Random Forest | Kaggle profile | Class weights | 0.671 ± 0.011 | 0.859 | 3.96 | 0.292 | 0.953 | 0.447 | 0.132 |
-| Random Forest | Selected | Class weights | 0.667 ± 0.009 | 0.857 | 3.91 | 0.286 | 0.952 | 0.440 | 0.135 |
+| Logistic Regression | Selected | SMOTE | 0.667 ± 0.012 | 0.847 | 3.90 | 0.286 | 0.940 | 0.439 | 0.153 |
+| Logistic Regression | All features | SMOTE | 0.667 ± 0.007 | 0.847 | 3.83 | 0.306 | 0.920 | 0.459 | 0.151 |
+| Random Forest | All features | None | 0.664 ± 0.011 | 0.847 | 3.90 | 0.420 | 0.797 | 0.550 | 0.110 |
+| XGBoost | Selected | SMOTE | 0.663 ± 0.012 | 0.850 | 3.84 | 0.392 | 0.843 | 0.534 | 0.114 |
+| Random Forest | Selected | SMOTE | 0.657 ± 0.011 | 0.848 | 3.87 | 0.343 | 0.889 | 0.495 | 0.121 |
+| Random Forest | All features | SMOTE | 0.656 ± 0.013 | 0.853 | 3.78 | 0.326 | 0.917 | 0.481 | 0.118 |
 | Random Forest | Kaggle profile | SMOTE | 0.651 ± 0.008 | 0.855 | 3.88 | 0.344 | 0.904 | 0.499 | 0.119 |
-| Random Forest | Selected | SMOTE | 0.642 ± 0.007 | 0.851 | 3.79 | 0.335 | 0.898 | 0.488 | 0.120 |
-| Random Forest | All features | None | 0.633 ± 0.011 | 0.833 | 3.66 | 0.393 | 0.815 | 0.531 | 0.117 |
-| Random Forest | All features | SMOTE | 0.625 ± 0.010 | 0.842 | 3.58 | 0.303 | 0.920 | 0.456 | 0.124 |
-| Random Forest | All features | Class weights | 0.619 ± 0.011 | 0.832 | 3.56 | 0.265 | 0.957 | 0.415 | 0.140 |
-| Logistic Regression | All features | None | 0.503 ± 0.015 | 0.783 | 2.98 | 0.380 | 0.725 | 0.499 | 0.132 |
-| Logistic Regression | All features | Class weights | 0.493 ± 0.014 | 0.784 | 2.96 | 0.243 | 0.966 | 0.389 | 0.187 |
-| Logistic Regression | All features | SMOTE | 0.488 ± 0.013 | 0.780 | 2.91 | 0.252 | 0.950 | 0.399 | 0.187 |
-| Logistic Regression | Selected | None | 0.472 ± 0.015 | 0.766 | 2.77 | 0.363 | 0.726 | 0.484 | 0.136 |
+| Random Forest | All features | Class weights | 0.649 ± 0.011 | 0.848 | 3.77 | 0.283 | 0.950 | 0.436 | 0.131 |
 | Logistic Regression | Kaggle profile | None | 0.469 ± 0.015 | 0.763 | 2.75 | 0.356 | 0.717 | 0.476 | 0.136 |
-| Logistic Regression | Selected | SMOTE | 0.461 ± 0.015 | 0.769 | 2.71 | 0.236 | 0.965 | 0.379 | 0.193 |
-| Logistic Regression | Selected | Class weights | 0.461 ± 0.014 | 0.768 | 2.74 | 0.231 | 0.973 | 0.373 | 0.195 |
 | Logistic Regression | Kaggle profile | Class weights | 0.457 ± 0.014 | 0.766 | 2.68 | 0.228 | 0.973 | 0.370 | 0.196 |
 | Logistic Regression | Kaggle profile | SMOTE | 0.456 ± 0.015 | 0.766 | 2.66 | 0.234 | 0.966 | 0.377 | 0.195 |
 | No model (base rate) | Kaggle profile | None | 0.204 ± 0.000 | 0.500 | 1.00 | 0.204 | 1.000 | 0.339 | 0.162 |

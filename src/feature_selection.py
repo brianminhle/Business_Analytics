@@ -29,6 +29,7 @@ from .config import (
     RANDOM_SEED,
     TARGET,
 )
+from .feature_catalog import CATALOG, KAGGLE_FAMILIES
 from .pipeline import build_training_pipeline, get_feature_columns, split_ids
 from .utils import get_logger, save_json
 
@@ -125,7 +126,8 @@ def run_feature_selection(dataset: pd.DataFrame, output_path: Path = FEATURE_SEL
         "|---|---|---:|---:|",
     ]
     for name in selected:
-        source = "Kaggle" if name in BASE_FEATURES else "Derived / simulated"
+        family = CATALOG[name].family
+        source = "Kaggle" if family == "Profile" else "Kaggle fields combined" if family in KAGGLE_FAMILIES else "Simulated"
         lines.append(f"| `{name}` | {source} | {table.loc[name, 'importance']:.4f} | {int(table.loc[name, 'folds_positive'])}/5 |")
     lines += ["", "## Dropped", "", "| Feature | Reason |", "|---|---|"]
     lines += [f"| `{name}` | {reason} |" for name, reason in sorted(dropped.items())]

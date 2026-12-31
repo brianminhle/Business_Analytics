@@ -1,0 +1,113 @@
+{
+  "rows": [
+    {
+      "mistake": "Right way (our pipeline)",
+      "model": "logistic",
+      "roc_auc": 0.8586637580940822,
+      "pr_auc": 0.6881032512424676
+    },
+    {
+      "mistake": "Right way (our pipeline)",
+      "model": "random_forest",
+      "roc_auc": 0.8596048707354579,
+      "pr_auc": 0.6875125748783031
+    },
+    {
+      "mistake": "Right way (our pipeline)",
+      "model": "xgboost",
+      "roc_auc": 0.8649322777718922,
+      "pr_auc": 0.7041133585309179
+    },
+    {
+      "mistake": "SMOTE before the split",
+      "model": "logistic",
+      "roc_auc": 0.8626713721353775,
+      "pr_auc": 0.8697912384330008
+    },
+    {
+      "mistake": "SMOTE before the split",
+      "model": "random_forest",
+      "roc_auc": 0.9509709136643426,
+      "pr_auc": 0.9514323209886989
+    },
+    {
+      "mistake": "SMOTE before the split",
+      "model": "xgboost",
+      "roc_auc": 0.9577023503520476,
+      "pr_auc": 0.964222710597053
+    },
+    {
+      "mistake": "Copying churners before the split",
+      "model": "logistic",
+      "roc_auc": 0.8605546505524079,
+      "pr_auc": 0.8695168303750492
+    },
+    {
+      "mistake": "Copying churners before the split",
+      "model": "random_forest",
+      "roc_auc": 0.9606394278518073,
+      "pr_auc": 0.9568970987809703
+    },
+    {
+      "mistake": "Copying churners before the split",
+      "model": "xgboost",
+      "roc_auc": 0.901019586677806,
+      "pr_auc": 0.9028897972932061
+    },
+    {
+      "mistake": "A field recorded after the customer left",
+      "model": "logistic",
+      "roc_auc": 1.0,
+      "pr_auc": 1.0
+    },
+    {
+      "mistake": "A field recorded after the customer left",
+      "model": "random_forest",
+      "roc_auc": 1.0,
+      "pr_auc": 1.0
+    },
+    {
+      "mistake": "A field recorded after the customer left",
+      "model": "xgboost",
+      "roc_auc": 0.9999779288780166,
+      "pr_auc": 0.9998984499290503
+    },
+    {
+      "mistake": "Choosing features on all rows first",
+      "model": "logistic",
+      "roc_auc": 0.5765991531109848,
+      "pr_auc": 0.26051510316402376
+    },
+    {
+      "mistake": "Choosing features on all rows first",
+      "model": "random_forest",
+      "roc_auc": 0.5424336983495616,
+      "pr_auc": 0.23645407492197212
+    },
+    {
+      "mistake": "Choosing features on all rows first",
+      "model": "xgboost",
+      "roc_auc": 0.5462422911590309,
+      "pr_auc": 0.23287118199659818
+    },
+    {
+      "mistake": "Same noise columns, chosen inside the fold",
+      "model": "logistic",
+      "roc_auc": 0.5000199041390978,
+      "pr_auc": 0.20717506224198148
+    },
+    {
+      "mistake": "Same noise columns, chosen inside the fold",
+      "model": "random_forest",
+      "roc_auc": 0.500332270709133,
+      "pr_auc": 0.20789627728324686
+    },
+    {
+      "mistake": "Same noise columns, chosen inside the fold",
+      "model": "xgboost",
+      "roc_auc": 0.5004285810596065,
+      "pr_auc": 0.20807004362658402
+    }
+  ],
+  "fits": 270
+}

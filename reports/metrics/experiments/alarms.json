@@ -1,0 +1,1329 @@
+{
+  "rows": [
+    {
+      "scenario": "No change",
+      "size": 500,
+      "watch": 0.0,
+      "score_alert": 0.0,
+      "retrain": 0.005,
+      "mean_max_psi": 0.039657295279539276,
+      "mean_auc_drop": -0.0007819027531156803,
+      "sd_auc_drop": 0.02186649652659782
+    },
+    {
+      "scenario": "No change",
+      "size": 1000,
+      "watch": 0.0,
+      "score_alert": 0.0,
+      "retrain": 0.005,
+      "mean_max_psi": 0.02419800442400522,
+      "mean_auc_drop": 0.0008782978920041562,
+      "sd_auc_drop": 0.015261231923760003
+    },
+    {
+      "scenario": "No change",
+      "size": 2000,
+      "watch": 0.0,
+      "score_alert": 0.0,
+      "retrain": 0.0,
+      "mean_max_psi": 0.016418274750149495,
+      "mean_auc_drop": -0.0004898822155194588,
+      "sd_auc_drop": 0.013582500156796207
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 500,
+      "watch": 0.96,
+      "score_alert": 0.01,
+      "retrain": 0.0,
+      "mean_max_psi": 0.15062231882319094,
+      "mean_auc_drop": -0.012309755662180528,
+      "sd_auc_drop": 0.01881634387411116
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 1000,
+      "watch": 0.985,
+      "score_alert": 0.0,
+      "retrain": 0.0,
+      "mean_max_psi": 0.13682901215918736,
+      "mean_auc_drop": -0.01047587125601901,
+      "sd_auc_drop": 0.015051303206563468
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 2000,
+      "watch": 0.975,
+      "score_alert": 0.0,
+      "retrain": 0.0,
+      "mean_max_psi": 0.13233546592410636,
+      "mean_auc_drop": -0.011689970075014315,
+      "sd_auc_drop": 0.012592257793713603
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 500,
+      "watch": 1.0,
+      "score_alert": 1.0,
+      "retrain": 0.0,
+      "mean_max_psi": 0.5441653284410833,
+      "mean_auc_drop": -0.00974445145033646,
+      "sd_auc_drop": 0.02005169823913408
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 1000,
+      "watch": 1.0,
+      "score_alert": 1.0,
+      "retrain": 0.0,
+      "mean_max_psi": 0.5366873032945833,
+      "mean_auc_drop": -0.010936811783277546,
+      "sd_auc_drop": 0.016016504168487187
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 2000,
+      "watch": 1.0,
+      "score_alert": 1.0,
+      "retrain": 0.0,
+      "mean_max_psi": 0.5301756901562932,
+      "mean_auc_drop": -0.01039428829508609,
+      "sd_auc_drop": 0.013072823639595704
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 500,
+      "watch": 0.0,
+      "score_alert": 0.0,
+      "retrain": 0.38,
+      "mean_max_psi": 0.040723420466162674,
+      "mean_auc_drop": 0.04297842032441542,
+      "sd_auc_drop": 0.025515489352991527
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 1000,
+      "watch": 0.0,
+      "score_alert": 0.0,
+      "retrain": 0.345,
+      "mean_max_psi": 0.023828469840998564,
+      "mean_auc_drop": 0.04328245187858524,
+      "sd_auc_drop": 0.018144196820081705
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 2000,
+      "watch": 0.0,
+      "score_alert": 0.0,
+      "retrain": 0.29,
+      "mean_max_psi": 0.016291615881644878,
+      "mean_auc_drop": 0.04219823706453596,
+      "sd_auc_drop": 0.014299259450885825
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 500,
+      "watch": 0.0,
+      "score_alert": 0.0,
+      "retrain": 0.85,
+      "mean_max_psi": 0.040723420466162674,
+      "mean_auc_drop": 0.08114085368726479,
+      "sd_auc_drop": 0.029612615877778782
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 1000,
+      "watch": 0.0,
+      "score_alert": 0.0,
+      "retrain": 0.92,
+      "mean_max_psi": 0.023828469840998564,
+      "mean_auc_drop": 0.07920682373166815,
+      "sd_auc_drop": 0.019631904109997957
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 2000,
+      "watch": 0.0,
+      "score_alert": 0.0,
+      "retrain": 0.985,
+      "mean_max_psi": 0.016291615881644878,
+      "mean_auc_drop": 0.07826270398450655,
+      "sd_auc_drop": 0.015259818224653585
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 500,
+      "watch": 0.0,
+      "score_alert": 0.0,
+      "retrain": 1.0,
+      "mean_max_psi": 0.040723420466162674,
+      "mean_auc_drop": 0.19805672993273432,
+      "sd_auc_drop": 0.028975018992971172
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 1000,
+      "watch": 0.0,
+      "score_alert": 0.0,
+      "retrain": 1.0,
+      "mean_max_psi": 0.023828469840998564,
+      "mean_auc_drop": 0.1973119512066591,
+      "sd_auc_drop": 0.020947087386111958
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 2000,
+      "watch": 0.0,
+      "score_alert": 0.0,
+      "retrain": 1.0,
+      "mean_max_psi": 0.016291615881644878,
+      "mean_auc_drop": 0.1968618719528956,
+      "sd_auc_drop": 0.015590025840802067
+    }
+  ],
+  "limits": [
+    {
+      "scenario": "No change",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.05,
+      "rings": 0.13
+    },
+    {
+      "scenario": "No change",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.1,
+      "rings": 0.0
+    },
+    {
+      "scenario": "No change",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.15,
+      "rings": 0.0
+    },
+    {
+      "scenario": "No change",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.2,
+      "rings": 0.0
+    },
+    {
+      "scenario": "No change",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.25,
+      "rings": 0.0
+    },
+    {
+      "scenario": "No change",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.02,
+      "rings": 0.185
+    },
+    {
+      "scenario": "No change",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.03,
+      "rings": 0.085
+    },
+    {
+      "scenario": "No change",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.05,
+      "rings": 0.0
+    },
+    {
+      "scenario": "No change",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.08,
+      "rings": 0.0
+    },
+    {
+      "scenario": "No change",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.05,
+      "rings": 0.005
+    },
+    {
+      "scenario": "No change",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.1,
+      "rings": 0.0
+    },
+    {
+      "scenario": "No change",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.15,
+      "rings": 0.0
+    },
+    {
+      "scenario": "No change",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.2,
+      "rings": 0.0
+    },
+    {
+      "scenario": "No change",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.25,
+      "rings": 0.0
+    },
+    {
+      "scenario": "No change",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.02,
+      "rings": 0.105
+    },
+    {
+      "scenario": "No change",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.03,
+      "rings": 0.025
+    },
+    {
+      "scenario": "No change",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.05,
+      "rings": 0.005
+    },
+    {
+      "scenario": "No change",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.08,
+      "rings": 0.0
+    },
+    {
+      "scenario": "No change",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.05,
+      "rings": 0.0
+    },
+    {
+      "scenario": "No change",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.1,
+      "rings": 0.0
+    },
+    {
+      "scenario": "No change",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.15,
+      "rings": 0.0
+    },
+    {
+      "scenario": "No change",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.2,
+      "rings": 0.0
+    },
+    {
+      "scenario": "No change",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.25,
+      "rings": 0.0
+    },
+    {
+      "scenario": "No change",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.02,
+      "rings": 0.07
+    },
+    {
+      "scenario": "No change",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.03,
+      "rings": 0.015
+    },
+    {
+      "scenario": "No change",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.05,
+      "rings": 0.0
+    },
+    {
+      "scenario": "No change",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.08,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.05,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.1,
+      "rings": 0.96
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.15,
+      "rings": 0.53
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.2,
+      "rings": 0.045
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.25,
+      "rings": 0.01
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.02,
+      "rings": 0.055
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.03,
+      "rings": 0.02
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.05,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.08,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.05,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.1,
+      "rings": 0.985
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.15,
+      "rings": 0.26
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.2,
+      "rings": 0.01
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.25,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.02,
+      "rings": 0.03
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.03,
+      "rings": 0.01
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.05,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.08,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.05,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.1,
+      "rings": 0.975
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.15,
+      "rings": 0.175
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.2,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.25,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.02,
+      "rings": 0.01
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.03,
+      "rings": 0.005
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.05,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Mild change in customer mix",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.08,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.05,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.1,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.15,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.2,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.25,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.02,
+      "rings": 0.09
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.03,
+      "rings": 0.035
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.05,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.08,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.05,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.1,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.15,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.2,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.25,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.02,
+      "rings": 0.02
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.03,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.05,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.08,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.05,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.1,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.15,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.2,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.25,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.02,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.03,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.05,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Strong change in customer mix",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.08,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.05,
+      "rings": 0.17
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.1,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.15,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.2,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.25,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.02,
+      "rings": 0.815
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.03,
+      "rings": 0.675
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.05,
+      "rings": 0.375
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.08,
+      "rings": 0.075
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.05,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.1,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.15,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.2,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.25,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.02,
+      "rings": 0.905
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.03,
+      "rings": 0.76
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.05,
+      "rings": 0.33
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.08,
+      "rings": 0.03
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.05,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.1,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.15,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.2,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.25,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.02,
+      "rings": 0.96
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.03,
+      "rings": 0.805
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.05,
+      "rings": 0.29
+    },
+    {
+      "scenario": "Rival offer, 4% accept",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.08,
+      "rings": 0.005
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.05,
+      "rings": 0.17
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.1,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.15,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.2,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.25,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.02,
+      "rings": 0.99
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.03,
+      "rings": 0.965
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.05,
+      "rings": 0.845
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.08,
+      "rings": 0.525
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.05,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.1,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.15,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.2,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.25,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.02,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.03,
+      "rings": 0.995
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.05,
+      "rings": 0.92
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.08,
+      "rings": 0.495
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.05,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.1,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.15,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.2,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.25,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.02,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.03,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.05,
+      "rings": 0.985
+    },
+    {
+      "scenario": "Rival offer, 8% accept",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.08,
+      "rings": 0.455
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.05,
+      "rings": 0.17
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.1,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.15,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.2,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 500,
+      "limit": "PSI",
+      "level": 0.25,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.02,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.03,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.05,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 500,
+      "limit": "ROC-AUC drop",
+      "level": 0.08,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.05,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.1,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.15,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.2,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 1000,
+      "limit": "PSI",
+      "level": 0.25,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.02,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.03,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.05,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 1000,
+      "limit": "ROC-AUC drop",
+      "level": 0.08,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.05,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.1,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.15,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.2,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 2000,
+      "limit": "PSI",
+      "level": 0.25,
+      "rings": 0.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.02,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.03,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.05,
+      "rings": 1.0
+    },
+    {
+      "scenario": "Rival offer, 25% accept",
+      "size": 2000,
+      "limit": "ROC-AUC drop",
+      "level": 0.08,
+      "rings": 1.0
+    }
+  ],
+  "repeats": 200,
+  "batches": 3600,
+  "baseline": {
+    "roc_auc": 0.8653805703498956,
+    "pr_auc": 0.7013255021903384,
+    "recall": 0.7730061349693251,
+    "churn_rate": 0.20375,
+    "mean_score": 0.20299196632407257
+  }
+}

@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: help install all generate clean eda features train monitor report api app test
+.PHONY: help install all generate clean eda features train monitor experiments report api app test
 
 help:
 	@echo "Targets:"
@@ -12,6 +12,7 @@ help:
 	@echo "  make features  Build model dataset + pipeline smoke test"
 	@echo "  make train     Select features, train, segment, write serving bundle"
 	@echo "  make monitor   Drift and performance report"
+	@echo "  make experiments  Robustness experiments, about an hour"
 	@echo "  make report    Final PDF report and PPTX slides"
 	@echo "  make api       Serve the API on port 8000"
 	@echo "  make app       Open the staff app"
@@ -40,6 +41,9 @@ train:
 
 monitor:
 	$(PYTHON) -m src.run_pipeline monitor
+
+experiments:
+	$(PYTHON) -m src.run_pipeline experiments
 
 report:
 	$(PYTHON) -m src.run_pipeline report

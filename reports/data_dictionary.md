@@ -33,7 +33,7 @@ Rows: **10,000** · Columns: **13**
 
 ## Table `transactions`
 
-Rows: **118,633** · Columns: **8**
+Rows: **118,633** · Columns: **16**
 
 | Table | Column | Data type | Unit | Valid range | Generation logic / assumption | Business rationale | Missing % |
 |---|---|---|---|---|---|---|---|
@@ -41,14 +41,22 @@ Rows: **118,633** · Columns: **8**
 | transactions | month | date | - | 12 consecutive months (7-11 if tenure = 0) | Month-end dates ending at a fixed reference date. | Time index for trend features. | 0.0 |
 | transactions | month_index | int | - | 1..12 | Sequential month number (1 = oldest). | Simplifies slope/trend computation. | 0.0 |
 | transactions | txn_count | int | transactions/month | 0..200 | Poisson; mean rises with engagement, tenure and activity, falls with decline risk; mild season; some quiet months. | Frequency signal for RFM and disengagement. | 0.0 |
-| transactions | txn_amount | float | USD/month | 0..500,000 | txn_count x log-normal ticket that grows with income (income floor USD 20,000); clipped. | Monetary value and deposit outflow signal. | 0.0 |
+| transactions | txn_amount | float | USD/month | 0..500,000 | Spending: txn_count x log-normal ticket that grows with income (income floor USD 20,000); clipped. | Monetary value of card, bill and cash payments. | 0.0 |
 | transactions | avg_txn_value | float | USD/transaction | 0..50,000 | txn_amount / max(txn_count, 1). | Ticket size; falling ticket size can precede churn. | 0.0 |
-| transactions | balance_eom | float | USD | 0..1,000,000 | Ends exactly at the Kaggle balance; earlier months rebuilt with risk-related drift and 6% noise; zero stays zero. | End-of-month balance trajectory captures disengagement. | 0.0 |
+| transactions | balance_open | float | USD | 0..1,000,000 | Previous month's closing balance; 0 when a new customer joins. | Start of the monthly ledger: opening + in - out = closing. | 0.0 |
+| transactions | income_in | float | USD/month | 0..100,000 | 75% of salary / 12, +-2%, if the salary is paid into this bank (more likely when engaged and active); a few customers move it away, mostly with high decline risk. | Salary deposit marks the main bank; losing it is an early sign of leaving. | 0.0 |
+| transactions | transfer_in | float | USD/month | 0..1,000,000 | Top-ups close to the spending of customers without a salary here, slow saving (low decline risk), an occasional large transfer, and the first deposit of new customers. | Money brought in from other banks. | 0.0 |
+| transactions | transfer_out | float | USD/month | 0..1,000,000 | Part of the unspent salary, slow withdrawal of savings (high decline risk) and an occasional large transfer; none in a month without payments. | Money leaving to other banks often comes before the customer does. | 0.0 |
+| transactions | balance_eom | float | USD | 0..1,000,000 | balance_open + income_in + transfer_in - txn_amount - transfer_out. The last month equals the Kaggle balance, so earlier months are worked out backwards. | End-of-month balance trajectory captures disengagement. | 0.0 |
 | transactions | dominant_channel | category | - | mobile \| online \| atm \| branch \| none | Channel with most transactions that month (multinomial draw from the customer's channel mix); 'none' if no transactions. | Channel migration is an actionable retention lever. | 0.0 |
+| transactions | failed_count | int | payments/month | 0..100 | Poisson(txn_count x (1% + 6% x service friction)). | Refused payments are a service problem the bank can fix. | 0.0 |
+| transactions | active_days | int | days/month | 0..31 | Days with a payment after spreading txn_count over the calendar (more on Saturdays, fewer on Sundays). | Separates daily users from customers who pay in bursts. | 0.0 |
+| transactions | last_txn_day | int | day of month | 0..31 (0 = no payment) | Last calendar day with a payment, from the same draw as active_days. | Gives recency in days instead of whole months. | 0.0 |
+| transactions | weekend_count | int | transactions/month | 0..200 | Payments that fell on a Saturday or Sunday, from the same draw. | Leisure spending suggests an everyday account. | 0.0 |
 
 ## Table `engagement_monthly`
 
-Rows: **118,633** · Columns: **6**
+Rows: **118,633** · Columns: **11**
 
 | Table | Column | Data type | Unit | Valid range | Generation logic / assumption | Business rationale | Missing % |
 |---|---|---|---|---|---|---|---|
@@ -58,6 +66,11 @@ Rows: **118,633** · Columns: **6**
 | engagement_monthly | app_logins | int | logins/month | 0..300 | Poisson browsing (engagement, digital affinity, decline risk) + Binomial(app transactions, 0.5); at least 1 if the app was used to pay. | Digital engagement is a leading churn indicator. | 0.0 |
 | engagement_monthly | session_minutes | float | minutes/month | 0..1,000 | Gamma(shape=2 x log-ins, scale=1 + engagement), about 2-4 minutes per log-in; 0 without log-ins. | Depth of app usage complements login frequency. | 0.0 |
 | engagement_monthly | push_opt_in | binary | - | 0 \| 1 | Bernoulli depending on age (younger customers opt in more). | Reachability for retention campaigns. | 0.0 |
+| engagement_monthly | login_days | int | days/month | 0..31 | Days with a log-in after spreading app_logins over the calendar. | Habit: many short visits differ from one long one. | 0.0 |
+| engagement_monthly | last_login_day | int | day of month | 0..31 (0 = no log-in) | Last calendar day with a log-in, from the same draw as login_days. | Log-in recency in days. | 0.0 |
+| engagement_monthly | failed_logins | int | log-ins/month | 0..50 | Poisson(2% of log-ins + 0.15 x service friction). | Access problems push customers away. | 0.0 |
+| engagement_monthly | push_sent | int | messages/month | 0..30 | Poisson(4) for customers who opted in, otherwise 0. | Needed to turn opened messages into a rate. | 0.0 |
+| engagement_monthly | push_opened | int | messages/month | 0..push_sent | Binomial(push_sent, 5% + 45% x engagement), never more than the log-ins. | Shows whether in-app offers would be seen. | 0.0 |
 
 ## Table `complaints`
 
@@ -69,7 +82,30 @@ Rows: **10,000** · Columns: **5**
 | complaints | complaint_count_6m | int | complaints/6 months | 0..10 | Poisson(0.02 + 0.90 x friction + 0.25 x decline risk + 0.10 if 3+ products). | Unresolved friction is an actionable churn driver. | 0.0 |
 | complaints | complaint_type | category | - | none \| card \| fee \| app \| service \| other | Weighted categorical draw; 'none' when count = 0. | Different complaint types need different remedies. | 0.0 |
 | complaints | resolved_rate | float | proportion | 0..1 | Binomial(complaints, p) / complaints, p falls with friction; 1 when there is no complaint. | Resolution quality moderates the churn impact. | 0.0 |
-| complaints | avg_resolution_days | float | days | 0..30 | Gamma distribution with mean increasing in friction. | Slow resolution erodes trust. | 0.0 |
+| complaints | avg_resolution_days | float | days | 0..30 | Mean resolution_days of the resolved complaints in complaint_events; 0 when none is resolved. | Slow resolution erodes trust. | 0.0 |
+
+## Table `complaint_events`
+
+Rows: **2,508** · Columns: **6**
+
+| Table | Column | Data type | Unit | Valid range | Generation logic / assumption | Business rationale | Missing % |
+|---|---|---|---|---|---|---|---|
+| complaint_events | complaint_id | int | - | unique, positive | Running number. | Identifies one complaint. | 0.0 |
+| complaint_events | customer_id | int | - | matches base.customer_id | Foreign key to base customers. | Links the complaint to its customer. | 0.0 |
+| complaint_events | opened_on | date | - | last 6 months | Uniform over the window; the number per customer equals complaint_count_6m. | Recent complaints matter more than old ones. | 0.0 |
+| complaint_events | complaint_type | category | - | card \| fee \| app \| service \| other | Same weights as in complaints; the newest complaint has the type shown there. | Different complaint types need different remedies. | 0.0 |
+| complaint_events | resolved_on | date | - | opened_on..snapshot; empty while open | opened_on + resolution_days; the oldest complaints of a customer are resolved first. | Empty means that the customer is still waiting. | 17.22 |
+| complaint_events | resolution_days | int | days | 0..30; empty while open | Gamma, mean increasing with service friction; cut at the snapshot date. | Slow resolution erodes trust. | 17.22 |
+
+## Table `product_holdings`
+
+Rows: **15,302** · Columns: **3**
+
+| Table | Column | Data type | Unit | Valid range | Generation logic / assumption | Business rationale | Missing % |
+|---|---|---|---|---|---|---|---|
+| product_holdings | customer_id | int | - | matches base.customer_id | Foreign key to base customers; the number of rows equals the Kaggle product count. | Links the product to its customer. | 0.0 |
+| product_holdings | product_type | category | - | current \| savings \| loan \| insurance \| investment | Everyone has a current account. The others are drawn without repetition, weighted by age, income and balance. The credit card is a separate Kaggle field and is not counted. | Shows which product to offer next. | 0.0 |
+| product_holdings | opened_on | date | - | relationship start..snapshot | The current account opens when the relationship starts (consistent with tenure and with the first month of transactions); the others at a random later date. | A recent purchase shows that the relationship is still growing. | 0.0 |
 
 ## Table `channel_usage`
 
